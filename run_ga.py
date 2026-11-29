@@ -1,15 +1,19 @@
 """
-Cardfight!! Vanguard Simulator - Altmile Genetic Algorithm CLI Runner
+Cardfight!! Vanguard Simulator - Unified Genetic Algorithm CLI Runner
 =====================================================================
-Executes Two-Stage Common Random Numbers (CRN) evolutionary optimization for
-Blue Sky Knight, Altmile against the 7-Deck Meta Gauntlet.
+Deck-agnostic Two-Stage Common Random Numbers (CRN) evolutionary optimizer CLI.
+Works with any deck spec registered in `ga/registry.py` (built-in or custom
+`FlexDeckSpec` / `BaseDeckSpec` targets).
 
 Usage examples:
-  # Quick smoke run:
-  python run_ga.py --pop-size 8 --generations 2 --stage1-matches 20 --stage2-matches 20 --top-k 2 --no-save-deck
+  # List all registered GA targets:
+  python run_ga.py --list-targets
 
-  # Standard optimization run (parallel across CPU cores):
-  python run_ga.py --pop-size 24 --generations 12 --stage1-matches 80 --stage2-matches 220 --top-k 6 --workers 4
+  # Quick smoke run on any target:
+  python run_ga.py --target altmile --pop-size 8 --generations 2 --stage1-matches 20 --stage2-matches 20 --top-k 2 --holdout-matches 0 --no-save-deck
+
+  # Standard parallel evolution on another target:
+  python run_ga.py --target liael_draconis --pop-size 24 --generations 12 --workers 8
 """
 
 import argparse
@@ -17,7 +21,7 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Optional, Sequence
 
 ROOT_DIR = Path(__file__).resolve().parent
 if str(ROOT_DIR) not in sys.path:
@@ -25,30 +29,34 @@ if str(ROOT_DIR) not in sys.path:
 
 import config
 from ga import (
-    AltmileGAOptimizer,
-    DEFAULT_META_OPPONENTS,
     EvaluationResult,
-    FLEX_CARD_NAMES,
-    FULL_META_OPPONENTS,
-    save_ga_champion_and_history,
+    GenericGAOptimizer,
+    get_spec,
+    list_specs,
+    save_generic_champion_and_history,
 )
 from runners import create_master_report, create_matchup_workbook, run_matchup
 
 
-def _parse_max_copies(items: List[str]) -> dict:
-    """Parses KEY=INT constraints against FLEX_CARD_NAMES (exact or unique substring match)."""
-    overrides = {}
+def _parse_max_copies(items: List[str], flex_card_names: Sequence[str]) -> Dict[str, int]:
+    """Parses CARD=INT constraints against the target spec's flex card names (exact or unique substring)."""
+    overrides: Dict[str, int] = {}
     for raw in items:
         if "=" not in raw:
             raise ValueError(f"Invalid --max-copies entry '{raw}', expected CARD=INT.")
         key, val_s = raw.split("=", 1)
         key, val = key.strip(), int(val_s.strip())
-        if key in FLEX_CARD_NAMES:
+        if not flex_card_names:
             overrides[key] = val
             continue
-        matches = [n for n in FLEX_CARD_NAMES if key.lower() in n.lower()]
+        if key in flex_card_names:
+            overrides[key] = val
+            continue
+        matches = [n for n in flex_card_names if key.lower() in n.lower()]
         if len(matches) != 1:
-            raise ValueError(f"Ambiguous or unknown flex card '{key}' in --max-copies (matches={matches}).")
+            raise ValueError(
+                f"Ambiguous or unknown flex card '{key}' in --max-copies (matches={matches})."
+            )
         overrides[matches[0]] = val
     return overrides
 
@@ -81,9 +89,20 @@ def print_generation_summary(gen: int, ranked: List[EvaluationResult], elapsed: 
     print(f"{'=' * 92}")
 
 
-def main():
+def main(argv: Optional[Sequence[str]] = None):
     parser = argparse.ArgumentParser(
-        description="Genetic Algorithm Deck Optimizer for Blue Sky Knight, Altmile"
+        description="Unified Deck-Agnostic Genetic Algorithm Deck Optimizer (CR 4.59)"
+    )
+    parser.add_argument(
+        "--target",
+        type=str,
+        default="altmile",
+        help=f"Registered GA target spec (available: {', '.join(list_specs())}; default: altmile)",
+    )
+    parser.add_argument(
+        "--list-targets",
+        action="store_true",
+        help="List all registered GA deck specs and exit",
     )
     parser.add_argument("--pop-size", type=int, default=24, help="Population size per generation (default: 24)")
     parser.add_argument("--generations", type=int, default=25, help="Maximum number of generations to evolve (default: 25)")
@@ -98,21 +117,21 @@ def main():
     parser.add_argument(
         "--patience",
         type=int,
-        default=6,
-        help="Early-stop after N consecutive stagnant generations (0 to disable, default: 6)",
+        default=None,
+        help="Early-stop after N consecutive stagnant generations (0 to disable, default: spec default)",
     )
     parser.add_argument("--crossover-rate", type=float, default=0.75, help="Crossover probability (default: 0.75)")
     parser.add_argument(
         "--stage1-matches",
         type=int,
-        default=80,
-        help="Stage 1 screening matches per opponent (default: 80)",
+        default=None,
+        help="Stage 1 screening matches per opponent (default: spec default)",
     )
     parser.add_argument(
         "--stage2-matches",
         type=int,
-        default=220,
-        help="Stage 2 additional validation matches per opponent for Top-K (default: 220)",
+        default=None,
+        help="Stage 2 additional validation matches per opponent for Top-K (default: spec default)",
     )
     parser.add_argument("--top-k", type=int, default=6, help="Number of top candidates promoted to Stage 2 (default: 6)")
     parser.add_argument(
@@ -131,13 +150,13 @@ def main():
     parser.add_argument(
         "--opponents",
         nargs="+",
-        default=list(DEFAULT_META_OPPONENTS),
-        help="List of opponent profile keys for the gauntlet",
+        default=None,
+        help="List of opponent profile keys for the gauntlet (default: spec's default gauntlet)",
     )
     parser.add_argument(
         "--full-meta",
         action="store_true",
-        help="Use all 11 meta opponents (7 default + estacion, overlord_172rec, liael_odium_utlsu, maxtune_aichi)",
+        help="Use the target spec's full meta opponent pool (training + holdout archetypes)",
     )
     parser.add_argument(
         "--rotate-seeds",
@@ -150,13 +169,13 @@ def main():
         "--no-rotate-seeds",
         dest="rotate_seeds",
         action="store_false",
-        help="Keep identical CRN seed across all generations (legacy behavior)",
+        help="Keep identical CRN seed across all generations",
     )
     parser.add_argument(
         "--max-seed-ratio",
         type=float,
-        default=0.40,
-        help="Maximum fraction of Generation 0 occupied by warm-start seeds (default: 0.40)",
+        default=None,
+        help="Maximum fraction of Generation 0 occupied by warm-start seeds (default: spec default)",
     )
     parser.add_argument(
         "--min-seed-distance",
@@ -173,8 +192,8 @@ def main():
     parser.add_argument(
         "--immigrant-rate",
         type=float,
-        default=0.12,
-        help="Fraction of fresh uniform-explore immigrants injected every generation (default: 0.12)",
+        default=None,
+        help="Fraction of fresh uniform-explore immigrants injected every generation (default: spec default)",
     )
     parser.add_argument(
         "--holdout-matches",
@@ -191,18 +210,24 @@ def main():
     parser.add_argument(
         "--holdout-full-meta",
         action="store_true",
-        help="Evaluate final holdout validation across all 11 meta decks (including 4 unseen archetypes)",
+        help="Evaluate final holdout validation across the target spec's full meta pool",
     )
     parser.add_argument(
         "--profile-key",
         type=str,
-        default="altmile_ga_champion",
-        help="Profile key when saving the winning deck to data/decks/altmile.json",
+        default=None,
+        help="Profile key when saving the winning deck to data/decks/<archetype>.json",
+    )
+    parser.add_argument(
+        "--profile-name",
+        type=str,
+        default=None,
+        help="Custom display name for the saved champion deck profile",
     )
     parser.add_argument(
         "--no-save-deck",
         action="store_true",
-        help="Do not upsert the champion profile into data/decks/altmile.json",
+        help="Do not upsert the champion profile into data/decks/<archetype>.json",
     )
     parser.add_argument(
         "--final-benchmark",
@@ -219,31 +244,60 @@ def main():
     parser.add_argument(
         "--history-filename",
         type=str,
-        default="altmile_ga_evolution_history.json",
+        default=None,
         help="Output JSON filename under reports/ for evolution history",
     )
 
-    args = parser.parse_args()
-    max_copy_overrides = _parse_max_copies(args.max_copies)
-    opponents = list(FULL_META_OPPONENTS) if args.full_meta else list(args.opponents)
-    holdout_opponents = list(FULL_META_OPPONENTS) if (args.holdout_full_meta or args.full_meta) else opponents
+    args = parser.parse_args(argv)
+
+    if args.list_targets:
+        print("Registered GA Targets:")
+        print("-" * 72)
+        for key in list_specs():
+            sp = get_spec(key)
+            print(
+                f"  {sp.name:<18} | {sp.display_name:<24} | "
+                f"Archetype: {sp.archetype:<15} | Flex genes: {len(sp.flex_card_names)}"
+            )
+        print("-" * 72)
+        return
+
+    spec = get_spec(args.target)
+    max_copy_overrides = _parse_max_copies(args.max_copies, spec.flex_card_names)
+    opponents = (
+        list(spec.full_meta_opponents)
+        if args.full_meta
+        else (list(args.opponents) if args.opponents else list(spec.default_opponents))
+    )
+    holdout_opponents = (
+        list(spec.full_meta_opponents)
+        if (args.holdout_full_meta or args.full_meta)
+        else opponents
+    )
+    stage1_matches = spec.default_stage1_matches if args.stage1_matches is None else args.stage1_matches
+    stage2_matches = spec.default_stage2_matches if args.stage2_matches is None else args.stage2_matches
+    patience = spec.default_patience if args.patience is None else args.patience
+    max_seed_ratio = spec.default_max_seed_ratio if args.max_seed_ratio is None else args.max_seed_ratio
+    immigrant_rate = spec.default_immigrant_rate if args.immigrant_rate is None else args.immigrant_rate
+    profile_key = args.profile_key or spec.default_profile_key
+    history_filename = args.history_filename or spec.default_history_filename
 
     print("=" * 92)
-    print("   ALTMILE GENETIC ALGORITHM DECK OPTIMIZER (CR ver. 4.59 | Two-Stage CRN Racing)")
+    print(f"   GENETIC ALGORITHM DECK OPTIMIZER | TARGET: {spec.display_name.upper()} ({spec.name})")
     print("=" * 92)
     print(
         f"Population: {args.pop_size} | Max Generations: {args.generations} | "
-        f"Patience: {args.patience if args.patience > 0 else 'Disabled'} | "
+        f"Patience: {patience if patience > 0 else 'Disabled'} | "
         f"Elitism: {args.elitism} (minL1={args.min_elite_distance}) | Top-K: {args.top_k} | Workers: {args.workers}"
     )
     print(
-        f"Stage 1: {args.stage1_matches} matches/opp | Stage 2: +{args.stage2_matches} matches/opp | "
+        f"Stage 1: {stage1_matches} matches/opp | Stage 2: +{stage2_matches} matches/opp | "
         f"Mutation: {args.mutation_rate*100:.0f}% (Hyper: {args.hypermutation_rate*100:.0f}%) | "
         f"Fitness: {(1.0-args.min_wr_weight)*100:.0f}% Mean WR + {args.min_wr_weight*100:.0f}% Min WR"
     )
     print(
-        f"Anti-Overfit     : RotateSeeds={args.rotate_seeds} | SeedCap={args.max_seed_ratio*100:.0f}% (minL1={args.min_seed_distance}) | "
-        f"Immig/Gen={args.immigrant_rate*100:.0f}% | Holdout={args.holdout_matches} matches x {len(holdout_opponents)} opps"
+        f"Anti-Overfit     : RotateSeeds={args.rotate_seeds} | SeedCap={max_seed_ratio*100:.0f}% (minL1={args.min_seed_distance}) | "
+        f"Immig/Gen={immigrant_rate*100:.0f}% | Holdout={args.holdout_matches} matches x {len(holdout_opponents)} opps"
     )
     if max_copy_overrides:
         caps_str = ", ".join(f"{k} <= {v}" for k, v in max_copy_overrides.items())
@@ -252,27 +306,28 @@ def main():
     print("=" * 92)
 
     t_total = time.time()
-    optimizer = AltmileGAOptimizer(
+    optimizer = GenericGAOptimizer(
+        spec=spec,
         pop_size=args.pop_size,
         generations=args.generations,
         elitism_count=args.elitism,
         mutation_rate=args.mutation_rate,
         crossover_rate=args.crossover_rate,
-        stage1_matches=args.stage1_matches,
-        stage2_matches=args.stage2_matches,
+        stage1_matches=stage1_matches,
+        stage2_matches=stage2_matches,
         top_k=args.top_k,
         min_wr_weight=args.min_wr_weight,
         opponents=opponents,
         seed=args.seed,
         workers=args.workers,
         rotate_seeds_per_gen=args.rotate_seeds,
-        patience=args.patience,
+        patience=patience,
         hypermutation_rate=args.hypermutation_rate,
         max_copy_overrides=max_copy_overrides,
-        max_seed_ratio=args.max_seed_ratio,
+        max_seed_ratio=max_seed_ratio,
         min_seed_distance=args.min_seed_distance,
         min_elite_distance=args.min_elite_distance,
-        immigrant_rate=args.immigrant_rate,
+        immigrant_rate=immigrant_rate,
         holdout_matches=args.holdout_matches,
         holdout_top_k=args.holdout_top_k,
         holdout_opponents=holdout_opponents,
@@ -288,7 +343,7 @@ def main():
         gseed = last_hist.get("gen_seed", args.seed)
         if optimizer.patience is not None:
             status_tag = (
-                f"🔥 HYPERMUTATION ACTIVE (mut={eff_mut*100:.0f}% + fresh immigrants)"
+                f"HYPERMUTATION ACTIVE (mut={eff_mut*100:.0f}% + fresh immigrants)"
                 if hyper
                 else f"Normal (mut={eff_mut*100:.0f}%)"
             )
@@ -337,34 +392,38 @@ def main():
     for card_name, count in champion.chromosome.to_main_deck().items():
         print(f"  {count}x {card_name}")
 
-    saved = save_ga_champion_and_history(
+    saved = save_generic_champion_and_history(
+        spec=spec,
         champion=champion,
         history=optimizer.history,
-        profile_key=args.profile_key,
+        profile_key=profile_key,
+        profile_name=args.profile_name,
         upsert_to_decks=not args.no_save_deck,
-        history_filename=args.history_filename,
+        history_filename=history_filename,
         max_copy_overrides=max_copy_overrides,
         holdout_summary=optimizer.holdout_summary,
     )
     print(f"\nSaved Evolution History JSON : {saved['history_json']}")
     if "deck_json" in saved:
-        print(f"Upserted Champion Profile    : {saved['deck_json']} (key='{args.profile_key}')")
+        print(f"Upserted Champion Profile    : {saved['deck_json']} (key='{profile_key}')")
 
     if args.final_benchmark > 0 and not args.no_save_deck:
         print(
-            f"\nRunning Final Precision Gauntlet ({args.final_benchmark} matches/opponent) for '{args.profile_key}'..."
+            f"\nRunning Final Precision Gauntlet ({args.final_benchmark} matches/opponent) for '{profile_key}'..."
         )
         all_res = []
         for idx, opp in enumerate(opponents, start=1):
             res = run_matchup(
-                deck1_key=args.profile_key,
+                deck1_key=profile_key,
                 deck2_key=opp,
                 total_matches=args.final_benchmark,
                 seed_base=args.seed + 900000 + idx * 10000,
             )
             create_matchup_workbook(res)
             all_res.append(res)
-        master_path = config.get_report_path(f"Altmile_GA_Champion_{args.final_benchmark}_Matches_Master_Report.xlsx")
+        master_path = config.get_report_path(
+            f"{spec.name}_GA_Champion_{args.final_benchmark}_Matches_Master_Report.xlsx"
+        )
         create_master_report(all_res, output_path=str(master_path))
         print(f"Final Master Excel Report    : {master_path}")
 

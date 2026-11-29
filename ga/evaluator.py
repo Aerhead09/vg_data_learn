@@ -1,7 +1,8 @@
 """
-Altmile Genetic Algorithm - Two-Stage CRN Monte Carlo Evaluator
-===============================================================
-Evaluates AltmileChromosome candidates against the 7-deck meta gauntlet using:
+Deck-Agnostic Genetic Algorithm - Two-Stage CRN Monte Carlo Evaluator
+=====================================================================
+Evaluates any deck chromosome (Altmile, Liael=Draconis, FlexDeckSpec, or custom
+BaseDeckSpec targets) against a configurable meta gauntlet using:
 1. Worker-level cached card database (`VanguardGameEngine(..., db=_WORKER_DB)`)
    for zero disk I/O overhead during evolution.
 2. Common Random Numbers (CRN): identical seed sequences and 50/50 First/Second
@@ -17,7 +18,6 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import config
 from core.engine import VanguardGameEngine
 from core.orchestrator import HeuristicPolicyEngine
-from ga.chromosome import AltmileChromosome
 from ga.gene_space import DEFAULT_META_OPPONENTS
 
 
@@ -30,6 +30,17 @@ def _get_worker_db() -> Dict[str, Any]:
     if _WORKER_DB is None:
         _WORKER_DB = config.load_card_database()
     return _WORKER_DB
+
+
+def _chrom_to_profile_dict(chrom: Any, label: str) -> Dict[str, Any]:
+    """Extracts a simulator deck profile dictionary from any chromosome type."""
+    if hasattr(chrom, "to_profile_dict"):
+        return chrom.to_profile_dict(name=label)
+    if hasattr(chrom, "to_deck_profile"):
+        return chrom.to_deck_profile(name=label)
+    raise TypeError(
+        f"Chromosome of type {type(chrom).__name__} must implement to_profile_dict() or to_deck_profile()."
+    )
 
 
 @dataclass
@@ -78,7 +89,7 @@ class MatchupMetrics:
 
 @dataclass
 class EvaluationResult:
-    chromosome: AltmileChromosome
+    chromosome: Any
     matchups: Dict[str, MatchupMetrics] = field(default_factory=dict)
     mean_wr: float = 0.0
     min_wr: float = 0.0
@@ -94,13 +105,15 @@ def _simulate_single_matchup_batch(
     opponent_key: str,
     num_matches: int,
     seed_start: int,
+    candidate_profile_key: str = CANDIDATE_PROFILE_KEY,
 ) -> MatchupMetrics:
     """
-    Executes `num_matches` between `profile_dict` (as `altmile_ga_candidate`) and
-    `opponent_key` with a strict 50% Going First / 50% Going Second split.
+    Executes `num_matches` between `profile_dict` (registered in-memory under
+    `candidate_profile_key`) and `opponent_key` with a strict 50% Going First /
+    50% Going Second split.
     """
     db = _get_worker_db()
-    db["deck_profiles"][CANDIDATE_PROFILE_KEY] = profile_dict
+    db["deck_profiles"][candidate_profile_key] = profile_dict
 
     half = max(1, num_matches // 2)
     total = half * 2
@@ -109,11 +122,11 @@ def _simulate_single_matchup_batch(
     wins_second = 0
     total_turns = 0
 
-    # First half: Altmile Candidate goes FIRST (P1)
+    # First half: Candidate goes FIRST (P1)
     for g_idx in range(1, half + 1):
         seed = seed_start + g_idx
         engine = VanguardGameEngine(
-            CANDIDATE_PROFILE_KEY,
+            candidate_profile_key,
             opponent_key,
             seed=seed,
             verbose=False,
@@ -126,12 +139,12 @@ def _simulate_single_matchup_batch(
             wins_first += 1
         total_turns += engine.turn
 
-    # Second half: Opponent goes FIRST (P1), Altmile Candidate goes SECOND (P2)
+    # Second half: Opponent goes FIRST (P1), Candidate goes SECOND (P2)
     for g_idx in range(half + 1, total + 1):
         seed = seed_start + g_idx
         engine = VanguardGameEngine(
             opponent_key,
-            CANDIDATE_PROFILE_KEY,
+            candidate_profile_key,
             seed=seed,
             verbose=False,
             telemetry=None,
@@ -154,10 +167,10 @@ def _simulate_single_matchup_batch(
 
 
 def _evaluate_candidate_worker(
-    args: Tuple[Dict[str, Any], Sequence[str], int, int]
+    args: Tuple[Dict[str, Any], Sequence[str], int, int, str]
 ) -> Dict[str, MatchupMetrics]:
     """Worker entrypoint for evaluating one chromosome across all opponents."""
-    profile_dict, opponents, matches_per_opp, seed_base = args
+    profile_dict, opponents, matches_per_opp, seed_base, candidate_profile_key = args
     metrics_by_opp: Dict[str, MatchupMetrics] = {}
     for idx, opp_key in enumerate(opponents):
         opp_seed = seed_base + (idx + 1) * 100000
@@ -166,12 +179,13 @@ def _evaluate_candidate_worker(
             opponent_key=opp_key,
             num_matches=matches_per_opp,
             seed_start=opp_seed,
+            candidate_profile_key=candidate_profile_key,
         )
     return metrics_by_opp
 
 
 def compute_aggregate_fitness(
-    chrom: AltmileChromosome,
+    chrom: Any,
     matchups: Dict[str, MatchupMetrics],
     min_wr_weight: float = 0.20,
     stage_reached: int = 1,
@@ -211,8 +225,8 @@ def compute_aggregate_fitness(
 
 class TwoStageGAEvaluator:
     """
-    Manages Stage 1 (Screening) and Stage 2 (Top-K Deep Validation) Monte Carlo
-    evaluations with signature-based caching and optional multiprocessing.
+    Deck-agnostic Stage 1 (Screening) + Stage 2 (Top-K Deep Validation) Monte Carlo
+    evaluator with signature-based caching and optional multiprocessing.
     """
 
     def __init__(
@@ -223,6 +237,7 @@ class TwoStageGAEvaluator:
         top_k: int = 6,
         min_wr_weight: float = 0.20,
         workers: int = 1,
+        candidate_profile_key: str = CANDIDATE_PROFILE_KEY,
     ):
         self.opponents = tuple(opponents)
         self.stage1_matches = max(2, (stage1_matches // 2) * 2)
@@ -230,11 +245,12 @@ class TwoStageGAEvaluator:
         self.top_k = max(1, top_k)
         self.min_wr_weight = min_wr_weight
         self.workers = max(1, workers)
-        self._stage_cache: Dict[Tuple[str, int, int], Dict[str, MatchupMetrics]] = {}
+        self.candidate_profile_key = candidate_profile_key
+        self._stage_cache: Dict[Tuple[Any, int, int], Dict[str, MatchupMetrics]] = {}
 
     def _run_batch(
         self,
-        chromosomes: Sequence[AltmileChromosome],
+        chromosomes: Sequence[Any],
         matches_per_opp: int,
         seed_base: int,
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
@@ -242,7 +258,7 @@ class TwoStageGAEvaluator:
     ) -> List[Dict[str, MatchupMetrics]]:
         results: List[Optional[Dict[str, MatchupMetrics]]] = [None] * len(chromosomes)
         to_compute_indices: List[int] = []
-        to_compute_tasks: List[Tuple[Dict[str, Any], Sequence[str], int, int]] = []
+        to_compute_tasks: List[Tuple[Dict[str, Any], Sequence[str], int, int, str]] = []
 
         for idx, chrom in enumerate(chromosomes):
             cache_key = (chrom.signature(), matches_per_opp, seed_base)
@@ -252,10 +268,11 @@ class TwoStageGAEvaluator:
                 to_compute_indices.append(idx)
                 to_compute_tasks.append(
                     (
-                        chrom.to_profile_dict(name=f"GA Candidate #{idx+1}"),
+                        _chrom_to_profile_dict(chrom, f"GA Candidate #{idx+1}"),
                         self.opponents,
                         matches_per_opp,
                         seed_base,
+                        self.candidate_profile_key,
                     )
                 )
 
@@ -296,7 +313,7 @@ class TwoStageGAEvaluator:
 
     def evaluate_population(
         self,
-        population: Sequence[AltmileChromosome],
+        population: Sequence[Any],
         seed_base: int = 42,
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
     ) -> List[EvaluationResult]:

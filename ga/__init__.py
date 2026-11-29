@@ -1,9 +1,12 @@
 """
-Altmile Genetic Algorithm (`ga`) Package
-========================================
-Constrained evolutionary deck optimizer for Blue Sky Knight, Altmile.
+Deck-Agnostic Genetic Algorithm (`ga`) Package
+==============================================
+Unified constrained evolutionary deck optimization framework supporting any
+Cardfight!! Vanguard archetype via `BaseDeckSpec` / `FlexDeckSpec`, plus full
+backward-compatible exports for the built-in Altmile reference implementation.
 """
 
+from ga.base import BaseDeckSpec, GeneSpec
 from ga.chromosome import (
     AltmileChromosome,
     chromosome_distance,
@@ -36,25 +39,54 @@ from ga.operators import (
     select_diverse_seeds,
     tournament_select,
 )
+from ga.optimizer import (
+    GenericGAOptimizer,
+    save_generic_champion_and_history,
+    tournament_select_generic,
+)
+from ga.registry import SPEC_REGISTRY, get_spec, list_specs, register_spec
 from ga.reporter import AltmileGAOptimizer, save_ga_champion_and_history
+from ga.specs import (
+    AltmileDeckSpec,
+    DraconisDeckSpec,
+    FlexChromosome,
+    FlexDeckSpec,
+)
 
 __all__ = [
+    # Deck-agnostic framework
+    "BaseDeckSpec",
+    "FlexChromosome",
+    "FlexDeckSpec",
+    "GeneSpec",
+    "GenericGAOptimizer",
+    "SPEC_REGISTRY",
+    "get_spec",
+    "list_specs",
+    "register_spec",
+    "save_generic_champion_and_history",
+    "tournament_select_generic",
+    # Built-in deck specs
+    "AltmileDeckSpec",
+    "DraconisDeckSpec",
+    # Shared evaluator
+    "EvaluationResult",
+    "MatchupMetrics",
+    "TwoStageGAEvaluator",
+    "compute_aggregate_fitness",
+    # Backward-compatible Altmile exports
     "AltmileChromosome",
     "AltmileGAOptimizer",
     "DEFAULT_META_OPPONENTS",
-    "EvaluationResult",
     "FIXED_MAIN_DECK_CORE",
     "FLEX_CARD_NAMES",
     "FLEX_GENE_SPECS",
     "FLEX_SPEC_MAP",
     "FULL_META_OPPONENTS",
-    "MatchupMetrics",
     "OVERTRIGGER_CHOICES",
     "REGALIS_PIECE_CHOICES",
-    "TwoStageGAEvaluator",
     "UNSEEN_META_OPPONENTS",
     "chromosome_distance",
-    "compute_aggregate_fitness",
     "crossover",
     "initialize_population",
     "load_unique_altmile_seeds",
