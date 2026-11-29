@@ -11,19 +11,19 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import config
 from ga.base import BaseDeckSpec
-from ga_draconis.chromosome import (
+from ga.specs.draconis.chromosome import (
     DraconisChromosome,
     chromosome_distance,
     load_unique_draconis_seeds,
     population_diversity,
     validate_legality,
 )
-from ga_draconis.gene_space import (
+from ga.specs.draconis.gene_space import (
     FLEX_CARD_NAMES,
     FULL_META_OPPONENTS,
     TRAINING_META_OPPONENTS,
 )
-from ga_draconis.operators import (
+from ga.specs.draconis.operators import (
     crossover,
     initialize_population,
     mutate,

@@ -48,8 +48,7 @@ The simulator currently supports **15 deck archetypes (55 deck profiles)** acros
 │   ├── evaluator.py      # Shared TwoStageGAEvaluator (CRN + Two-Stage Racing)
 │   ├── optimizer.py      # Shared GenericGAOptimizer & history/profile persistence
 │   ├── registry.py       # Central target registry for `--target <name>`
-│   └── specs/            # Plug-and-play FlexDeckSpec & built-in deck adapters
-├── ga_draconis/          # Trigger+Sentinel+Flex chromosome & operators (used via DraconisDeckSpec)
+│   └── specs/            # Plug-and-play FlexDeckSpec & built-in deck specs
 ├── runners/              # Monte Carlo match runner & Excel workbook reporter
 ├── data/                 # Modular JSON database (cards/, decks/, deck_tunings/, rulings.json)
 ├── scripts/benchmarks/   # Ad-hoc matchup and multi-deck benchmark scripts

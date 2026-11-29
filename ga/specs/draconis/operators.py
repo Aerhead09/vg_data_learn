@@ -8,8 +8,8 @@ exploring triggers, sentinels, OverTriggers, Regalis Pieces, and all 14 flex car
 import random
 from typing import List, Optional, Sequence, Tuple
 
-from ga_draconis.chromosome import DraconisChromosome, chromosome_distance
-from ga_draconis.gene_space import (
+from ga.specs.draconis.chromosome import DraconisChromosome, chromosome_distance
+from ga.specs.draconis.gene_space import (
     FLEX_CARD_NAMES,
     FLEX_SPEC_MAP,
     OVERTRIGGER_CHOICES,
@@ -33,21 +33,18 @@ def repair_chromosome(chrom: DraconisChromosome, rng: random.Random) -> Draconis
     if c.regalis_piece not in REGALIS_PIECE_CHOICES:
         c.regalis_piece = rng.choice(REGALIS_PIECE_CHOICES)
 
-    # 1. Clamp Heal & Sentinels (CR: max 4 Sentinels total, Elementaria <= 1)
     c.invig_heal = max(0, min(4, int(c.invig_heal)))
     c.elementaria = 1 if int(c.elementaria) >= 1 else 0
     c.pg_unit = max(0, min(4, int(c.pg_unit)))
     if c.elementaria + c.pg_unit > 4:
         c.pg_unit = 4 - c.elementaria
 
-    # 2. Repair 11 non-heal, non-OT triggers with Crit <= 8 and each card in [0..4]
     c.crit_blade = max(0, min(4, int(c.crit_blade)))
     c.crit_epona = max(0, min(4, int(c.crit_epona)))
     c.front_alpacc = max(0, min(4, int(c.front_alpacc)))
     c.draw_idylon = max(0, min(4, int(c.draw_idylon)))
     c.front_shargaon = max(0, min(4, int(c.front_shargaon)))
 
-    # Enforce Crit <= 8 (already <= 8 since each <= 4, guard explicitly anyway)
     while c.crit_blade + c.crit_epona > 8:
         if c.crit_epona > 0:
             c.crit_epona -= 1
@@ -76,12 +73,10 @@ def repair_chromosome(chrom: DraconisChromosome, rng: random.Random) -> Draconis
             pick = rng.choice(removable)
             setattr(c, pick, getattr(c, pick) - 1)
 
-    # 3. Clamp flex card counts to [min_copies..max_copies]
     for name in FLEX_CARD_NAMES:
         spec = FLEX_SPEC_MAP[name]
         c.flex_counts[name] = max(spec.min_copies, min(spec.max_copies, int(c.flex_counts.get(name, 0))))
 
-    # 4. Balance flex counts to exact target_flex_sum (so Main Deck == 50)
     target = c.target_flex_sum
     cur = sum(c.flex_counts.values())
     for _ in range(120):
@@ -115,7 +110,6 @@ def random_chromosome(
     reg = rng.choice(REGALIS_PIECE_CHOICES)
     invig = rng.randint(0, 4)
 
-    # Sample trigger split freely (Crit 4..8, rest Front/Draw)
     crit_tot = rng.randint(4, 8) if not uniform_explore else rng.randint(0, 8)
     c_blade = rng.randint(max(0, crit_tot - 4), min(4, crit_tot))
     c_epona = crit_tot - c_blade
@@ -126,7 +120,6 @@ def random_chromosome(
     rem_t -= d_idy
     f_sha = min(4, rem_t)
 
-    # Sample sentinels (mostly 3-4, occasionally 2 for open exploration)
     sent_tot = rng.choices([2, 3, 4], weights=[1, 4, 6], k=1)[0] if not uniform_explore else rng.randint(0, 4)
     elem = rng.randint(0, min(1, sent_tot))
     pg = sent_tot - elem
@@ -134,13 +127,7 @@ def random_chromosome(
     flex = {}
     for name in FLEX_CARD_NAMES:
         spec = FLEX_SPEC_MAP[name]
-        if uniform_explore:
-            flex[name] = rng.randint(spec.min_copies, spec.max_copies)
-        else:
-            # Slightly bias core pieces toward healthy ranges while keeping full 0..4 exploration
-            hi = spec.max_copies
-            lo = spec.min_copies
-            flex[name] = rng.randint(lo, hi)
+        flex[name] = rng.randint(spec.min_copies, spec.max_copies)
 
     raw = DraconisChromosome(
         overtrigger=ot,
@@ -196,7 +183,6 @@ def mutate(
     c = parent.copy(origin_label=origin_label)
     mutated = False
 
-    # 1. Swap 1-2 copies between two flex cards
     n_swaps = 2 if rng.random() < mutation_rate else 1
     for _ in range(n_swaps):
         inc = [n for n in FLEX_CARD_NAMES if c.flex_counts[n] < FLEX_SPEC_MAP[n].max_copies]
@@ -208,7 +194,6 @@ def mutate(
                 c.flex_counts[b] -= 1
                 mutated = True
 
-    # 2. Mutate trigger split
     if rng.random() < mutation_rate:
         trg_fields = ["crit_blade", "crit_epona", "front_alpacc", "draw_idylon", "front_shargaon"]
         a, b = rng.sample(trg_fields, 2)
@@ -220,7 +205,6 @@ def mutate(
         c.invig_heal = max(0, min(4, c.invig_heal + rng.choice((-1, 1))))
         mutated = True
 
-    # 3. Mutate Sentinels (Elementaria toggle or 3 <-> 4 PG)
     if rng.random() < (mutation_rate * 0.5):
         if rng.random() < 0.5:
             c.elementaria = 1 - c.elementaria
@@ -228,7 +212,6 @@ def mutate(
             c.pg_unit = max(0, min(4, c.pg_unit + rng.choice((-1, 1))))
         mutated = True
 
-    # 4. Mutate OverTrigger or Regalis Piece
     if rng.random() < (mutation_rate * 0.45):
         c.overtrigger = rng.choice(OVERTRIGGER_CHOICES)
         mutated = True

@@ -9,8 +9,9 @@ Fated One of Sacred Time, Liael=Draconis with ONLY mandatory CR 4.59 rules:
 - Regalis Piece <= 1, Ace Unit <= 1, max 4 copies per card name (including Ride Deck)
 """
 
-from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
+
+from ga.base import GeneSpec
 
 STARTER_CARD: str = "号笛の奏者 ビルニスタ"
 
@@ -71,17 +72,6 @@ UNSEEN_HOLDOUT_OPPONENTS: Tuple[str, ...] = (
 )
 
 FULL_META_OPPONENTS: Tuple[str, ...] = TRAINING_META_OPPONENTS + UNSEEN_HOLDOUT_OPPONENTS
-
-
-@dataclass(frozen=True)
-class GeneSpec:
-    card_name: str
-    min_copies: int
-    max_copies: int
-    grade: int
-    role: str
-    ride_deck_copies: int = 0
-    prior_weight: int = 2
 
 
 FLEX_GENE_SPECS: Tuple[GeneSpec, ...] = (

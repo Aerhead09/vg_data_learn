@@ -18,12 +18,15 @@ if str(ROOT_DIR) not in sys.path:
 
 import config
 from core.engine import VanguardGameEngine
-from ga_draconis import (
-    DraconisGAOptimizer,
+from ga import DraconisDeckSpec, GenericGAOptimizer
+from ga.specs.draconis import (
+    crossover,
+    initialize_population,
     load_unique_draconis_seeds,
+    mutate,
+    random_chromosome,
     validate_legality,
 )
-from ga_draconis.operators import crossover, initialize_population, mutate, random_chromosome
 
 
 class TestDraconisGA(unittest.TestCase):
@@ -74,7 +77,8 @@ class TestDraconisGA(unittest.TestCase):
         self.assertLessEqual(seed_cnt, 6)
 
     def test_04_two_gen_smoke_evolution(self):
-        opt = DraconisGAOptimizer(
+        opt = GenericGAOptimizer(
+            spec=DraconisDeckSpec(),
             pop_size=6,
             generations=2,
             elitism_count=2,

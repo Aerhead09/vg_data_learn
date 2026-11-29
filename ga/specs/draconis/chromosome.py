@@ -8,7 +8,7 @@ Regalis Piece, and 14 flex cards) and strictly validates mandatory CR 4.59 rules
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from ga_draconis.gene_space import (
+from ga.specs.draconis.gene_space import (
     ALPACC_ALIASES,
     CREST_CARD,
     CRIT_BLADE,
@@ -137,6 +137,13 @@ class DraconisChromosome:
             "main_deck": self.to_main_deck(),
         }
 
+    def to_profile_dict(
+        self,
+        name: str = "Liael=Draconis GA Candidate",
+        deck_id: str = "GA-DRACONIS",
+    ) -> Dict[str, Any]:
+        return self.to_deck_profile(name=name, deck_id=deck_id)
+
     def short_summary(self) -> str:
         ot_map = {
             "栄典の光竜神 アマルティノア": "Amar",
@@ -178,7 +185,6 @@ def validate_legality(chrom: DraconisChromosome) -> Tuple[bool, List[str]]:
     if chrom.regalis_piece not in REGALIS_PIECE_CHOICES:
         errs.append(f"Invalid Regalis Piece: {chrom.regalis_piece}")
 
-    # Mandatory Trigger rules: exact 4 Heals, Crit <= 8, each card 0..4, 11 non-heal/non-OT triggers = 16 total
     if not (0 <= chrom.invig_heal <= 4):
         errs.append(f"Invalid invig_heal: {chrom.invig_heal}")
     for fname, val in (
@@ -198,7 +204,6 @@ def validate_legality(chrom: DraconisChromosome) -> Tuple[bool, List[str]]:
     if non_heal_non_ot != 11:
         errs.append(f"Non-heal/non-OT triggers must equal 11, got {non_heal_non_ot}")
 
-    # Mandatory Sentinel rules: Elementaria <= 1, total Sentinels <= 4
     if chrom.elementaria not in (0, 1):
         errs.append(f"Elementaria count must be 0 or 1, got {chrom.elementaria}")
     if not (0 <= chrom.pg_unit <= 4):
@@ -206,7 +211,6 @@ def validate_legality(chrom: DraconisChromosome) -> Tuple[bool, List[str]]:
     if chrom.total_sentinels > 4:
         errs.append(f"Total Sentinels exceed 4: {chrom.total_sentinels}")
 
-    # Flex card bounds + CR max 4 total (main + ride deck) + Ace <= 1
     for name in FLEX_CARD_NAMES:
         spec = FLEX_SPEC_MAP[name]
         cnt = int(chrom.flex_counts.get(name, 0))
@@ -246,7 +250,7 @@ def from_deck_profile(profile: Dict[str, Any], origin_label: str = "seed") -> Dr
         elif cname == HEAL_INVIG:
             invig += cnt
         elif cname in VANILLA_HEAL_ALIASES:
-            pass  # Derived as 4 - invig
+            pass
         elif cname == CRIT_BLADE:
             c_blade += cnt
         elif cname in VANILLA_CRIT_ALIASES:
@@ -264,7 +268,6 @@ def from_deck_profile(profile: Dict[str, Any], origin_label: str = "seed") -> Dr
         elif cname in FLEX_SPEC_MAP:
             flex[cname] += cnt
 
-    # If a seed had >4 vanilla crits (e.g. 4 Epona + 4 Flogal = 8), map up to 4 to crit_blade
     if c_van > 4:
         overflow = c_van - 4
         c_van = 4
