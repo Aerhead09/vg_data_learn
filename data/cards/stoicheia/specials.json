@@ -1,0 +1,62 @@
+{
+  "舞羅主疾・トークン": {
+    "canonical_key": "舞羅主疾・トークン",
+    "code": "DZ-TOKEN/001",
+    "print_codes": [
+      "DZ-TOKEN/001"
+    ],
+    "jp_name": "舞羅主疾・トークン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Token Unit",
+    "category": "specials",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "token"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT](RC): Tidak bisa berpindah ke circle lain. Kebal terhadap efek kartu lawan.",
+      "[ACT](RC)[1/Turn]: COST[Taruh hingga 3 rear-guard lain sebagai Plant Gauge di bawah unit ini], Draw 1 kartu.",
+      "[CONT](RC): Selama giliranmu, jika vanguard Grade 3+, setiap 3 Plant Gauge memberikan semua unit front row Power +5000."
+    ],
+    "ruling_note": null
+  },
+  "プラント・トークン": {
+    "canonical_key": "プラント・トークン",
+    "code": "DZ-TOKEN/PLANT",
+    "print_codes": [
+      "DZ-TOKEN/PLANT"
+    ],
+    "jp_name": "プラント・トークン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Token Unit",
+    "category": "specials",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "token"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT](RC): Plant Token. Grade 0 / Boost."
+    ],
+    "ruling_note": null
+  }
+}

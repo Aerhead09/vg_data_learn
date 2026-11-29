@@ -1,0 +1,34 @@
+{
+  "Mystery Creepy Artillery": {
+    "canonical_key": "Mystery Creepy Artillery",
+    "code": "DZ-BT15/027",
+    "print_codes": [
+      "DZ-BT15/027"
+    ],
+    "jp_name": "ミステリー・クリーピー・アーティラリー",
+    "en_name": "Mystery Creepy Artillery",
+    "aliases": [
+      "ミステリー・クリーピー・アーティラリー"
+    ],
+    "grade": 2,
+    "type": "Blitz Order",
+    "category": "blitz_orders",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Maksimal 2 lembar dalam deck. Jika Grade vanguard kamu lebih rendah dari lawan, dapat dimainkan mengabaikan Grade.",
+      "Remove kartu ini, unit yang diserang mendapat Power +15000 sampai akhir battle. Jika lawan melakukan Persona Ride giliran ini, Power +5000 lagi (total +20000)."
+    ],
+    "ruling_note": null
+  }
+}

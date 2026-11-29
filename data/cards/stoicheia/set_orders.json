@@ -1,0 +1,127 @@
+{
+  "泡沫結界・幻影侵蝕": {
+    "canonical_key": "泡沫結界・幻影侵蝕",
+    "code": "DZ-BT17/T02",
+    "print_codes": [
+      "DZ-BT17/T02"
+    ],
+    "jp_name": "泡沫結界・幻影侵蝕",
+    "en_name": "Token: Erosion Fantôme Cage",
+    "aliases": [
+      "Token: Erosion Fantôme Cage"
+    ],
+    "grade": 3,
+    "type": "Token Set Order",
+    "category": "set_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "set_order",
+      "token"
+    ],
+    "effects_lang": "jp",
+    "effects": [
+      "[CONT](Order Zone): Cannot ride G3+ other than 赫月の大魔法師 ゼーリス “幻創”.",
+      "[CONT](Order Zone): All normal Mirage units gain Intercept and Boost and back row intercept.",
+      "[CONT](Order Zone): G3 Mirage units gain Shield +10000.",
+      "[CONT](Order Zone): G3 Mirage units on Crimson Moon marker gain Power +5000 and target immunity."
+    ],
+    "ruling_note": null
+  },
+  "回復魔法 エクスルーナス": {
+    "canonical_key": "回復魔法 エクスルーナス",
+    "code": "DZ-BT14/114",
+    "print_codes": [
+      "DZ-BT14/114"
+    ],
+    "jp_name": "回復魔法 エクスルーナス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Set Order",
+    "category": "set_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "set_order"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Max 1 in deck.",
+      "[ACT](Order Zone): If VG is G3+ Magick Caster, COST[Rest this card], call 1 non-sentinel normal unit from drop to RC."
+    ],
+    "ruling_note": null
+  },
+  "促進魔法 ヴォクストール": {
+    "canonical_key": "促進魔法 ヴォクストール",
+    "code": "DZ-BT14/115",
+    "print_codes": [
+      "DZ-BT14/115"
+    ],
+    "jp_name": "促進魔法 ヴォクストール",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Set Order",
+    "category": "set_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "set_order"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Max 1 in deck.",
+      "[ACT](Order Zone): If VG is G2+ Magick Caster, COST[Rest this card], draw 1 card, discard 1 card."
+    ],
+    "ruling_note": null
+  },
+  "強化魔法 スタルキング": {
+    "canonical_key": "強化魔法 スタルキング",
+    "code": "DZ-BT14/116",
+    "print_codes": [
+      "DZ-BT14/116"
+    ],
+    "jp_name": "強化魔法 スタルキング",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Set Order",
+    "category": "set_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "set_order"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Max 1 in deck.",
+      "[ACT](Order Zone): If VG is G1+ Magick Caster, COST[Rest this card], 1 unit gets Power +5000 until end of turn."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "純黒の影は闇に蠢く": {
+    "canonical_key": "純黒の影は闇に蠢く",
+    "code": "DZ-SS10/019",
+    "print_codes": [
+      "DZ-SS10/019"
+    ],
+    "jp_name": "純黒の影は闇に蠢く",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Regalis Piece",
+      "[AUTO]: Call hingga 2 normal unit berbeda nama tanpa sentinel dari drop yang total grade-nya <= grade VG ke (RC)."
+    ],
+    "ruling_note": null
+  }
+}

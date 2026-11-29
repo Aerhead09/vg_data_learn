@@ -1,0 +1,1821 @@
+{
+  "G0 Flash Knight, Millius": {
+    "canonical_key": "G0 Flash Knight, Millius",
+    "code": "DZ-SS20/005",
+    "print_codes": [
+      "DZ-SS20/005"
+    ],
+    "jp_name": "閃きの騎士 ミーリウス",
+    "en_name": "Flash Knight, Millius",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua (Going Second), Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "G1 Knight of Thin Moon, Felax": {
+    "canonical_key": "G1 Knight of Thin Moon, Felax",
+    "code": "DZ-SS20/004",
+    "print_codes": [
+      "DZ-SS20/004"
+    ],
+    "jp_name": "繊月の騎士 フェレックス",
+    "en_name": "Knight of Thin Moon, Felax",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (VC) karena di-ride di atas 'Flash Knight, Millius', Draw 1 kartu, dan kamu mendapatkan Crest 'Blue Sky Knight, Altmile'.",
+      "[CONT](RC): Selama giliranmu, jika kamu memiliki Crest 'Blue Sky Knight, Altmile', unit ini mendapat Power +2000 (menjadi 10000)."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Absolute Blade, Livarot": {
+    "canonical_key": "G2 Knight of Absolute Blade, Livarot",
+    "code": "DZ-SS20/003",
+    "print_codes": [
+      "DZ-SS20/003"
+    ],
+    "jp_name": "絶剣の騎士 リヴァーロ",
+    "en_name": "Knight of Absolute Blade, Livarot",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh kartu Grade 3 bernama 'Altmile', COST [Soul-Blast (1)], cari dari deck-mu hingga 1 kartu Grade 2 yang hanya memiliki klan <Royal Paladin>, ungkap dan masukkan ke tanganmu, lalu kocok deck.",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard-mu adalah Grade 3 atau lebih bernama 'Altmile', pada giliran ini kamu TIDAK melakukan Stride ATAU G-Zone-mu memiliki 2 atau lebih kartu terbuka, dan pada Battle Phase ini belum ada unit yang dipanggil oleh kemampuan Rear-Guard-mu, COST [Counter-Blast (1)], cari dari deck-mu hingga 1 kartu Grade 2 <Royal Paladin> dengan nama berbeda dari unit ini, panggil ke (RC), lalu kocok deck.",
+      "[AUTO](Soul/Drop): Saat G-Unit-mu melakukan Stride, COST [taruh kartu ini ke bagian bawah deck-mu (atau kembali ke Ride Deck terbuka jika berasal dari Ride Deck)], pilih 1 kartu Heart bernama 'Altmile', dan sampai akhir giliran, biaya Counter-Blast berikutnya yang dibayar untuk kemampuan kartu tersebut berkurang 1 (CB -1).",
+      "[CONT](RC): Jika G-Zone-mu memiliki 2 atau lebih kartu terbuka, unit ini mendapat Power +5000 (aktif di kedua giliran, menjadi 15000)."
+    ],
+    "ruling_note": null
+  },
+  "G3 Blue Sky Knight, Altmile": {
+    "canonical_key": "G3 Blue Sky Knight, Altmile",
+    "code": "DZ-SS20/002",
+    "print_codes": [
+      "DZ-SS20/002"
+    ],
+    "jp_name": "青天の騎士 アルトマイル",
+    "en_name": "Blue Sky Knight, Altmile",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 11000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "heart",
+      "normal_unit",
+      "vanguard"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Catatan Crest]: Base Power menjadi 13000 saat memiliki Crest 'Blue Sky Knight, Altmile'. Tidak memiliki ikon Persona Ride.",
+      "[CONT](VC) GB2: Selama giliranmu, semua unit di barisan depanmu mendapat Power +5000. (Catatan aturan: Tidak aktif saat kartu ini sedang berstatus Heart di bawah G-Unit).",
+      "[AUTO](VC): Saat G-Unit-mu melakukan Stride, COST [Counter-Blast (1)], pilih hingga 2 kartu dari tanganmu, panggil ke (RC) berbeda, pilih hingga 2 unitmu, dan mereka mendapat Power +5000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Twin Sword (10k Shield)": {
+    "canonical_key": "G2 Knight of Twin Sword (10k Shield)",
+    "code": "DZ-SS20/006",
+    "print_codes": [
+      "DZ-SS20/006"
+    ],
+    "jp_name": "ナイト・オブ・ツインソード",
+    "en_name": "Knight of Twin Sword",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC), jika kamu memiliki Crest 'Blue Sky Knight, Altmile', COST [Counter-Blast (1) atau Soul-Blast (2)], dan Draw 1 kartu.",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard-mu adalah Grade 3 atau lebih bernama 'Altmile', pada giliran ini kamu TIDAK melakukan Stride ATAU G-Zone-mu memiliki 2 atau lebih kartu terbuka, dan pada Battle Phase ini belum ada unit yang dipanggil oleh kemampuan Rear-Guard-mu, COST [Counter-Blast (1)], cari dari deck-mu hingga 1 kartu Grade 2 <Royal Paladin> dengan nama berbeda dari unit ini, panggil ke (RC), lalu kocok deck.",
+      "[CONT](RC/GC): Jika kamu memiliki Crest 'Blue Sky Knight, Altmile', unit ini mendapat Shield +5000 (total 10000 Shield). Jika G-Zone-mu memiliki 2 atau lebih kartu terbuka, unit ini mendapat Power +5000 (menjadi 15000 di kedua giliran)."
+    ],
+    "ruling_note": null
+  },
+  "G2 Soaring Knight, Whitfred": {
+    "canonical_key": "G2 Soaring Knight, Whitfred",
+    "code": "DZ-SS20/007",
+    "print_codes": [
+      "DZ-SS20/007"
+    ],
+    "jp_name": "雄飛の騎士 ウィフトレッド",
+    "en_name": "Soaring Knight, Whitfred",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](Deck/Hand/RC): Jika kamu memiliki Vanguard <Royal Paladin>, kartu ini dianggap hanya memiliki klan <Royal Paladin>.",
+      "[AUTO](RC): Saat unit ini menyerang, jika kamu memiliki Vanguard Grade 3 atau lebih bernama 'Altmile', unit ini mendapat Power +5000 untuk pertempuran itu. Jika unit ini dipanggil ke (RC) oleh kemampuan kartu pada giliran ini, dapat Power +10000 (bukan +5000, menjadi 20000 dasar).",
+      "[AUTO](Drop): Saat Vanguard-mu diserang, jika kamu memiliki Crest 'Blue Sky Knight, Altmile', COST [taruh kartu ini dari Drop ke bagian bawah deck-mu], dan Vanguard-mu mendapat Power +10000 untuk pertempuran itu. (Maksimal 1 kartu dengan nama ini per giliran)."
+    ],
+    "ruling_note": null
+  },
+  "G3 Knight of Great Spear (G2 in Deck/Drop)": {
+    "canonical_key": "G3 Knight of Great Spear (G2 in Deck/Drop)",
+    "code": "DZ-SS20/012",
+    "print_codes": [
+      "DZ-SS20/012"
+    ],
+    "jp_name": "ナイト・オブ・グレートスピア",
+    "en_name": "Knight of Great Spear",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT](Deck/Drop): Jika kamu memiliki Crest 'Blue Sky Knight, Altmile', kartu ini mendapat Grade -1 (dianggap Grade 2 di dalam Deck dan Drop Zone).",
+      "[AUTO]: Saat unit ini muncul di (RC), jika kamu memiliki Crest 'Blue Sky Knight, Altmile', COST [Energy-Blast (3)], cari dari deck-mu hingga 1 kartu 'Knight of Great Spear', ungkap dan masukkan ke tanganmu, lalu kocok deck.",
+      "[AUTO]: Saat kartu ini dibuang dari tangan untuk membayar biaya Stride (hanya untuk Stride umum seperti Gablade, TIDAK BISA untuk Aerial Altmile kecuali nama Altmile), Draw 1 kartu.",
+      "[CONT](RC) GB1: Selama giliranmu, unit ini mendapat Power +5000 (menjadi 18000)."
+    ],
+    "ruling_note": null
+  },
+  "G1 Laurel Knight, Sicilus": {
+    "canonical_key": "G1 Laurel Knight, Sicilus",
+    "code": "DZ-SS20/009",
+    "print_codes": [
+      "DZ-SS20/009"
+    ],
+    "jp_name": "月桂の騎士 シシルス",
+    "en_name": "Laurel Knight, Sicilus",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](Hand): Saat kamu membayar biaya untuk Stride, kartu ini mendapat Grade +2 (dihitung sebagai Grade 3, namun untuk Aerial Altmile yang mewajibkan buang G3 bernama 'Altmile', gunakan efek [ACT](Hand) di bawah untuk mengambil G3 Altmile dulu).",
+      "[ACT](Hand): Jika Vanguard-mu adalah 'Blue Sky Knight, Altmile' atau G-Zone-mu memiliki kartu terbuka, COST [buang kartu ini dari tangan], cari dari Deck atau Drop Zone-mu hingga 1 kartu Grade 3 bernama 'Altmile', masukkan ke tanganmu, dan jika mencari dari Deck, kocok deck.",
+      "[CONT](RC) GB1: Selama giliranmu, unit ini mendapat Power +2000 (menjadi 10000)."
+    ],
+    "ruling_note": null
+  },
+  "G1 Lustration Dragon": {
+    "canonical_key": "G1 Lustration Dragon",
+    "code": "DZ-SS20/010",
+    "print_codes": [
+      "DZ-SS20/010"
+    ],
+    "jp_name": "ラストレイション・ドラゴン",
+    "en_name": "Lustration Dragon",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC) atau ditaruh di (GC), jika kamu memiliki Crest 'Blue Sky Knight, Altmile', COST [taruh total 2 kartu Grade 2 dengan nama berbeda dari Drop Zone-mu ke bagian bawah deck dengan urutan bebas], dan sampai akhir pertempuran/giliran: jika di (RC) dapat Power +5000 (menjadi 13000), jika di (GC) dapat Shield +10000 (menjadi 15000 Shield)."
+    ],
+    "ruling_note": null
+  },
+  "G1 Knight of Reform, Pir": {
+    "canonical_key": "G1 Knight of Reform, Pir",
+    "code": "DZ-SS20/011",
+    "print_codes": [
+      "DZ-SS20/011"
+    ],
+    "jp_name": "変革の騎士 ピール",
+    "en_name": "Knight of Reform, Pir",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[ACT](RC)[1/Turn]: Jika kamu memiliki Crest 'Blue Sky Knight, Altmile', COST [taruh 1 kartu Grade 2 dari tangan atau Drop Zone-mu ke bagian bawah deck], unit ini mendapat Power +2000 sampai akhir giliran (menjadi 10000), dan jika kamu menaruh kartu dari tangan, Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "G0 Barcgal (Aichi)": {
+    "canonical_key": "G0 Barcgal (Aichi)",
+    "code": "DZ-SS14/004",
+    "print_codes": [
+      "DZ-SS14/004"
+    ],
+    "jp_name": "ばーくがる",
+    "en_name": "Barcgal",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua (Going Second), Draw 1 kartu.",
+      "[Catatan Wingal]: Dapat dipanggil dari Soul ke (RC) oleh efek G1 Wingal saat Wingal di-ride."
+    ],
+    "ruling_note": null
+  },
+  "G1 Wingal (Aichi)": {
+    "canonical_key": "G1 Wingal (Aichi)",
+    "code": "DZ-SS14/003",
+    "print_codes": [
+      "DZ-SS14/003"
+    ],
+    "jp_name": "うぃんがる",
+    "en_name": "Wingal",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (VC), COST [ungkap 1 kartu Grade 3 ber-Aichi Icon dari Ride Deck-mu], pilih 1 'Barcgal' dari Soul-mu, dan panggil ke (RC).",
+      "[CONT](RC): Saat unit ini mem-boost 'Blaster Blade', unit ini mendapat Power +5000 (menjadi 13000 boost)."
+    ],
+    "ruling_note": null
+  },
+  "G2 Blaster Blade (Aichi)": {
+    "canonical_key": "G2 Blaster Blade (Aichi)",
+    "code": "DZ-SS14/002",
+    "print_codes": [
+      "DZ-SS14/002"
+    ],
+    "jp_name": "ブラスター・ブレード",
+    "en_name": "Blaster Blade",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (VC) atau (RC), COST [ungkap 1 Grade 3 ber-Aichi Icon dari Ride Deck (atau jika VG-mu G3+ ber-Aichi Icon) & bayar Counter-Blast (1) atau Energy-Blast (3)], pilih 1 Rear-Guard lawan, dan retire unit tersebut.",
+      "[CONT](RC): Selama giliranmu, jika kamu memiliki Vanguard Grade 3 atau lebih ber-Aichi Icon, unit ini mendapat Power +2000 (atau +5000 saat kondisi terpenuhi)."
+    ],
+    "ruling_note": null
+  },
+  "G3 King of Knights, Alfred (Aichi)": {
+    "canonical_key": "G3 King of Knights, Alfred (Aichi)",
+    "code": "DZ-SS14/001",
+    "print_codes": [
+      "DZ-SS14/001"
+    ],
+    "jp_name": "騎士王 アルフレッド",
+    "en_name": "King of Knights, Alfred",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit",
+      "persona_ride"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Kartu ini tetap mengaktifkan Persona Ride meskipun di-Normal Ride di atas Vanguard Grade 3 bernama berbeda, selama Grade 3 tersebut memiliki Aichi Icon.",
+      "[CONT](VC): Selama giliranmu, unit ini TIDAK BISA di-boost, dan mendapat Power +2000 untuk setiap Rear-Guard yang kamu miliki. Jika kamu memiliki 3 atau lebih Rear-Guard, unit ini mendapat Drive +1 (melakukan total 3 drive check; PENTING: ini adalah efek modifikasi 'Drive +1', BUKAN keyword ability 'Triple Drive', sehingga Elementaria Sanctitude lawan TETAP WAJIB bayar biaya buang kartu). Jika kamu memiliki 4 atau lebih Rear-Guard dan melakukan Persona Ride pada giliran ini, unit ini mendapat Critical +1 (menjadi Critical 2).",
+      "[AUTO](VC)[1/Turn]: Saat unit ini menyerang, COST [Counter-Blast (1)], cari dari deck-mu hingga 2 kartu yang memiliki Aichi Icon, panggil keduanya ke (RC) di kolom vertikal yang sama (1 depan & 1 belakang), lalu kocok deck. Jika Vanguard lawan Grade 3 atau lebih, kedua unit yang dipanggil tersebut mendapat Power +5000 sampai akhir giliran."
+    ],
+    "ruling_note": "Drive +1 pada Alfred hanya menambah hitungan drive check menjadi 3, bukan memberikan keyword 'Triple Drive'. Lawan yang melempar Elementaria Sanctitude untuk menahan serangan Alfred tetap wajib membayar COST buang 1 kartu dari tangan."
+  },
+  "G3 Soul Saver Dragon (Aichi)": {
+    "canonical_key": "G3 Soul Saver Dragon (Aichi)",
+    "code": "DZ-SS14/006",
+    "print_codes": [
+      "DZ-SS14/006"
+    ],
+    "jp_name": "ソウルセイバー・ドラゴン",
+    "en_name": "Soul Saver Dragon",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit",
+      "persona_ride"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Mengaktifkan Persona Ride saat di-Normal Ride di atas Grade 3 bernama berbeda yang memiliki Aichi Icon.",
+      "[ACT](VC)[1/Turn]: COST [Counter-Blast (1) & Soul-Blast (1) kartu Grade 3 ber-Aichi Icon], sampai akhir giliran unit ini mendapat: '[AUTO](VC)[1/Turn]: Saat unit ini menyerang, pilih 1 kolom (atau 2 kolom jika kamu melakukan Persona Ride giliran ini), [Stand] semua Rear-Guard-mu di kolom tersebut, dan mereka mendapat Power +5000 sampai akhir giliran.'",
+      "[CONT](GC): Jika Vanguard-mu memiliki Aichi Icon, kartu ini mendapat Shield +10000 (menjadi 10000 Shield saat dipakai guard)."
+    ],
+    "ruling_note": null
+  },
+  "G3 Solitary Knight, Gancelot": {
+    "canonical_key": "G3 Solitary Knight, Gancelot",
+    "code": "DZ-BT12",
+    "print_codes": [
+      "DZ-BT12"
+    ],
+    "jp_name": "孤高の騎士 ガンスロッド",
+    "en_name": "Solitary Knight, Gancelot",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](RC): Selama giliranmu, jika G-Zone-mu kosong (0 kartu) dan kamu memiliki 'Blaster Blade' di Soul atau (RC), unit ini mendapat Power +10000 dan Critical +1 (menjadi 23000 Power, Critical 2).",
+      "[AUTO](RC): Di akhir pertempuran di mana unit ini menyerang, jika kamu memiliki Vanguard dengan Aichi Icon, COST [taruh unit ini ke bagian bawah deck], pilih hingga 1 'Blaster Blade' dari Soul-mu, dan masukkan ke tanganmu (atau panggil)."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Silence, Gallatin (Aichi)": {
+    "canonical_key": "G2 Knight of Silence, Gallatin (Aichi)",
+    "code": "DZ-SS14/008",
+    "print_codes": [
+      "DZ-SS14/008"
+    ],
+    "jp_name": "沈黙の騎士 ギャラティン",
+    "en_name": "Knight of Silence, Gallatin",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat unit ini menyerang, jika kamu memiliki Vanguard Grade 3 atau lebih ber-Aichi Icon, unit ini mendapat Power +5000 untuk pertempuran itu.",
+      "[AUTO](Drop)[1/Turn]: Saat Vanguard Grade 3 atau lebih ber-Aichi Icon milikmu diserang, COST [Bind kartu ini dari Drop], dan Vanguard-mu mendapat Power +10000 untuk pertempuran itu."
+    ],
+    "ruling_note": null
+  },
+  "G2 High Dog Breeder, Akane (Aichi)": {
+    "canonical_key": "G2 High Dog Breeder, Akane (Aichi)",
+    "code": "DZ-SS16",
+    "print_codes": [
+      "DZ-SS16"
+    ],
+    "jp_name": "ハイドッグブリーダー アカネ",
+    "en_name": "High Dog Breeder, Akane",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC), jika kamu memiliki Vanguard ber-Aichi Icon, COST [Counter-Blast (1)], cari dari deck-mu hingga 1 kartu Grade 1 atau kurang ber-ras <High Beast> (seperti Pongal atau Cerrgaon), panggil ke (RC) di kolom yang sama dengan unit ini, lalu kocok deck.",
+      "[AUTO](RC): Saat unit ini menyerang dan di-boost oleh <High Beast>, jika Vanguard-mu Grade 3 atau lebih, unit ini mendapat Power +5000 untuk pertempuran itu."
+    ],
+    "ruling_note": null
+  },
+  "G1 Pongal (Aichi)": {
+    "canonical_key": "G1 Pongal (Aichi)",
+    "code": "DZ-SS16",
+    "print_codes": [
+      "DZ-SS16"
+    ],
+    "jp_name": "ぽーんがる",
+    "en_name": "Pongal",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (High Beast)",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "high_beast",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Di akhir pertempuran di mana unit ini mem-boost unit yang memiliki Aichi Icon, COST [masukkan unit ini ke dalam Soul], lihat 5 kartu teratas deck-mu, pilih hingga 1 kartu Grade 3 non-Regalis Piece dari antaranya, ungkap dan masukkan ke tanganmu, lalu kocok deck."
+    ],
+    "ruling_note": null
+  },
+  "G1 Lake Maiden, Lien (Aichi)": {
+    "canonical_key": "G1 Lake Maiden, Lien (Aichi)",
+    "code": "DZ-SS14/011",
+    "print_codes": [
+      "DZ-SS14/011"
+    ],
+    "jp_name": "湖の巫女 リアン",
+    "en_name": "Lake Maiden, Lien",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "aichi_icon",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan pada Ride Phase, jika kamu memiliki Vanguard ber-Aichi Icon, kamu bisa memanggil kartu ini ke (RC) dalam posisi [Rest]; atau COST [Soul-Blast (1)] untuk memanggilnya ke (RC) dalam posisi [Stand].",
+      "[AUTO]: Saat unit ini muncul di (RC), kamu bisa Draw 1 kartu, lalu pilih 1 kartu dari tanganmu dan buang (discard)."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Starry Skies, Zero (Gallatin)": {
+    "canonical_key": "G2 Knight of Starry Skies, Zero (Gallatin)",
+    "code": "D-PR/1239",
+    "print_codes": [
+      "D-PR/1239"
+    ],
+    "jp_name": "星空の騎士 ゼロ",
+    "en_name": "Knight of Starry Skies, Zero",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Kartu ini juga dianggap bernama 'Knight of Silence, Gallatin'.",
+      "[AUTO]: Saat unit ini muncul di (RC), jika kamu tidak memiliki Rear-Guard lain dengan nama yang sama dengan unit ini, COST [Counter-Blast (1) (atau Energy-Blast (3) jika Vanguard-mu hanya memiliki klan <Royal Paladin>)], dan Draw 1 kartu.",
+      "[AUTO](RC): Saat unit ini menyerang unit Grade 3 atau lebih, unit ini mendapat Power +5000 untuk pertempuran itu. Jika kamu memiliki 4 atau lebih unit, dapat Power +10000 (bukan +5000, menjadi 20000).",
+      "[AUTO](RC)[1/Turn]: Saat unit ini menyerang, jika Vanguard-mu hanya memiliki klan <Royal Paladin> dan melakukan Persona Ride giliran ini, COST [Soul-Blast (2)], lawan tidak bisa mengaktifkan kemampuan [AUTO] dari kartunya selama pertempuran itu."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Divine White, Yscudyyd (Ace)": {
+    "canonical_key": "G2 Knight of Divine White, Yscudyyd (Ace)",
+    "code": "DZ-SS08/004EN",
+    "print_codes": [
+      "DZ-SS08/004EN"
+    ],
+    "jp_name": "聖白の騎士 イスクディート",
+    "en_name": "Knight of Divine White, Yscudyyd",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit (Ace Unit)",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "ace_unit",
+      "normal_unit",
+      "unique_skill"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Ace Unit]: Kamu hanya boleh membawa maksimal 1 Ace Unit di dalam deck.",
+      "[Unique Skill] [AUTO](RC): Saat unit ini muncul di (RC) selain saat Battle Phase, unit ini mendapat Power +5000 sampai akhir giliran. COST [Energy-Blast (3)], lihat 7 kartu teratas dari deck-mu, pilih hingga 1 Normal Unit dengan Grade sama atau lebih kecil dari Grade Vanguard-mu, panggil ke (RC), pilih unit itu atau unit ini, dan sampai akhir giliran lawan berikutnya, unit yang dipilih tidak bisa dipilih atau diretir oleh kemampuan kartu lawan. Kocok deck. (Unique Skill hanya dapat digunakan total 1 kali per pertarungan).",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard lawan adalah Grade 3 atau lebih, unit ini mendapat Power +5000 sampai akhir pertempuran itu, dan jika kamu memiliki 4 atau lebih Rear-Guard, dapat Power +5000 lagi (total +10000 Power)."
+    ],
+    "ruling_note": null
+  },
+  "G1 Cerrgaon": {
+    "canonical_key": "G1 Cerrgaon",
+    "code": "D-BT10/011",
+    "print_codes": [
+      "D-BT10/011",
+      "DZ-SS14/009"
+    ],
+    "jp_name": "せるがおん",
+    "en_name": "Cerrgaon",
+    "aliases": [
+      "Cerrgaon",
+      "せるがおん",
+      "セルガオン"
+    ],
+    "grade": 1,
+    "type": "Normal Unit (High Beast)",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "high_beast",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](RC): Selama giliranmu, jika kamu sudah memainkan Order pada giliran ini ATAU jumlah Rear-Guard-mu lebih banyak daripada Rear-Guard lawan, unit ini mendapat Power +5000 (menjadi 13000).",
+      "[AUTO](RC): Di akhir pertempuran di mana unit ini mem-boost, jika jumlah Rear-Guard-mu lebih banyak daripada Rear-Guard lawan (atau kondisi terpenuhi), COST [retire unit ini], lihat 2 kartu teratas deck-mu, pilih hingga 1 kartu dari antaranya dan masukkan ke tanganmu, lalu taruh sisanya di bagian bawah deck."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of True Courage, Azenciel": {
+    "canonical_key": "G2 Knight of True Courage, Azenciel",
+    "code": "DZ-BT17/102",
+    "print_codes": [
+      "DZ-BT17/102"
+    ],
+    "jp_name": "真勇の騎士 アゼンシオル",
+    "en_name": "Knight of True Courage, Azenciel",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh unit Grade 3, jika nama asli unit tersebut adalah 'Fated One of Miracles, Rezael', tempatkan 1 Gate of the Moon Token (月の門・トークン) ke dalam Order Zone-mu."
+    ],
+    "ruling_note": null
+  },
+  "G1 Sincere Scout, Bentesta": {
+    "canonical_key": "G1 Sincere Scout, Bentesta",
+    "code": "DZ-BT17/105",
+    "print_codes": [
+      "DZ-BT17/105"
+    ],
+    "jp_name": "真誠の斥候 ベンテスタ",
+    "en_name": "Sincere Scout, Bentesta",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh 'Knight of True Courage, Azenciel', lihat 7 kartu teratas deck-mu, pilih hingga 1 kartu dengan 'Rezael' atau 'Phantasm True Beast (幻真獣)' pada namanya, perlihatkan dan masukkan ke tangan, lalu kocok deck. Jika tidak ada kartu yang diperlihatkan, kamu dapat memanggil unit ini ke (RC). Jika dipanggil ke (RC), Soul Charge (1)."
+    ],
+    "ruling_note": null
+  },
+  "G0 Wings of Aspiration, Soel": {
+    "canonical_key": "G0 Wings of Aspiration, Soel",
+    "code": "DZ-BT01/117",
+    "print_codes": [
+      "DZ-BT01/117"
+    ],
+    "jp_name": "大望の翼 ソエル",
+    "en_name": "Wings of Aspiration, Soel",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu adalah giliran kedua (Going Second), Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "G3 Fated One of Miracles, Rezael": {
+    "canonical_key": "G3 Fated One of Miracles, Rezael",
+    "code": "DZ-BT01/010",
+    "print_codes": [
+      "DZ-BT01/010"
+    ],
+    "jp_name": "奇跡の運命者 レザエル",
+    "en_name": "Fated One of Miracles, Rezael",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "twin_drive"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](VC): Saat unit ini menyerang Vanguard lawan, COST [Counter-Blast (1)], pilih hingga 2 kartu dengan Grade berbeda dari Drop-mu dengan total Grade kurang dari atau sama dengan jumlah kartu di Damage Zone-mu, panggil keduanya ke (RC).",
+      "[DIVINE SKILL]-[ACT](VC): COST [Soul-Blast (1)], kembalikan semua Critical Trigger [☆] dari Drop-mu ke dalam deck, lalu kocok deck-mu. Sampai akhir giliran, unit ini mendapat Drive +1. Selama sisa fight ini, kamu tidak dapat melakukan Ride pada unit yang tidak memiliki 'Rezael' pada namanya, dan kamu mendapatkan kemampuan: 'Saat unit Trigger selain [Heal] terungkap dari Damage Check-mu, jika Damage Zone-mu 5 atau lebih, pilih 1 kartu dari Damage Zone-mu, pulihkan (Heal 1 ke Drop), dan kamu kehilangan kemampuan ini.' (Divine Skill hanya 1 kali per fight)."
+    ],
+    "ruling_note": "Divine Skill Rezael memberikan 'Drive +1' (Twin Drive + 1 = total 3 drive check), BUKAN keyword ability 'Triple Drive'. Maka melawan Rezael G3 dengan Divine Skill, Elementaria Sanctitude lawan TETAP WAJIB MEMBAYAR COST [Buang 1 kartu]."
+  },
+  "G4 Miracle of the Moon, Rezael Veritas": {
+    "canonical_key": "G4 Miracle of the Moon, Rezael Veritas",
+    "code": "DZ-BT17/010",
+    "print_codes": [
+      "DZ-BT17/010"
+    ],
+    "jp_name": "月の奇跡 レザエル・ヴェリタス",
+    "en_name": "Miracle of the Moon, Rezael Veritas",
+    "aliases": [],
+    "grade": 4,
+    "type": "Normal Unit (Triple Drive)",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "triple_drive"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[CONT]: Kartu ini hanya bisa di-ride di atas unit yang memiliki 'Rezael' pada namanya.",
+      "[CONT](VC): Selama giliranmu, semua unitmu mendapat Power +5000. Jika kamu memiliki 'Fated One of Miracles, Rezael' di Soul atau Drop-mu, unit ini mendapatkan seluruh kemampuan [Divine Skill] yang dimiliki unit tersebut.",
+      "[AUTO](VC)[1/Turn]: Saat unit ini menyerang, COST [Counter-Blast (1)], pilih hingga 2 kartu Grade 2 atau lebih dengan nama berbeda dari Drop-mu, panggil ke (RC). Selanjutnya, COST [Buang 1 kartu dari tanganmu dengan nama sama dengan unit ini atau kartu dengan 'Phantasm True Beast (幻真獣)' pada namanya], pilih 1 kartu Grade 3 atau kurang dari Drop-mu, panggil ke (RC), dan sampai akhir giliran, semua unit yang dipanggil oleh efek ini mendapat Power +5000."
+    ],
+    "ruling_note": "Unit ini memiliki icon keyword ability 『Triple Drive』 tercetak. Maka saat unit ini menyerang, Elementaria Sanctitude lawan BISA dimainkan tanpa membayar biaya buang kartu (GRATIS / 0 Discard)!"
+  },
+  "G3 Phantasm True Beast of Twin Skies, Freivulvz": {
+    "canonical_key": "G3 Phantasm True Beast of Twin Skies, Freivulvz",
+    "code": "DZ-BT17/011",
+    "print_codes": [
+      "DZ-BT17/011"
+    ],
+    "jp_name": "双天の幻真獣 フレイヴルズ",
+    "en_name": "Phantasm True Beast of Twin Skies, Freivulvz",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "phantom",
+      "twin_drive"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[CONT](RC)/(GC): Unit ini mendapat Shield +10000. Jika di Order Zone-mu terdapat 'Gate of the Moon (月の門)', unit ini juga mendapatkan 'Intercept'.",
+      "[CONT]: Jika di Order Zone-mu terdapat 'Gate of the Moon (月の門)', kartu ini mendapatkan semua kemampuan berikut:",
+      "  • [AUTO](RC): Saat unit ini menyerang, jika Vanguard lawan Grade 3 atau lebih, selama pertempuran itu unit ini mendapat Power +5000.",
+      "  • [AUTO](Front-Row RC)[1/Turn]: Pada akhir pertempuran Vanguard-mu 'Miracle of the Moon, Rezael Veritas' menyerang, jika unit ini dipanggil pada giliran ini oleh kemampuan Vanguard-mu, dan Vanguard-mu belum melakukan Stand pada battle phase ini: COST [Rest unit ini, dan pilih 2 kartu dengan 'Phantasm True Beast (幻真獣)' pada namanya dari Drop-mu, masukkan ke bagian bawah deck-mu dengan urutan sesukamu], Stand Vanguard-mu, sampai akhir giliran Vanguard-mu mendapat Drive -3 (menjadi 0 Drive), dan tingkatkan Power Vanguard-mu sebesar Power unit ini!"
+    ],
+    "ruling_note": null
+  },
+  "G2 Flower Rain Angel": {
+    "canonical_key": "G2 Flower Rain Angel",
+    "code": "DZ-BT17/034",
+    "print_codes": [
+      "DZ-BT17/034"
+    ],
+    "jp_name": "フラワーレイン・エンジェル",
+    "en_name": "Flower Rain Angel",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "phantom"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini dipanggil ke (RC) dari tangan, kamu dapat memilih dan memperlihatkan 1 kartu Grade 3 dengan 'Rezael' pada namanya dari Ride Deck-mu. Jika kamu memperlihatkannya, atau jika Vanguard-mu adalah Grade 3 atau lebih dengan 'Rezael' pada namanya: COST [Counter-Blast (1)], lakukan salah satu dari pilihan berikut:",
+      "  • Draw 1 kartu.",
+      "  • Di luar Battle Phase, jika di Order Zone-mu terdapat 'Gate of the Moon (月の門)', pilih 1 kartu Grade 2 atau lebih dari Drop-mu, panggil ke (RC).",
+      "[CONT](RC): Jika Vanguard-mu adalah Grade 3 atau lebih dengan 'Rezael' pada namanya, unit ini mendapatkan 'Boost'."
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Vast Grace, Orcades": {
+    "canonical_key": "G2 Knight of Vast Grace, Orcades",
+    "code": "DZ-BT14/014",
+    "print_codes": [
+      "DZ-BT14/014"
+    ],
+    "jp_name": "鴻恩の騎士 オルカデス",
+    "en_name": "Knight of Vast Grace, Orcades",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini dipanggil ke (RC) dari tangan, kamu dapat memilih dan memperlihatkan 1 kartu Grade 3 dengan 'Rezael' pada namanya dari Ride Deck-mu. Jika kamu memperlihatkannya, atau jika Vanguard-mu adalah Grade 3 atau lebih dengan 'Rezael' pada namanya: cari dari deck-mu hingga 1 Normal Unit tanpa kemampuan Sentinel (PG) dengan Grade kurang dari atau sama dengan Grade Vanguard-mu, buang kartu tersebut ke Drop Zone, lalu kocok deck-mu.",
+      "[AUTO](RC): Saat unit ini menyerang Vanguard lawan, jika Vanguard-mu adalah Grade 3 atau lebih dengan 'Rezael' pada namanya: selama pertempuran itu unit ini mendapat Power +5000, dan pada akhir pertempuran itu, masukkan unit ini ke dalam Soul, lalu Draw 1 kartu. Jika kamu telah menggunakan [Divine Skill] pada pertarungan ini, unit ini mendapat Power +10000 (bukan +5000)."
+    ],
+    "ruling_note": null
+  },
+  "G2 Phantasm True Beast of Miracles, Refistol": {
+    "canonical_key": "G2 Phantasm True Beast of Miracles, Refistol",
+    "code": "DZ-BT08/012",
+    "print_codes": [
+      "DZ-BT08/012"
+    ],
+    "jp_name": "奇跡の幻真獣 リフィストール",
+    "en_name": "Phantasm True Beast of Miracles, Refistol",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Phantasm True Beast",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini dipanggil ke (RC), COST [Counter-Blast (1)], lihat 7 kartu teratas deck-mu, pilih hingga 1 kartu Grade 3 atau lebih dengan 'Rezael' pada namanya, perlihatkan dan masukkan ke tangan, lalu kocok deck. Jika tidak ada kartu yang diperlihatkan, lakukan Counter-Charge (1).",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard-mu adalah Grade 3 atau lebih dengan 'Rezael' pada namanya, unit ini mendapat Power +5000. Selanjutnya, jika unit ini dipanggil ke (RC) pada giliran ini oleh kemampuan Vanguard 'Rezael'-mu dan jumlah Damage Zone-mu 4 atau lebih, unit ini mendapat Power +10000 (bukan +5000). Jika unit ini mendapat Power +10000 dengan efek tersebut dan ini adalah pertempuran ke-5 pada giliran ini, lawan TIDAK DAPAT memanggil unit Sentinel (PG) dari tangan ke (GC)!"
+    ],
+    "ruling_note": null
+  },
+  "G2 Knight of Swift Bow, Nilberis": {
+    "canonical_key": "G2 Knight of Swift Bow, Nilberis",
+    "code": "DZ-BT02/011",
+    "print_codes": [
+      "DZ-BT02/011"
+    ],
+    "jp_name": "迅弓の騎士 ニルベリス",
+    "en_name": "Knight of Swift Bow, Nilberis",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini dipanggil ke (RC) oleh kemampuan Vanguard Grade 3 atau lebih, unit ini mendapat Power +10000 sampai akhir giliran.",
+      "[AUTO](RC): Pada akhir pertempuran unit ini menyerang, jika Vanguard-mu adalah Grade 3 atau lebih dengan 'Rezael' pada namanya: COST [Energy-Blast (3) & masukkan unit ini ke Soul], Draw 1 kartu, lihat 1 kartu teratas deck-mu, lalu tempatkan ke atas atau ke bawah deck-mu."
+    ],
+    "ruling_note": null
+  },
+  "G1 Prescription Angel": {
+    "canonical_key": "G1 Prescription Angel",
+    "code": "D-PR/009",
+    "print_codes": [
+      "D-PR/009"
+    ],
+    "jp_name": "プリスクリプション・エンジェル",
+    "en_name": "Prescription Angel",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat Vanguard-mu diserang, COST [Counter-Blast (1) & Retirkan unit ini], pilih 1 kartu terbuka (Face-Up) dari Damage Zone-mu, panggil kartu itu ke (GC) sebagai Guardian, dan letakkan 1 kartu teratas deck-mu ke dalam Damage Zone dalam posisi terbuka (Face-Up)."
+    ],
+    "ruling_note": null
+  },
+  "G1 Dissection Angel": {
+    "canonical_key": "G1 Dissection Angel",
+    "code": "DZ-BT09/014",
+    "print_codes": [
+      "DZ-BT09/014"
+    ],
+    "jp_name": "ディセクション・エンジェル",
+    "en_name": "Dissection Angel",
+    "aliases": [
+      "Dissection Angel",
+      "ディセクション・エンジェル"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT](RC): Jika Vanguard lawan Grade 3 atau lebih, unit ini mendapat Power +2000 (aktif juga di giliran lawan).",
+      "[AUTO](RC): Pada akhir pertempuran unit ini memberikan Boost, COST [Soul-Blast (1) & Retirkan unit ini], Draw 1 kartu.",
+      "[AUTO](RC)[1/Turn]: Saat unit Trigger terungkap dari Drive Check-mu, COST [Soul-Blast (2)], lakukan Counter-Charge (1), dan unit ini mendapat Power +5000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "G2 Magic of Alteration, Turnarr": {
+    "canonical_key": "G2 Magic of Alteration, Turnarr",
+    "code": "D-BT08/028",
+    "print_codes": [
+      "D-BT08/028"
+    ],
+    "jp_name": "好転の魔法 タナルル",
+    "en_name": "Magic of Alteration, Turnarr",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Pada akhir pertempuran unit ini menyerang saat di-boost, jika di Damage Zone-mu terdapat 3 atau lebih kartu tertutup (face-down), COST [masukkan unit ini ke dalam soul], dan Counter Charge (1)."
+    ],
+    "ruling_note": "Grade 2 Interceptor pengisi Soul dan Counter Charge. Membantu regenerasi Counter Blast Altmile di mid-to-late game saat damage tertutup >= 3."
+  },
+  "天奏楽団 リアノーン “幻影”": {
+    "canonical_key": "天奏楽団 リアノーン “幻影”",
+    "code": "DZ-BT16/011",
+    "print_codes": [
+      "DZ-BT16/011"
+    ],
+    "jp_name": "天奏楽団 リアノーン “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Stoicheia",
+    "nation": [
+      "Keter Sanctuary",
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "G3 Mirage toolbox unit. Treated as Stoicheia."
+    ],
+    "ruling_note": null
+  },
+  "救済の零 ブラグドマイヤー “幻影”": {
+    "canonical_key": "救済の零 ブラグドマイヤー “幻影”",
+    "code": "DZ-BT13/011",
+    "print_codes": [
+      "DZ-BT13/011"
+    ],
+    "jp_name": "救済の零 ブラグドマイヤー “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary / Stoicheia",
+    "nation": [
+      "Keter Sanctuary",
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "G3 Mirage toolbox unit. Treated as Stoicheia."
+    ],
+    "ruling_note": null
+  },
+  "G2 Exalted Dragon": {
+    "canonical_key": "G2 Exalted Dragon",
+    "code": "DZ-BT03/034",
+    "print_codes": [
+      "DZ-BT03/034"
+    ],
+    "jp_name": "イグゾールテッド・ドラゴン",
+    "en_name": "Exalted Dragon",
+    "aliases": [
+      "Exalted Dragon",
+      "イグゾールテッド・ドラゴン"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan selama giliranmu, jika Vanguard-mu Grade 2 atau lebih, COST [Soul-Blast (1)], dan panggil (Call) kartu ini ke (RC) yang terbuka. Jika efek ini aktif selama Battle Phase-mu, unit ini tidak dapat menyerang hingga akhir giliran.",
+      "[CONT](RC): Jika ada unitmu yang lain yang muncul di (RC) oleh kemampuan kartu pada giliran ini, unit ini mendapatkan \"Boost\"."
+    ],
+    "ruling_note": "Grade 2 Keter Sanctuary yang me-recycle kartu yang dibuang saat giliranmu (misal Ride cost atau effect discard) langsung masuk ke RC dengan SB1. Jika unit lain di-call oleh ability pada giliran tersebut, kartu ini memperoleh Boost."
+  },
+  "決意と罪を抱く者 リィエル゠アニムス": {
+    "canonical_key": "決意と罪を抱く者 リィエル゠アニムス",
+    "code": "DZ-BT13/006",
+    "print_codes": [
+      "DZ-BT13/006"
+    ],
+    "jp_name": "決意と罪を抱く者 リィエル゠アニムス",
+    "en_name": "One Who Bears Resolve and Sin, Liael=Animus",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States / Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary",
+      "Dark States"
+    ],
+    "race": "Angel",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Persona Ride",
+      "[CONT]: This card can only be ridden from a grade 3 card with 'Odium' or 'Amorta' in its card name, and normal ride from those cards becomes a persona ride.",
+      "[AUTO]: When placed on (VC), choose a grade 3 card with 'Odium' or 'Amorta' in its card name from your soul or drop, and this unit gets that card's card name and all of its abilities until end of fight.",
+      "[ACT](VC)[1/Turn]: COST [Energy-Blast (3)], if a Divine Skill was used this fight, choose 1 of your rear-guards, and at the end of the battle it attacked, [Stand] that rear-guard."
+    ],
+    "ruling_note": null
+  },
+  "刻天想命 ウルト＆ルエル": {
+    "canonical_key": "刻天想命 ウルト＆ルエル",
+    "code": "DZ-BT13/007",
+    "print_codes": [
+      "DZ-BT13/007",
+      "DZ-BT13/SR11"
+    ],
+    "jp_name": "刻天想命 ウルト＆ルエル",
+    "en_name": "Time Heaven Imagined Life, Urte & Ruelle",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States / Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary",
+      "Dark States"
+    ],
+    "race": "Gearoid / Angel",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When placed on (RC) from hand, if you reveal a grade 3 'Liael' from ride deck or have 'Liael' on (VC), COST [Counter-Blast (1)], choose up to 1 'Liael' card from drop, and add to hand.",
+      "[AUTO]: When this card is put into bind zone or gauge zone by the ability of your grade 3 or greater vanguard with 'Liael', look at top 5 cards of deck, choose up to 1 grade 3 without Regalis Piece, add to hand, and shuffle deck."
+    ],
+    "ruling_note": null
+  },
+  "騎機奮迅 ヴァルトロッサ＆ライエル": {
+    "canonical_key": "騎機奮迅 ヴァルトロッサ＆ライエル",
+    "code": "DZ-SS01/FFR16",
+    "print_codes": [
+      "DZ-SS01/FFR16"
+    ],
+    "jp_name": "騎機奮迅 ヴァルトロッサ＆ライエル",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate / Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary",
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat muncul di (RC) dari tangan di luar battle phase, taruh 1 non-sentinel unit/order dari drop ke dek bawah, COST [CB1], lihat top 5 deck, ambil 1 order ke tangan atau call 1 unit ke (RC), shuffle."
+    ],
+    "ruling_note": null
+  },
+  "G1 Brilliant Dragon, Bradiark": {
+    "canonical_key": "G1 Brilliant Dragon, Bradiark",
+    "code": "DZ-SS01/008",
+    "print_codes": [
+      "DZ-SS01/008"
+    ],
+    "jp_name": "輝く光竜 ブラディアーク",
+    "en_name": "Brilliant Dragon, Bradiark",
+    "aliases": [
+      "Brilliant Dragon, Bradiark",
+      "輝く光竜 ブラディアーク"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO](RC): When this unit is placed on (RC), if your vanguard's grade is less than or equal to your opponent's vanguard's grade, look at the top card of your deck, put it on the top or bottom of your deck, and this unit gets [Power]+2000 until end of turn.",
+      "[AUTO](RC)/(Drop): When your other card is discarded from your hand during your turn, COST [Energy-Blast 3 & remove this card], choose one of the discarded cards, and put it into your hand."
+    ],
+    "ruling_note": "Grade 1 Booster & Hand Recovery. Bisa merecover kartu yang di-discard untuk Stride atau Ride cost menggunakan EB3 saat berada di Drop Zone atau RC."
+  },
+  "G1 Inflame Lion": {
+    "canonical_key": "G1 Inflame Lion",
+    "code": "DZ-BT09/057",
+    "print_codes": [
+      "DZ-BT09/057"
+    ],
+    "jp_name": "インフレイム・ライオン",
+    "en_name": "Inflame Lion",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](Back Row RC): Saat unitmu muncul di (RC) lain di kolom yang sama dengan unit ini selama Battle Phase-mu, jika kamu memiliki Vanguard dengan hanya satu klan, COST [Energy-Blast (2)], dan [Stand] unit ini.",
+      "[AUTO](RC): Di akhir giliranmu, jika kamu memiliki Vanguard Grade 3 atau lebih dengan 'Ezel' pada namanya dan unitmu muncul dari deck pada giliran ini, kamu boleh memasukkan unit ini ke dalam Soul."
+    ],
+    "ruling_note": "Grade 1 Booster Keter Sanctuary (tanpa klan) untuk deck Encounter/Stride single-clan (seperti Altmile <Royal Paladin> atau Ezel <Gold Paladin>). Saat unit dipanggil ke (RC) depan di kolom yang sama saat Battle Phase (misal oleh Gablade, Aerial Altmile, Livarot, atau Twin Sword), bisa membayar EB2 untuk [Stand] dan mem-boost gelombang serangan kedua."
+  },
+  "聖なる時の運命者 リィエル゠ドラコニス": {
+    "canonical_key": "聖なる時の運命者 リィエル゠ドラコニス",
+    "code": "DZ-BT10/010",
+    "print_codes": [
+      "DZ-BT10/010",
+      "DZ-BT10/SR22",
+      "DZ-SS22"
+    ],
+    "jp_name": "聖なる時の運命者 リィエル゠ドラコニス",
+    "en_name": "Fated One of Sacred Time, Liael=Draconis",
+    "aliases": [
+      "Fated One of Sacred Time, Liael=Draconis",
+      "Fated One of Sacred Time, Liael゠Draconis",
+      "Liael=Draconis",
+      "聖なる時の運命者 リィエル＝ドラコニス"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "divine_skill",
+      "fated_one",
+      "normal_unit",
+      "persona_ride",
+      "vanguard"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[ACT](VC)[1/Turn]: COST [Energy-Blast (4) & bind a normal unit from your (RC) or drop], choose a card from your hand, discard it, and this unit gets drive +1 until end of turn.",
+      "[AUTO](VC): When this unit attacks, COST [Counter-Blast (1)], choose one of your rear-guards, bind it, search your deck for up to one card with the same card name as any card in your bind zone, call it to (RC), and shuffle your deck.",
+      "[Divine Skill]-[AUTO](VC): At the end of the battle this unit attacked, if your opponent's vanguard is grade 3 or greater, choose a grade 3 or greater card with \"Liael\" in its card name from your soul or drop, and you may ride it as [Stand]. If you rode, that unit's drive becomes 1 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "時の運命者 リィエル゠アモルタ": {
+    "canonical_key": "時の運命者 リィエル゠アモルタ",
+    "code": "DZ-BT02/010",
+    "print_codes": [
+      "DZ-BT02/010",
+      "DZ-SS22",
+      "DZ-SS13/001"
+    ],
+    "jp_name": "時の運命者 リィエル゠アモルタ",
+    "en_name": "Fated One of Time, Liael=Amorta",
+    "aliases": [
+      "Fated One of Time, Liael=Amorta",
+      "Fated One of Time, Liael゠Amorta",
+      "Liael=Amorta",
+      "時の運命者 リィエル＝アモルタ"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "divine_skill",
+      "fated_one",
+      "normal_unit",
+      "persona_ride",
+      "vanguard"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO](VC): When this unit attacks, COST [Counter-Blast (1)], choose one of your rear-guards, bind it, search your deck for up to one card with the same card name as it, call it to (RC), and shuffle your deck.",
+      "[AUTO]: When this unit is placed on (GC), COST [discard a card from hand & put two cards from your bind zone on the bottom of your deck in any order], choose one of your units with \"Fated One\" in its card name, and it cannot be hit until end of that battle.",
+      "[Divine Skill]-[AUTO](VC): At the end of the battle this unit attacked, if your opponent's vanguard is grade 3 or greater, choose a card with the same card name as this unit from your drop, and you may ride it as [Stand]. If you rode, that unit gets drive -1 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "麗弦の奏者 エルジェニア": {
+    "canonical_key": "麗弦の奏者 エルジェニア",
+    "code": "DZ-BT02/098",
+    "print_codes": [
+      "DZ-BT02/098",
+      "DZ-SS22"
+    ],
+    "jp_name": "麗弦の奏者 エルジェニア",
+    "en_name": "Player of the Beautiful Chord, Elegenia",
+    "aliases": [
+      "Player of the Beautiful Chord, Elegenia"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon by a grade 3 card with \"Liael\" in its card name, choose any number of normal units from your drop, put them on the bottom of your deck in any order, and if you chose three or more cards, draw a card."
+    ],
+    "ruling_note": null
+  },
+  "愛琴の奏者 アドルファス": {
+    "canonical_key": "愛琴の奏者 アドルファス",
+    "code": "DZ-BT02/099",
+    "print_codes": [
+      "DZ-BT02/099",
+      "DZ-SS22"
+    ],
+    "jp_name": "愛琴の奏者 アドルファス",
+    "en_name": "Player of the Beloved Lyre, Adolfus",
+    "aliases": [
+      "Player of the Beloved Lyre, Adolfus"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon by \"Player of the Beautiful Chord, Elegenia\", COST [Soul-Blast (1)], draw two cards, choose up to one normal unit from your hand, discard it, and if you did not discard, choose two cards from your hand, and discard them."
+    ],
+    "ruling_note": null
+  },
+  "号笛の奏者 ビルニスタ": {
+    "canonical_key": "号笛の奏者 ビルニスタ",
+    "code": "DZ-BT02/103",
+    "print_codes": [
+      "DZ-BT02/103",
+      "DZ-SS22"
+    ],
+    "jp_name": "号笛の奏者 ビルニスタ",
+    "en_name": "Player of the Horn, Birnista",
+    "aliases": [
+      "Player of the Horn, Birnista"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Angel",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon, if you went second, draw a card."
+    ],
+    "ruling_note": null
+  },
+  "清廉なる騎士 テグリア": {
+    "canonical_key": "清廉なる騎士 テグリア",
+    "code": "D-BT05/SP37",
+    "print_codes": [
+      "D-BT05/SP37"
+    ],
+    "jp_name": "清廉なる騎士 テグリア",
+    "en_name": "Knight of Integrity, Thegrea",
+    "aliases": [
+      "Knight of Integrity, Thegrea"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon, if you went second, draw a card."
+    ],
+    "ruling_note": null
+  },
+  "聖竜 ガブエリウス": {
+    "canonical_key": "聖竜 ガブエリウス",
+    "code": "DZ-BT05/011",
+    "print_codes": [
+      "DZ-BT05/011",
+      "DZ-BT05/SEC04",
+      "DZ-BT05/SR23",
+      "DZ-SS12/005",
+      "DZ-SS22",
+      "DZ-SS13/005"
+    ],
+    "jp_name": "聖竜 ガブエリウス",
+    "en_name": "Blest Dragon, Gabwelius",
+    "aliases": [
+      "Blest Dragon, Gabwelius",
+      "Gabwelius"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC), COST [Soul-Blast (1)], look at the top card of your deck, and put it on the top or bottom of your deck. If you put it on the bottom of your deck, this unit gets [Power]+5000 until end of turn.",
+      "[AUTO](RC): When this unit attacks, if your damage zone has four or more cards, this unit gets [Power]+5000 until end of that battle. If this unit was placed on (RC) by the ability of your vanguard with \"Fated One\" in its card name this turn and no drive checks were performed for the battle your rear-guard attacked this turn, COST [Counter-Blast (1)], this unit gets [Power]+10000/drive -1 instead of [Power]+5000, and performs drive checks."
+    ],
+    "ruling_note": null
+  },
+  "明刃の騎士 レリジアル": {
+    "canonical_key": "明刃の騎士 レリジアル",
+    "code": "DZ-BT07/045",
+    "print_codes": [
+      "DZ-BT07/045",
+      "DZ-BT07/SR28",
+      "DZ-SS22"
+    ],
+    "jp_name": "明刃の騎士 レリジアル",
+    "en_name": "Knight of Glistening Blade, Religeal",
+    "aliases": [
+      "Knight of Glistening Blade, Religeal",
+      "Religeal"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC), if you have a grade 3 or greater vanguard with \"Liael\" in its card name, COST [Soul-Blast (1)], look at the top seven cards of your deck, choose up to one grade 3 or greater card with \"Liael\" in its card name or up to one \"Blest Dragon, Gabwelius\" from among them, reveal it and put it into hand, and shuffle the deck.",
+      "[CONT](RC): During your turn, if you have a grade 3 or greater vanguard with \"Liael\" in its card name, this unit gets [Power]+5000. If \"Blest Dragon, Gabwelius\" is on your (RC) or in your bind zone, it gets [Power]+10000 instead of +5000."
+    ],
+    "ruling_note": null
+  },
+  "銀鍵の魔法 キキィル": {
+    "canonical_key": "銀鍵の魔法 キキィル",
+    "code": "D-PR/1491",
+    "print_codes": [
+      "D-PR/1491",
+      "DZ-SS22"
+    ],
+    "jp_name": "銀鍵の魔法 キキィル",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](RC): During your turn, if your bind zone has a card with the same card name as this unit, this unit gets [Power]+10000.",
+      "[AUTO](RC): At the end of the battle this unit attacked a vanguard, if you do not have another rear-guard with the same card name as this unit, perform one of the following (this effect is mandatory): (1) Retire this unit, COST [reveal a grade 3 card with \"Draconis\" in its card name from your ride deck], and draw a card. (2) If you have a grade 3 or greater vanguard with \"Draconis\" in its card name, retire this unit or put it into soul, and draw a card."
+    ],
+    "ruling_note": null
+  },
+  "悠弓の騎士 アルモーヴ": {
+    "canonical_key": "悠弓の騎士 アルモーヴ",
+    "code": "DZ-BT10/012",
+    "print_codes": [
+      "DZ-BT10/012",
+      "DZ-BT10/SR24",
+      "DZ-SS22"
+    ],
+    "jp_name": "悠弓の騎士 アルモーヴ",
+    "en_name": "Knight of the Distant Bow, Almov",
+    "aliases": [
+      "Almov",
+      "Knight of the Distant Bow, Almov"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC), you may choose a grade 3 card with \"Liael\" in its card name from your ride deck, and reveal it. If you revealed, or if you have a grade 3 or greater vanguard with \"Liael\" in its card name, Energy-Charge (1).",
+      "[AUTO](RC): At the end of the battle this unit boosted, if you have a grade 3 or greater vanguard with \"Liael\" in its card name and your opponent's vanguard is grade 3 or greater, COST [put this unit into soul], and until end of turn, you get \"All of your front row rear-guards get [Power]+5000.\"."
+    ],
+    "ruling_note": null
+  },
+  "昂薬の魔法 ユユリア": {
+    "canonical_key": "昂薬の魔法 ユユリア",
+    "code": "DZ-BT02/033",
+    "print_codes": [
+      "DZ-BT02/033",
+      "DZ-SS22"
+    ],
+    "jp_name": "昂薬の魔法 ユユリア",
+    "en_name": "Magic of Stimulants, Euphyuria",
+    "aliases": [
+      "Euphyuria",
+      "Magic of Stimulants, Euphyuria"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Human",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](RC): During the battle this unit boosted, if you have a grade 3 or greater vanguard with \"Liael\" in its card name, this unit gets [Power]+5000.",
+      "[AUTO](RC): When this unit boosts a grade 3 or greater vanguard with \"Liael\" in its card name, this unit gets [Power]+2000 until end of that battle, COST [Soul-Blast (1)], choose up to one card from your drop with the same card name as any of your units, put it on the bottom of your deck, choose one of your units, and it gets [Power]+5000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "ぐらがおん": {
+    "canonical_key": "ぐらがおん",
+    "code": "DZ-BT02/058",
+    "print_codes": [
+      "DZ-BT02/058",
+      "DZ-BT02/FR32",
+      "DZ-SS22"
+    ],
+    "jp_name": "ぐらがおん",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](RC): If your unit was placed by the ability of your vanguard with [Divine Skill] this turn, this unit gets [Power]+5000 and \"[AUTO](RC): At the end of the battle this unit boosted, COST [retire this unit], and Counter-Charge (1).\"."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "無窮の星竜帝 エルドブレアス": {
+    "canonical_key": "無窮の星竜帝 エルドブレアス",
+    "code": "D-PR/570",
+    "print_codes": [
+      "D-PR/570"
+    ],
+    "jp_name": "無窮の星竜帝 エルドブレアス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: OverTrigger",
+      "[AUTO]: Trigger Zone -> Power +100 Juta ke 1 unit, Draw 1, semua unitmu dapat Power +100,000, lalu gandakan Power dan Critical semua unit di barisan depanmu sampai akhir giliran!"
+    ],
+    "ruling_note": null
+  },
+  "彗光の白星弓 ブルムスタ": {
+    "canonical_key": "彗光の白星弓 ブルムスタ",
+    "code": "DZ-BT16/FR21",
+    "print_codes": [
+      "DZ-BT16/FR21"
+    ],
+    "jp_name": "彗光の白星弓 ブルムスタ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Critical Trigger",
+      "[AUTO]: Shield +10000 jika lawan memiliki G3+ Vanguard."
+    ],
+    "ruling_note": null
+  },
+  "10th anniversary Ave Mujica モーティス": {
+    "canonical_key": "10th anniversary Ave Mujica モーティス",
+    "code": "DZ-BT10/EXS42",
+    "print_codes": [
+      "DZ-BT10/EXS42"
+    ],
+    "jp_name": "10th anniversary Ave Mujica モーティス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Critical Trigger (+1 Critical, +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "10th anniversary Ave Mujica オブリビオニス": {
+    "canonical_key": "10th anniversary Ave Mujica オブリビオニス",
+    "code": "DZ-BT10/EXS45",
+    "print_codes": [
+      "DZ-BT10/EXS45"
+    ],
+    "jp_name": "10th anniversary Ave Mujica オブリビオニス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Front Trigger (Front Row +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "Ave Mujica ドロリス": {
+    "canonical_key": "Ave Mujica ドロリス",
+    "code": "DZ-BT10/EXS51",
+    "print_codes": [
+      "DZ-BT10/EXS51"
+    ],
+    "jp_name": "Ave Mujica ドロリス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Critical Trigger (+1 Critical, +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "Ave Mujica モーティス": {
+    "canonical_key": "Ave Mujica モーティス",
+    "code": "DZ-BT10/EXS52",
+    "print_codes": [
+      "DZ-BT10/EXS52"
+    ],
+    "jp_name": "Ave Mujica モーティス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Critical Trigger (+1 Critical, +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "Ave Mujica ティモリス": {
+    "canonical_key": "Ave Mujica ティモリス",
+    "code": "DZ-BT10/EXS53",
+    "print_codes": [
+      "DZ-BT10/EXS53"
+    ],
+    "jp_name": "Ave Mujica ティモリス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Front Trigger (Front Row +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "Ave Mujica アモーリス": {
+    "canonical_key": "Ave Mujica アモーリス",
+    "code": "DZ-BT10/EXS54",
+    "print_codes": [
+      "DZ-BT10/EXS54"
+    ],
+    "jp_name": "Ave Mujica アモーリス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Draw Trigger (Draw 1, +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "Ave Mujica オブリビオニス": {
+    "canonical_key": "Ave Mujica オブリビオニス",
+    "code": "DZ-BT10/EXS55",
+    "print_codes": [
+      "DZ-BT10/EXS55"
+    ],
+    "jp_name": "Ave Mujica オブリビオニス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate / BanG Dream!",
+    "nation": [
+      "Brandt Gate",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Front Trigger (Front Row +10000 Power)"
+    ],
+    "ruling_note": null
+  },
+  "エンディアリング・ベンダー メイティーナ": {
+    "canonical_key": "エンディアリング・ベンダー メイティーナ",
+    "code": "DZ-BT06/FR23",
+    "print_codes": [
+      "DZ-BT06/FR23"
+    ],
+    "jp_name": "エンディアリング・ベンダー メイティーナ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Heal Trigger (+10000 Power, Heal 1 jika damage >= lawan)"
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "知識の渇望者 エバ": {
+    "canonical_key": "知識の渇望者 エバ",
+    "code": "D-BT05/SP33",
+    "print_codes": [
+      "D-BT05/SP33"
+    ],
+    "jp_name": "知識の渇望者 エバ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua, draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 キルナ・コバルト": {
+    "canonical_key": "極光戦姫 キルナ・コバルト",
+    "code": "D-PR/1583",
+    "print_codes": [
+      "D-PR/1583"
+    ],
+    "jp_name": "極光戦姫 キルナ・コバルト",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (VC), COST [tunjukkan G3 'Seraph' dari ride deck], cari hingga 1 '銀河永久監獄 ギャラクトラズ' dari deck atau tangan, taruh di Order Zone. Jika dari tangan, draw 1. Shuffle.",
+      "[ACT](RC)[1/Turn]: COST [CB1], pilih 1 rear-guard lawan, masukkan ke penjara (Prison), dan unit ini dapat Power +2000."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 リサット・ピーチ": {
+    "canonical_key": "極光戦姫 リサット・ピーチ",
+    "code": "D-PR/1582",
+    "print_codes": [
+      "D-PR/1582"
+    ],
+    "jp_name": "極光戦姫 リサット・ピーチ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (VC), jika ada Prison di Order Zone, COST [SB1 & tunjukkan G3 'Seraph' dari ride deck], draw 1, lawan memilih 1 kartu dari tangannya untuk dipenjara.",
+      "[CONT](RC): Jika ada 2+ kartu lawan di penjara, unit ini mendapat Power +5000 (aktif di giliran lawan juga)."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 セラス・クリアライト": {
+    "canonical_key": "極光戦姫 セラス・クリアライト",
+    "code": "DZ-BT11/SEC04",
+    "print_codes": [
+      "DZ-BT11/SEC04"
+    ],
+    "jp_name": "極光戦姫 セラス・クリアライト",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](VC): Semua unit di barisan depanmu mendapat Power +5000 untuk setiap 3 kartu lawan di penjara.",
+      "[ACT](VC/RC)[1/Turn]: COST [SB1], pilih 1 rear-guard lawan, penjarakan. Jika tidak ada, lawan memilih 1 dari drop untuk dipenjara.",
+      "[AUTO](VC/RC): Saat unit ini menyerang, jika ada 3+ kartu di penjara, Power +10000 dan Drive +1. Di akhir battle, jika di (RC), masukkan unit ini ke soul.",
+      "[AUTO]: Saat kartu ini di-Soul Blast oleh ability Vanguard-mu, lawan tidak dapat mengaktifkan kemampuan [AUTO] saat keluar dari penjara hingga akhir giliran lawan berikutnya."
+    ],
+    "ruling_note": null
+  },
+  "極光烈姫 セラス・ピュアライト": {
+    "canonical_key": "極光烈姫 セラス・ピュアライト",
+    "code": "D-BT04/SSR03",
+    "print_codes": [
+      "D-BT04/SSR03"
+    ],
+    "jp_name": "極光烈姫 セラス・ピュアライト",
+    "en_name": null,
+    "aliases": [],
+    "grade": 4,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](VC): Saat unit ini muncul di (VC), COST [CB1 & SB1 'Seraph'], lawan memilih masing-masing 2 kartu dari tangan, rear-guard, dan soul-nya, lalu memenjarakannya!",
+      "[CONT](VC): Selama giliranmu, semua unit di barisan depanmu mendapat Power +5000 untuk setiap 2 kartu lawan di penjara. Jika 10 atau lebih, semua unit barisan depanmu mendapat Critical +1!",
+      "[CONT](VC): Triple Drive!!!"
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 テイザー・ラージュ": {
+    "canonical_key": "極光戦姫 テイザー・ラージュ",
+    "code": "D-BT04/H21",
+    "print_codes": [
+      "D-BT04/H21"
+    ],
+    "jp_name": "極光戦姫 テイザー・ラージュ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](Front Row RC)[1/Turn]: Saat rear-guard lawan muncul di (RC) selain dari tangan (misal dari penjara), REST unit itu!",
+      "[CONT](RC): Jika ada 3+ kartu di penjara, Power +5000."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 ペネトレイト・アクアス": {
+    "canonical_key": "極光戦姫 ペネトレイト・アクアス",
+    "code": "D-BT10/FFR07",
+    "print_codes": [
+      "D-BT10/FFR07"
+    ],
+    "jp_name": "極光戦姫 ペネトレイト・アクアス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat muncul di (RC), COST [SB1], pilih 1 kartu dari drop lawan, penjarakan. Jika ada 3+ kartu di penjara, unit ini dapat Power +5000."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 フロウレス・ライラ": {
+    "canonical_key": "極光戦姫 フロウレス・ライラ",
+    "code": "DZ-BT11/FFR08",
+    "print_codes": [
+      "DZ-BT11/FFR08"
+    ],
+    "jp_name": "極光戦姫 フロウレス・ライラ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat muncul di (RC), lawan memilih 1 kartu dari drop untuk dipenjara. Jika ada 2+ kartu di penjara, COST [CB1], draw 1.",
+      "[CONT](RC/GC): Jika VG G3+, dan 1+ kartu di penjara -> Shield +5000. Jika 3+ kartu di penjara -> Power +5000 dan Shield +5000 (total 15k Shield, 15k Power di giliran lawan)."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 コーナー・シトラス": {
+    "canonical_key": "極光戦姫 コーナー・シトラス",
+    "code": "DZ-BT02/FFR08",
+    "print_codes": [
+      "DZ-BT02/FFR08"
+    ],
+    "jp_name": "極光戦姫 コーナー・シトラス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat muncul di (RC) dari tangan, lawan memilih 1 kartu dari drop untuk dipenjara. Jika dipenjarakan, COST [EB3], draw 1.",
+      "[CONT](RC): Jika ada 3+ kartu di penjara, Power +5000."
+    ],
+    "ruling_note": null
+  },
+  "ヴェイルメール・エクスオルディア": {
+    "canonical_key": "ヴェイルメール・エクスオルディア",
+    "code": "DZ-SS11/003",
+    "print_codes": [
+      "DZ-SS11/003"
+    ],
+    "jp_name": "ヴェイルメール・エクスオルディア",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Ace Unit (Maksimal 1 copy dalam deck).",
+      "[AUTO]: Saat muncul di (RC) di luar battle phase, Power +5000, COST [EB3], lihat top 5 deck (jika ada set order), ambil 1 ke tangan, shuffle.",
+      "[AUTO](RC): Saat menyerang, jika lawan G3+, Power +5000, COST [rest 1 set order], Power +5000 lagi."
+    ],
+    "ruling_note": null
+  },
+  "セキュリティ・アップグレーダー": {
+    "canonical_key": "セキュリティ・アップグレーダー",
+    "code": "DZ-SS01/Re17",
+    "print_codes": [
+      "DZ-SS01/Re17"
+    ],
+    "jp_name": "セキュリティ・アップグレーダー",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[ACT](RC): Jika VG 'Seraph' dan belum ride giliran ini, COST [retire unit ini], cari 1 G4 'Seraph' dari deck, tangan, atau drop, ride dalam posisi STAND! Shuffle. Lawan memenjarakan 1 dari drop, dan on-ride AUTO G4 tersebut berkurang [CB1]."
+    ],
+    "ruling_note": null
+  },
+  "ブリッツスタッフ ミューナ": {
+    "canonical_key": "ブリッツスタッフ ミューナ",
+    "code": "DZ-SS01/FFR06",
+    "print_codes": [
+      "DZ-SS01/FFR06"
+    ],
+    "jp_name": "ブリッツスタッフ ミューナ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](RC): Jika ada kartu di order zone, tidak bisa dipilih oleh efek lawan, Power +5000.",
+      "[AUTO](RC)[1/Turn]: Saat unit muncul dari order zone ke (RC), COST [SB1], draw 1."
+    ],
+    "ruling_note": null
+  },
+  "極光戦姫 リーフル・ロイヤー": {
+    "canonical_key": "極光戦姫 リーフル・ロイヤー",
+    "code": "D-BT12/FR18",
+    "print_codes": [
+      "D-BT12/FR18"
+    ],
+    "jp_name": "極光戦姫 リーフル・ロイヤー",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](RC): Jika ada 2+ kartu di penjara, Power +5000 selama giliranmu.",
+      "[ACT](RC)[1/Turn]: Jika kartu lawan dipenjara giliran ini, COST [CB1], penjarakan 1 rear-guard lawan, lihat top 5 deck, call 1 unit ke (RC), shuffle."
+    ],
+    "ruling_note": null
+  }
+}

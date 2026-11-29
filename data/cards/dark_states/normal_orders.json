@@ -1,0 +1,33 @@
+{
+  "因果歪曲・断罪": {
+    "canonical_key": "因果歪曲・断罪",
+    "code": "DZ-BT05/FR16",
+    "print_codes": [
+      "DZ-BT05/FR16"
+    ],
+    "jp_name": "因果歪曲・断罪",
+    "en_name": "Distorted Bane",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "-",
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "Play this if you have a vanguard with 'Liael' in its card name!",
+      "You may Soul-Charge (1). Put this card face up as your regress gauge.",
+      "[AUTO]: When this card is put as your regress gauge, draw 1 card, choose 1 of your vanguards, and it gets [Power] +10000 until end of turn."
+    ],
+    "ruling_note": null
+  }
+}

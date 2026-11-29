@@ -1,0 +1,34 @@
+{
+  "エネルギージェネレーター": {
+    "canonical_key": "エネルギージェネレーター",
+    "code": "DZ-SD04/005",
+    "print_codes": [
+      "DZ-SD04/005",
+      "DZ-SS07/005R"
+    ],
+    "jp_name": "エネルギージェネレーター",
+    "en_name": "Energy Generator",
+    "aliases": [
+      "Energy Generator"
+    ],
+    "grade": 0,
+    "type": "Crest",
+    "category": "specials",
+    "clan_nation": "Generic / All Nations",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "crest"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[CONT]: Pada awal Ride Phase, Energy Charge +3 (maksimal 10 Energy)."
+    ],
+    "ruling_note": null
+  }
+}

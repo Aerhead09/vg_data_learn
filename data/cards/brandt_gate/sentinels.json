@@ -1,0 +1,33 @@
+{
+  "カードファイト!! ヴァンガード will+Dress 最終回記念": {
+    "canonical_key": "カードファイト!! ヴァンガード will+Dress 最終回記念",
+    "code": "D-PR/708",
+    "print_codes": [
+      "D-PR/708"
+    ],
+    "jp_name": "カードファイト!! ヴァンガード will+Dress 最終回記念",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Sentinel",
+      "[AUTO]: Saat diletakkan di (GC), pilih 1 unitmu, tidak dapat kena hit pada pertempuran itu. Jika tanganmu 2 atau lebih, discard 1."
+    ],
+    "ruling_note": null
+  }
+}

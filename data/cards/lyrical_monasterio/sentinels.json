@@ -1,0 +1,33 @@
+{
+  "勝ち気な明朗 シャルカ": {
+    "canonical_key": "勝ち気な明朗 シャルカ",
+    "code": "DZ-SS19/011",
+    "print_codes": [
+      "DZ-SS19/011"
+    ],
+    "jp_name": "勝ち気な明朗 シャルカ",
+    "en_name": "Determined Cheerfulness, Sarka",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Human",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Sentinel",
+      "[AUTO]: Saat diletakkan di (GC), pilih 1 unit-mu, dan tidak dapat di-hit pada pertempuran itu. Jika tanganmu 2 kartu atau lebih, pilih 1 kartu dari tangan, buang ke Drop."
+    ],
+    "ruling_note": null
+  }
+}

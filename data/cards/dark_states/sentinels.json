@@ -1,0 +1,33 @@
+{
+  "スチームメイデン アルリム": {
+    "canonical_key": "スチームメイデン アルリム",
+    "code": "D-SS03/008R",
+    "print_codes": [
+      "D-SS03/008R"
+    ],
+    "jp_name": "スチームメイデン アルリム",
+    "en_name": "Steam Maiden, Arlim",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Sentinel (You may only have up to four, and choose one)",
+      "[AUTO]: When this unit is put on (GC) from hand, COST [discard a card from hand], choose one of your units, and it cannot be hit until end of that battle."
+    ],
+    "ruling_note": null
+  }
+}

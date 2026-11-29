@@ -1,0 +1,726 @@
+{
+  "holdout_seed": 9999,
+  "matches_per_opponent": 200,
+  "training_opponents": [
+    "altmile_ga_nebula2_zero2",
+    "rezael_veritas",
+    "varga_tensei",
+    "zerith_mirazh",
+    "liciafell_1zqj8c",
+    "seraph_snow_wet16",
+    "lubna_santhi_2f596g"
+  ],
+  "unseen_opponents": [
+    "bavsargra_1b1kjy",
+    "nirvana_266kx6",
+    "chronojet_1bmmf2",
+    "overlord_172rec",
+    "estacion",
+    "liael_odium_utlsu"
+  ],
+  "duration_sec": 31.9,
+  "results": {
+    "liael_draconis_4gd9x": {
+      "train_mean_wr": 0.2286,
+      "train_min_wr": 0.14,
+      "train_fitness": 0.2109,
+      "unseen_mean_wr": 0.4825,
+      "unseen_min_wr": 0.32,
+      "unseen_fitness": 0.45,
+      "all13_mean_wr": 0.3458,
+      "all13_min_wr": 0.14,
+      "all13_fitness": 0.3046,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.215,
+          "first_wr": 0.25,
+          "second_wr": 0.18,
+          "wins": 43,
+          "matches": 200,
+          "avg_turns": 10.86
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.17,
+          "first_wr": 0.23,
+          "second_wr": 0.11,
+          "wins": 34,
+          "matches": 200,
+          "avg_turns": 10.05
+        },
+        "varga_tensei": {
+          "overall_wr": 0.21,
+          "first_wr": 0.2,
+          "second_wr": 0.22,
+          "wins": 42,
+          "matches": 200,
+          "avg_turns": 9.75
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.295,
+          "first_wr": 0.41,
+          "second_wr": 0.18,
+          "wins": 59,
+          "matches": 200,
+          "avg_turns": 10.445
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.31,
+          "first_wr": 0.32,
+          "second_wr": 0.3,
+          "wins": 62,
+          "matches": 200,
+          "avg_turns": 11.11
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.14,
+          "first_wr": 0.18,
+          "second_wr": 0.1,
+          "wins": 28,
+          "matches": 200,
+          "avg_turns": 10.075
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.26,
+          "first_wr": 0.32,
+          "second_wr": 0.2,
+          "wins": 52,
+          "matches": 200,
+          "avg_turns": 11.28
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.38,
+          "first_wr": 0.43,
+          "second_wr": 0.33,
+          "wins": 76,
+          "matches": 200,
+          "avg_turns": 10.95
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.58,
+          "first_wr": 0.73,
+          "second_wr": 0.43,
+          "wins": 116,
+          "matches": 200,
+          "avg_turns": 9.38
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.595,
+          "first_wr": 0.56,
+          "second_wr": 0.63,
+          "wins": 119,
+          "matches": 200,
+          "avg_turns": 11.71
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.325,
+          "first_wr": 0.35,
+          "second_wr": 0.3,
+          "wins": 65,
+          "matches": 200,
+          "avg_turns": 10.715
+        },
+        "estacion": {
+          "overall_wr": 0.32,
+          "first_wr": 0.34,
+          "second_wr": 0.3,
+          "wins": 64,
+          "matches": 200,
+          "avg_turns": 11.515
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.695,
+          "first_wr": 0.75,
+          "second_wr": 0.64,
+          "wins": 139,
+          "matches": 200,
+          "avg_turns": 9.315
+        }
+      }
+    },
+    "liael_draconis_erika_ss22": {
+      "train_mean_wr": 0.1143,
+      "train_min_wr": 0.06,
+      "train_fitness": 0.1034,
+      "unseen_mean_wr": 0.34,
+      "unseen_min_wr": 0.175,
+      "unseen_fitness": 0.307,
+      "all13_mean_wr": 0.2185,
+      "all13_min_wr": 0.06,
+      "all13_fitness": 0.1868,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.12,
+          "first_wr": 0.13,
+          "second_wr": 0.11,
+          "wins": 24,
+          "matches": 200,
+          "avg_turns": 10.6
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.08,
+          "first_wr": 0.07,
+          "second_wr": 0.09,
+          "wins": 16,
+          "matches": 200,
+          "avg_turns": 9.66
+        },
+        "varga_tensei": {
+          "overall_wr": 0.07,
+          "first_wr": 0.07,
+          "second_wr": 0.07,
+          "wins": 14,
+          "matches": 200,
+          "avg_turns": 9.545
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.06,
+          "first_wr": 0.05,
+          "second_wr": 0.07,
+          "wins": 12,
+          "matches": 200,
+          "avg_turns": 10.43
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.225,
+          "first_wr": 0.22,
+          "second_wr": 0.23,
+          "wins": 45,
+          "matches": 200,
+          "avg_turns": 10.97
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.085,
+          "first_wr": 0.14,
+          "second_wr": 0.03,
+          "wins": 17,
+          "matches": 200,
+          "avg_turns": 10.255
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.16,
+          "first_wr": 0.24,
+          "second_wr": 0.08,
+          "wins": 32,
+          "matches": 200,
+          "avg_turns": 11.345
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.26,
+          "first_wr": 0.37,
+          "second_wr": 0.15,
+          "wins": 52,
+          "matches": 200,
+          "avg_turns": 10.86
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.3,
+          "first_wr": 0.38,
+          "second_wr": 0.22,
+          "wins": 60,
+          "matches": 200,
+          "avg_turns": 9.955
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.455,
+          "first_wr": 0.46,
+          "second_wr": 0.45,
+          "wins": 91,
+          "matches": 200,
+          "avg_turns": 12.17
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.175,
+          "first_wr": 0.17,
+          "second_wr": 0.18,
+          "wins": 35,
+          "matches": 200,
+          "avg_turns": 10.505
+        },
+        "estacion": {
+          "overall_wr": 0.255,
+          "first_wr": 0.26,
+          "second_wr": 0.25,
+          "wins": 51,
+          "matches": 200,
+          "avg_turns": 11.25
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.595,
+          "first_wr": 0.67,
+          "second_wr": 0.52,
+          "wins": 119,
+          "matches": 200,
+          "avg_turns": 9.695
+        }
+      }
+    },
+    "liael_draconis_50kdr": {
+      "train_mean_wr": 0.2121,
+      "train_min_wr": 0.11,
+      "train_fitness": 0.1917,
+      "unseen_mean_wr": 0.4417,
+      "unseen_min_wr": 0.29,
+      "unseen_fitness": 0.4113,
+      "all13_mean_wr": 0.3181,
+      "all13_min_wr": 0.11,
+      "all13_fitness": 0.2765,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.255,
+          "first_wr": 0.31,
+          "second_wr": 0.2,
+          "wins": 51,
+          "matches": 200,
+          "avg_turns": 10.715
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.195,
+          "first_wr": 0.26,
+          "second_wr": 0.13,
+          "wins": 39,
+          "matches": 200,
+          "avg_turns": 10.035
+        },
+        "varga_tensei": {
+          "overall_wr": 0.165,
+          "first_wr": 0.21,
+          "second_wr": 0.12,
+          "wins": 33,
+          "matches": 200,
+          "avg_turns": 9.51
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.215,
+          "first_wr": 0.28,
+          "second_wr": 0.15,
+          "wins": 43,
+          "matches": 200,
+          "avg_turns": 10.465
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.325,
+          "first_wr": 0.32,
+          "second_wr": 0.33,
+          "wins": 65,
+          "matches": 200,
+          "avg_turns": 10.86
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.11,
+          "first_wr": 0.14,
+          "second_wr": 0.08,
+          "wins": 22,
+          "matches": 200,
+          "avg_turns": 9.955
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.22,
+          "first_wr": 0.24,
+          "second_wr": 0.2,
+          "wins": 44,
+          "matches": 200,
+          "avg_turns": 11.295
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.325,
+          "first_wr": 0.38,
+          "second_wr": 0.27,
+          "wins": 65,
+          "matches": 200,
+          "avg_turns": 10.72
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.475,
+          "first_wr": 0.6,
+          "second_wr": 0.35,
+          "wins": 95,
+          "matches": 200,
+          "avg_turns": 9.755
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.58,
+          "first_wr": 0.61,
+          "second_wr": 0.55,
+          "wins": 116,
+          "matches": 200,
+          "avg_turns": 11.68
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.29,
+          "first_wr": 0.31,
+          "second_wr": 0.27,
+          "wins": 58,
+          "matches": 200,
+          "avg_turns": 10.48
+        },
+        "estacion": {
+          "overall_wr": 0.33,
+          "first_wr": 0.38,
+          "second_wr": 0.28,
+          "wins": 66,
+          "matches": 200,
+          "avg_turns": 10.98
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.65,
+          "first_wr": 0.69,
+          "second_wr": 0.61,
+          "wins": 130,
+          "matches": 200,
+          "avg_turns": 9.705
+        }
+      }
+    },
+    "liael_draconis_ga_r1": {
+      "train_mean_wr": 0.2886,
+      "train_min_wr": 0.2,
+      "train_fitness": 0.2709,
+      "unseen_mean_wr": 0.5542,
+      "unseen_min_wr": 0.41,
+      "unseen_fitness": 0.5253,
+      "all13_mean_wr": 0.4112,
+      "all13_min_wr": 0.2,
+      "all13_fitness": 0.3689,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.295,
+          "first_wr": 0.31,
+          "second_wr": 0.28,
+          "wins": 59,
+          "matches": 200,
+          "avg_turns": 10.535
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.22,
+          "first_wr": 0.29,
+          "second_wr": 0.15,
+          "wins": 44,
+          "matches": 200,
+          "avg_turns": 9.66
+        },
+        "varga_tensei": {
+          "overall_wr": 0.2,
+          "first_wr": 0.26,
+          "second_wr": 0.14,
+          "wins": 40,
+          "matches": 200,
+          "avg_turns": 9.205
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.305,
+          "first_wr": 0.36,
+          "second_wr": 0.25,
+          "wins": 61,
+          "matches": 200,
+          "avg_turns": 10.61
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.365,
+          "first_wr": 0.36,
+          "second_wr": 0.37,
+          "wins": 73,
+          "matches": 200,
+          "avg_turns": 11.02
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.225,
+          "first_wr": 0.35,
+          "second_wr": 0.1,
+          "wins": 45,
+          "matches": 200,
+          "avg_turns": 9.645
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.41,
+          "first_wr": 0.41,
+          "second_wr": 0.41,
+          "wins": 82,
+          "matches": 200,
+          "avg_turns": 10.75
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.455,
+          "first_wr": 0.47,
+          "second_wr": 0.44,
+          "wins": 91,
+          "matches": 200,
+          "avg_turns": 10.47
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.655,
+          "first_wr": 0.77,
+          "second_wr": 0.54,
+          "wins": 131,
+          "matches": 200,
+          "avg_turns": 9.115
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.61,
+          "first_wr": 0.59,
+          "second_wr": 0.63,
+          "wins": 122,
+          "matches": 200,
+          "avg_turns": 11.32
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.41,
+          "first_wr": 0.5,
+          "second_wr": 0.32,
+          "wins": 82,
+          "matches": 200,
+          "avg_turns": 10.09
+        },
+        "estacion": {
+          "overall_wr": 0.44,
+          "first_wr": 0.51,
+          "second_wr": 0.37,
+          "wins": 88,
+          "matches": 200,
+          "avg_turns": 11.09
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.755,
+          "first_wr": 0.82,
+          "second_wr": 0.69,
+          "wins": 151,
+          "matches": 200,
+          "avg_turns": 9.14
+        }
+      }
+    },
+    "liael_draconis_ga_r2": {
+      "train_mean_wr": 0.3079,
+      "train_min_wr": 0.225,
+      "train_fitness": 0.2913,
+      "unseen_mean_wr": 0.5275,
+      "unseen_min_wr": 0.355,
+      "unseen_fitness": 0.493,
+      "all13_mean_wr": 0.4092,
+      "all13_min_wr": 0.225,
+      "all13_fitness": 0.3724,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.31,
+          "first_wr": 0.32,
+          "second_wr": 0.3,
+          "wins": 62,
+          "matches": 200,
+          "avg_turns": 10.15
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.235,
+          "first_wr": 0.35,
+          "second_wr": 0.12,
+          "wins": 47,
+          "matches": 200,
+          "avg_turns": 9.5
+        },
+        "varga_tensei": {
+          "overall_wr": 0.225,
+          "first_wr": 0.26,
+          "second_wr": 0.19,
+          "wins": 45,
+          "matches": 200,
+          "avg_turns": 9.06
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.305,
+          "first_wr": 0.32,
+          "second_wr": 0.29,
+          "wins": 61,
+          "matches": 200,
+          "avg_turns": 10.285
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.38,
+          "first_wr": 0.44,
+          "second_wr": 0.32,
+          "wins": 76,
+          "matches": 200,
+          "avg_turns": 10.445
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.255,
+          "first_wr": 0.37,
+          "second_wr": 0.14,
+          "wins": 51,
+          "matches": 200,
+          "avg_turns": 9.585
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.445,
+          "first_wr": 0.53,
+          "second_wr": 0.36,
+          "wins": 89,
+          "matches": 200,
+          "avg_turns": 10.695
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.42,
+          "first_wr": 0.5,
+          "second_wr": 0.34,
+          "wins": 84,
+          "matches": 200,
+          "avg_turns": 10.24
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.56,
+          "first_wr": 0.65,
+          "second_wr": 0.47,
+          "wins": 112,
+          "matches": 200,
+          "avg_turns": 8.85
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.685,
+          "first_wr": 0.63,
+          "second_wr": 0.74,
+          "wins": 137,
+          "matches": 200,
+          "avg_turns": 11.055
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.42,
+          "first_wr": 0.44,
+          "second_wr": 0.4,
+          "wins": 84,
+          "matches": 200,
+          "avg_turns": 9.825
+        },
+        "estacion": {
+          "overall_wr": 0.355,
+          "first_wr": 0.39,
+          "second_wr": 0.32,
+          "wins": 71,
+          "matches": 200,
+          "avg_turns": 11.275
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.725,
+          "first_wr": 0.82,
+          "second_wr": 0.63,
+          "wins": 145,
+          "matches": 200,
+          "avg_turns": 9.36
+        }
+      }
+    },
+    "liael_draconis_ga_r3": {
+      "train_mean_wr": 0.3214,
+      "train_min_wr": 0.195,
+      "train_fitness": 0.2961,
+      "unseen_mean_wr": 0.5517,
+      "unseen_min_wr": 0.385,
+      "unseen_fitness": 0.5183,
+      "all13_mean_wr": 0.4277,
+      "all13_min_wr": 0.195,
+      "all13_fitness": 0.3812,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.32,
+          "first_wr": 0.32,
+          "second_wr": 0.32,
+          "wins": 64,
+          "matches": 200,
+          "avg_turns": 10.55
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.195,
+          "first_wr": 0.28,
+          "second_wr": 0.11,
+          "wins": 39,
+          "matches": 200,
+          "avg_turns": 9.89
+        },
+        "varga_tensei": {
+          "overall_wr": 0.295,
+          "first_wr": 0.32,
+          "second_wr": 0.27,
+          "wins": 59,
+          "matches": 200,
+          "avg_turns": 9.055
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.32,
+          "first_wr": 0.38,
+          "second_wr": 0.26,
+          "wins": 64,
+          "matches": 200,
+          "avg_turns": 10.255
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.46,
+          "first_wr": 0.52,
+          "second_wr": 0.4,
+          "wins": 92,
+          "matches": 200,
+          "avg_turns": 10.895
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.26,
+          "first_wr": 0.35,
+          "second_wr": 0.17,
+          "wins": 52,
+          "matches": 200,
+          "avg_turns": 9.5
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.4,
+          "first_wr": 0.44,
+          "second_wr": 0.36,
+          "wins": 80,
+          "matches": 200,
+          "avg_turns": 10.59
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.435,
+          "first_wr": 0.48,
+          "second_wr": 0.39,
+          "wins": 87,
+          "matches": 200,
+          "avg_turns": 9.95
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.62,
+          "first_wr": 0.73,
+          "second_wr": 0.51,
+          "wins": 124,
+          "matches": 200,
+          "avg_turns": 9.2
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.7,
+          "first_wr": 0.64,
+          "second_wr": 0.76,
+          "wins": 140,
+          "matches": 200,
+          "avg_turns": 10.96
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.465,
+          "first_wr": 0.54,
+          "second_wr": 0.39,
+          "wins": 93,
+          "matches": 200,
+          "avg_turns": 9.81
+        },
+        "estacion": {
+          "overall_wr": 0.385,
+          "first_wr": 0.35,
+          "second_wr": 0.42,
+          "wins": 77,
+          "matches": 200,
+          "avg_turns": 11.38
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.705,
+          "first_wr": 0.74,
+          "second_wr": 0.67,
+          "wins": 141,
+          "matches": 200,
+          "avg_turns": 9.3
+        }
+      }
+    }
+  }
+}

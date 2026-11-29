@@ -1,0 +1,1046 @@
+{
+  "profile_key": "liael_draconis_ga_r3",
+  "profile_name": "Liael=Draconis GA Run 3 (Seed 202)",
+  "meta": {
+    "seed": 202,
+    "rotate_seeds_per_gen": true,
+    "pop_size": 24,
+    "generations_run": 10,
+    "stop_reason": "max_generations_reached",
+    "stage1_matches": 80,
+    "stage2_matches": 220,
+    "top_k": 6,
+    "opponents": [
+      "altmile_ga_nebula2_zero2",
+      "rezael_veritas",
+      "varga_tensei",
+      "zerith_mirazh",
+      "liciafell_1zqj8c",
+      "seraph_snow_wet16",
+      "lubna_santhi_2f596g"
+    ],
+    "duration_sec": 449.0
+  },
+  "champion": {
+    "fitness": 0.31648,
+    "mean_wr": 0.3381,
+    "min_wr": 0.23,
+    "first_wr": 0.36571,
+    "second_wr": 0.31048,
+    "summary": "OT:Idos Reg:Fire PG:1+0E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:3 Urt:2 Rel:4 Alm:3 Cer:0 Dis:0 Neb:4",
+    "main_deck": {
+      "聖なる時の運命者 リィエル゠ドラコニス": 3,
+      "時の運命者 リィエル゠アモルタ": 4,
+      "聖竜 ガブエリウス": 4,
+      "銀鍵の魔法 キキィル": 3,
+      "刻天想命 ウルト＆ルエル": 2,
+      "明刃の騎士 レリジアル": 4,
+      "悠弓の騎士 アルモーヴ": 3,
+      "昂薬の魔法 ユユリア": 3,
+      "星海より手繰る星霧騎士の道": 4,
+      "G2 Forefront Oriflamme (Sworn Battle Flag)": 1,
+      "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+      "煌結晶": 1,
+      "パラディウムジール・ドラゴン": 1,
+      "水界の精霊王 イドスファロ": 1,
+      "ブレードフェザー・ドラゴン": 4,
+      "幸運の運び手 エポナ": 3,
+      "天音の楽士 アルパック": 2,
+      "G0 Effect Draw Trigger (Idylon 20k)": 1,
+      "しゃるがおん": 1,
+      "インヴィガレイト・セージ": 4
+    },
+    "matchups": {
+      "altmile_ga_nebula2_zero2": {
+        "overall_wr": 0.3067,
+        "first_wr": 0.2733,
+        "second_wr": 0.34,
+        "wins": 92,
+        "matches": 300,
+        "avg_turns": 10.52
+      },
+      "rezael_veritas": {
+        "overall_wr": 0.23,
+        "first_wr": 0.2533,
+        "second_wr": 0.2067,
+        "wins": 69,
+        "matches": 300,
+        "avg_turns": 9.75
+      },
+      "varga_tensei": {
+        "overall_wr": 0.3133,
+        "first_wr": 0.3267,
+        "second_wr": 0.3,
+        "wins": 94,
+        "matches": 300,
+        "avg_turns": 9.04
+      },
+      "zerith_mirazh": {
+        "overall_wr": 0.4067,
+        "first_wr": 0.48,
+        "second_wr": 0.3333,
+        "wins": 122,
+        "matches": 300,
+        "avg_turns": 10.17
+      },
+      "liciafell_1zqj8c": {
+        "overall_wr": 0.4167,
+        "first_wr": 0.48,
+        "second_wr": 0.3533,
+        "wins": 125,
+        "matches": 300,
+        "avg_turns": 11.05
+      },
+      "seraph_snow_wet16": {
+        "overall_wr": 0.2933,
+        "first_wr": 0.3333,
+        "second_wr": 0.2533,
+        "wins": 88,
+        "matches": 300,
+        "avg_turns": 9.6
+      },
+      "lubna_santhi_2f596g": {
+        "overall_wr": 0.4,
+        "first_wr": 0.4133,
+        "second_wr": 0.3867,
+        "wins": 120,
+        "matches": 300,
+        "avg_turns": 11.21
+      }
+    }
+  },
+  "generations": [
+    {
+      "generation": 1,
+      "gen_seed": 202,
+      "elapsed_sec": 45.24,
+      "unique_decks": 24,
+      "avg_distance": 33.24,
+      "best_fitness": 0.28971,
+      "best_mean_wr": 0.30381,
+      "best_min_wr": 0.23333,
+      "best_first_wr": 0.36381,
+      "best_second_wr": 0.24381,
+      "best_origin": "seed:liael_draconis_ga_r2",
+      "best_summary": "OT:Idos Reg:Grail PG:1+0E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:4 Urt:2 Rel:4 Alm:4 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 4,
+        "刻天想命 ウルト＆ルエル": 2,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 4,
+        "昂薬の魔法 ユユリア": 2,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "恩寵湛えし聖なる杯": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 1,
+        "しゃるがおん": 1,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.2967,
+          "first_wr": 0.36,
+          "second_wr": 0.2333,
+          "wins": 89,
+          "matches": 300,
+          "avg_turns": 10.21
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.2333,
+          "first_wr": 0.2867,
+          "second_wr": 0.18,
+          "wins": 70,
+          "matches": 300,
+          "avg_turns": 9.44
+        },
+        "varga_tensei": {
+          "overall_wr": 0.24,
+          "first_wr": 0.2533,
+          "second_wr": 0.2267,
+          "wins": 72,
+          "matches": 300,
+          "avg_turns": 8.92
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.29,
+          "first_wr": 0.36,
+          "second_wr": 0.22,
+          "wins": 87,
+          "matches": 300,
+          "avg_turns": 10.32
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.3667,
+          "first_wr": 0.3933,
+          "second_wr": 0.34,
+          "wins": 110,
+          "matches": 300,
+          "avg_turns": 10.89
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.26,
+          "first_wr": 0.3667,
+          "second_wr": 0.1533,
+          "wins": 78,
+          "matches": 300,
+          "avg_turns": 9.67
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.44,
+          "first_wr": 0.5267,
+          "second_wr": 0.3533,
+          "wins": 132,
+          "matches": 300,
+          "avg_turns": 10.79
+        }
+      }
+    },
+    {
+      "generation": 2,
+      "gen_seed": 100202,
+      "elapsed_sec": 44.63,
+      "unique_decks": 24,
+      "avg_distance": 30.88,
+      "best_fitness": 0.29638,
+      "best_mean_wr": 0.31048,
+      "best_min_wr": 0.24,
+      "best_first_wr": 0.35905,
+      "best_second_wr": 0.2619,
+      "best_origin": "elite_g1",
+      "best_summary": "OT:Idos Reg:Grail PG:1+0E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:4 Urt:2 Rel:4 Alm:4 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 4,
+        "刻天想命 ウルト＆ルエル": 2,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 4,
+        "昂薬の魔法 ユユリア": 2,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "恩寵湛えし聖なる杯": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 1,
+        "しゃるがおん": 1,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.2767,
+          "first_wr": 0.2733,
+          "second_wr": 0.28,
+          "wins": 83,
+          "matches": 300,
+          "avg_turns": 10.09
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.24,
+          "first_wr": 0.3333,
+          "second_wr": 0.1467,
+          "wins": 72,
+          "matches": 300,
+          "avg_turns": 9.58
+        },
+        "varga_tensei": {
+          "overall_wr": 0.27,
+          "first_wr": 0.3133,
+          "second_wr": 0.2267,
+          "wins": 81,
+          "matches": 300,
+          "avg_turns": 8.86
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3367,
+          "first_wr": 0.3933,
+          "second_wr": 0.28,
+          "wins": 101,
+          "matches": 300,
+          "avg_turns": 10.35
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.37,
+          "first_wr": 0.3667,
+          "second_wr": 0.3733,
+          "wins": 111,
+          "matches": 300,
+          "avg_turns": 10.59
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.3033,
+          "first_wr": 0.4267,
+          "second_wr": 0.18,
+          "wins": 91,
+          "matches": 300,
+          "avg_turns": 9.7
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.3767,
+          "first_wr": 0.4067,
+          "second_wr": 0.3467,
+          "wins": 113,
+          "matches": 300,
+          "avg_turns": 10.89
+        }
+      }
+    },
+    {
+      "generation": 3,
+      "gen_seed": 200202,
+      "elapsed_sec": 44.87,
+      "unique_decks": 24,
+      "avg_distance": 25.35,
+      "best_fitness": 0.29457,
+      "best_mean_wr": 0.31238,
+      "best_min_wr": 0.22333,
+      "best_first_wr": 0.37048,
+      "best_second_wr": 0.25429,
+      "best_origin": "cx_g2",
+      "best_summary": "OT:Idos Reg:Grail PG:1+0E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:3 Urt:2 Rel:4 Alm:4 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 3,
+        "刻天想命 ウルト＆ルエル": 2,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 4,
+        "昂薬の魔法 ユユリア": 2,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Forefront Oriflamme (Sworn Battle Flag)": 1,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "恩寵湛えし聖なる杯": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 1,
+        "しゃるがおん": 1,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.28,
+          "first_wr": 0.3267,
+          "second_wr": 0.2333,
+          "wins": 84,
+          "matches": 300,
+          "avg_turns": 10.34
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.2233,
+          "first_wr": 0.3,
+          "second_wr": 0.1467,
+          "wins": 67,
+          "matches": 300,
+          "avg_turns": 9.78
+        },
+        "varga_tensei": {
+          "overall_wr": 0.3,
+          "first_wr": 0.3333,
+          "second_wr": 0.2667,
+          "wins": 90,
+          "matches": 300,
+          "avg_turns": 9.0
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3267,
+          "first_wr": 0.3733,
+          "second_wr": 0.28,
+          "wins": 98,
+          "matches": 300,
+          "avg_turns": 10.36
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.4,
+          "first_wr": 0.42,
+          "second_wr": 0.38,
+          "wins": 120,
+          "matches": 300,
+          "avg_turns": 10.93
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2633,
+          "first_wr": 0.3733,
+          "second_wr": 0.1533,
+          "wins": 79,
+          "matches": 300,
+          "avg_turns": 9.58
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.3933,
+          "first_wr": 0.4667,
+          "second_wr": 0.32,
+          "wins": 118,
+          "matches": 300,
+          "avg_turns": 11.13
+        }
+      }
+    },
+    {
+      "generation": 4,
+      "gen_seed": 300202,
+      "elapsed_sec": 44.6,
+      "unique_decks": 24,
+      "avg_distance": 23.94,
+      "best_fitness": 0.30552,
+      "best_mean_wr": 0.3219,
+      "best_min_wr": 0.24,
+      "best_first_wr": 0.37333,
+      "best_second_wr": 0.27048,
+      "best_origin": "cx_g3",
+      "best_summary": "OT:Idos Reg:None PG:2+0E Trg:7C/2F/2D/4iH | Drac:3 Amo:4 Gab:4 Kik:2 Urt:3 Rel:4 Alm:4 Cer:0 Dis:2 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 2,
+        "刻天想命 ウルト＆ルエル": 3,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 4,
+        "ディセクション・エンジェル": 2,
+        "昂薬の魔法 ユユリア": 1,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "パラディウムジール・ドラゴン": 2,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 2,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.31,
+          "first_wr": 0.38,
+          "second_wr": 0.24,
+          "wins": 93,
+          "matches": 300,
+          "avg_turns": 10.38
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.26,
+          "first_wr": 0.3533,
+          "second_wr": 0.1667,
+          "wins": 78,
+          "matches": 300,
+          "avg_turns": 9.39
+        },
+        "varga_tensei": {
+          "overall_wr": 0.24,
+          "first_wr": 0.2467,
+          "second_wr": 0.2333,
+          "wins": 72,
+          "matches": 300,
+          "avg_turns": 9.28
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3267,
+          "first_wr": 0.34,
+          "second_wr": 0.3133,
+          "wins": 98,
+          "matches": 300,
+          "avg_turns": 10.2
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.38,
+          "first_wr": 0.3733,
+          "second_wr": 0.3867,
+          "wins": 114,
+          "matches": 300,
+          "avg_turns": 10.94
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.26,
+          "first_wr": 0.3467,
+          "second_wr": 0.1733,
+          "wins": 78,
+          "matches": 300,
+          "avg_turns": 9.57
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.4767,
+          "first_wr": 0.5733,
+          "second_wr": 0.38,
+          "wins": 143,
+          "matches": 300,
+          "avg_turns": 10.78
+        }
+      }
+    },
+    {
+      "generation": 5,
+      "gen_seed": 400202,
+      "elapsed_sec": 45.79,
+      "unique_decks": 24,
+      "avg_distance": 21.12,
+      "best_fitness": 0.29676,
+      "best_mean_wr": 0.31762,
+      "best_min_wr": 0.21333,
+      "best_first_wr": 0.36952,
+      "best_second_wr": 0.26571,
+      "best_origin": "elite_g4",
+      "best_summary": "OT:Idos Reg:None PG:2+0E Trg:7C/2F/2D/4iH | Drac:3 Amo:4 Gab:4 Kik:2 Urt:3 Rel:4 Alm:4 Cer:0 Dis:2 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 2,
+        "刻天想命 ウルト＆ルエル": 3,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 4,
+        "ディセクション・エンジェル": 2,
+        "昂薬の魔法 ユユリア": 1,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "パラディウムジール・ドラゴン": 2,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 2,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.3067,
+          "first_wr": 0.2933,
+          "second_wr": 0.32,
+          "wins": 92,
+          "matches": 300,
+          "avg_turns": 10.37
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.2133,
+          "first_wr": 0.32,
+          "second_wr": 0.1067,
+          "wins": 64,
+          "matches": 300,
+          "avg_turns": 9.58
+        },
+        "varga_tensei": {
+          "overall_wr": 0.3167,
+          "first_wr": 0.36,
+          "second_wr": 0.2733,
+          "wins": 95,
+          "matches": 300,
+          "avg_turns": 9.45
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3133,
+          "first_wr": 0.38,
+          "second_wr": 0.2467,
+          "wins": 94,
+          "matches": 300,
+          "avg_turns": 10.29
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.3933,
+          "first_wr": 0.4333,
+          "second_wr": 0.3533,
+          "wins": 118,
+          "matches": 300,
+          "avg_turns": 10.73
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2833,
+          "first_wr": 0.3533,
+          "second_wr": 0.2133,
+          "wins": 85,
+          "matches": 300,
+          "avg_turns": 9.67
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.3967,
+          "first_wr": 0.4467,
+          "second_wr": 0.3467,
+          "wins": 119,
+          "matches": 300,
+          "avg_turns": 10.8
+        }
+      }
+    },
+    {
+      "generation": 6,
+      "gen_seed": 500202,
+      "elapsed_sec": 44.69,
+      "unique_decks": 24,
+      "avg_distance": 20.97,
+      "best_fitness": 0.3,
+      "best_mean_wr": 0.31333,
+      "best_min_wr": 0.24667,
+      "best_first_wr": 0.34095,
+      "best_second_wr": 0.28571,
+      "best_origin": "cx_g5",
+      "best_summary": "OT:Idos Reg:Fire PG:1+1E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:3 Urt:2 Rel:4 Alm:3 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 3,
+        "刻天想命 ウルト＆ルエル": 2,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 3,
+        "昂薬の魔法 ユユリア": 2,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Forefront Oriflamme (Sworn Battle Flag)": 1,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "煌結晶": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "四精織り成す清浄の盾": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 1,
+        "しゃるがおん": 1,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.27,
+          "first_wr": 0.28,
+          "second_wr": 0.26,
+          "wins": 81,
+          "matches": 300,
+          "avg_turns": 10.68
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.2467,
+          "first_wr": 0.2933,
+          "second_wr": 0.2,
+          "wins": 74,
+          "matches": 300,
+          "avg_turns": 10.21
+        },
+        "varga_tensei": {
+          "overall_wr": 0.27,
+          "first_wr": 0.2667,
+          "second_wr": 0.2733,
+          "wins": 81,
+          "matches": 300,
+          "avg_turns": 9.46
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3733,
+          "first_wr": 0.4533,
+          "second_wr": 0.2933,
+          "wins": 112,
+          "matches": 300,
+          "avg_turns": 10.6
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.4433,
+          "first_wr": 0.4533,
+          "second_wr": 0.4333,
+          "wins": 133,
+          "matches": 300,
+          "avg_turns": 11.13
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2567,
+          "first_wr": 0.3,
+          "second_wr": 0.2133,
+          "wins": 77,
+          "matches": 300,
+          "avg_turns": 9.91
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.3333,
+          "first_wr": 0.34,
+          "second_wr": 0.3267,
+          "wins": 100,
+          "matches": 300,
+          "avg_turns": 11.26
+        }
+      }
+    },
+    {
+      "generation": 7,
+      "gen_seed": 600202,
+      "elapsed_sec": 44.61,
+      "unique_decks": 24,
+      "avg_distance": 19.66,
+      "best_fitness": 0.312,
+      "best_mean_wr": 0.32667,
+      "best_min_wr": 0.25333,
+      "best_first_wr": 0.38,
+      "best_second_wr": 0.27333,
+      "best_origin": "mut_g6",
+      "best_summary": "OT:Idos Reg:Grail PG:1+0E Trg:8C/3F/0D/3iH | Drac:3 Amo:4 Gab:4 Kik:2 Urt:4 Rel:4 Alm:4 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 2,
+        "刻天想命 ウルト＆ルエル": 4,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 4,
+        "昂薬の魔法 ユユリア": 2,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "恩寵湛えし聖なる杯": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 4,
+        "天音の楽士 アルパック": 3,
+        "インヴィガレイト・セージ": 3,
+        "悠音の運び手 アラウヌス": 1
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.2767,
+          "first_wr": 0.26,
+          "second_wr": 0.2933,
+          "wins": 83,
+          "matches": 300,
+          "avg_turns": 10.29
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.2533,
+          "first_wr": 0.3067,
+          "second_wr": 0.2,
+          "wins": 76,
+          "matches": 300,
+          "avg_turns": 9.53
+        },
+        "varga_tensei": {
+          "overall_wr": 0.27,
+          "first_wr": 0.2933,
+          "second_wr": 0.2467,
+          "wins": 81,
+          "matches": 300,
+          "avg_turns": 8.87
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3833,
+          "first_wr": 0.5067,
+          "second_wr": 0.26,
+          "wins": 115,
+          "matches": 300,
+          "avg_turns": 9.95
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.42,
+          "first_wr": 0.4467,
+          "second_wr": 0.3933,
+          "wins": 126,
+          "matches": 300,
+          "avg_turns": 10.45
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2767,
+          "first_wr": 0.3933,
+          "second_wr": 0.16,
+          "wins": 83,
+          "matches": 300,
+          "avg_turns": 9.37
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.4067,
+          "first_wr": 0.4533,
+          "second_wr": 0.36,
+          "wins": 122,
+          "matches": 300,
+          "avg_turns": 10.59
+        }
+      }
+    },
+    {
+      "generation": 8,
+      "gen_seed": 700202,
+      "elapsed_sec": 45.36,
+      "unique_decks": 24,
+      "avg_distance": 19.41,
+      "best_fitness": 0.3061,
+      "best_mean_wr": 0.32762,
+      "best_min_wr": 0.22,
+      "best_first_wr": 0.39524,
+      "best_second_wr": 0.26,
+      "best_origin": "cx_g7",
+      "best_summary": "OT:Idos Reg:Fire PG:1+0E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:3 Urt:2 Rel:4 Alm:3 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 3,
+        "刻天想命 ウルト＆ルエル": 2,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 3,
+        "昂薬の魔法 ユユリア": 3,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Forefront Oriflamme (Sworn Battle Flag)": 1,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "煌結晶": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 1,
+        "しゃるがおん": 1,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.29,
+          "first_wr": 0.2733,
+          "second_wr": 0.3067,
+          "wins": 87,
+          "matches": 300,
+          "avg_turns": 10.35
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.22,
+          "first_wr": 0.3133,
+          "second_wr": 0.1267,
+          "wins": 66,
+          "matches": 300,
+          "avg_turns": 9.62
+        },
+        "varga_tensei": {
+          "overall_wr": 0.2533,
+          "first_wr": 0.3067,
+          "second_wr": 0.2,
+          "wins": 76,
+          "matches": 300,
+          "avg_turns": 8.96
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3767,
+          "first_wr": 0.4267,
+          "second_wr": 0.3267,
+          "wins": 113,
+          "matches": 300,
+          "avg_turns": 10.33
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.44,
+          "first_wr": 0.54,
+          "second_wr": 0.34,
+          "wins": 132,
+          "matches": 300,
+          "avg_turns": 10.75
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2867,
+          "first_wr": 0.4067,
+          "second_wr": 0.1667,
+          "wins": 86,
+          "matches": 300,
+          "avg_turns": 9.61
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.4267,
+          "first_wr": 0.5,
+          "second_wr": 0.3533,
+          "wins": 128,
+          "matches": 300,
+          "avg_turns": 10.96
+        }
+      }
+    },
+    {
+      "generation": 9,
+      "gen_seed": 800202,
+      "elapsed_sec": 44.6,
+      "unique_decks": 24,
+      "avg_distance": 21.36,
+      "best_fitness": 0.31648,
+      "best_mean_wr": 0.3381,
+      "best_min_wr": 0.23,
+      "best_first_wr": 0.36571,
+      "best_second_wr": 0.31048,
+      "best_origin": "elite_g8",
+      "best_summary": "OT:Idos Reg:Fire PG:1+0E Trg:7C/3F/1D/4iH | Drac:3 Amo:4 Gab:4 Kik:3 Urt:2 Rel:4 Alm:3 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 3,
+        "刻天想命 ウルト＆ルエル": 2,
+        "明刃の騎士 レリジアル": 4,
+        "悠弓の騎士 アルモーヴ": 3,
+        "昂薬の魔法 ユユリア": 3,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Forefront Oriflamme (Sworn Battle Flag)": 1,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "煌結晶": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 1,
+        "しゃるがおん": 1,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.3067,
+          "first_wr": 0.2733,
+          "second_wr": 0.34,
+          "wins": 92,
+          "matches": 300,
+          "avg_turns": 10.52
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.23,
+          "first_wr": 0.2533,
+          "second_wr": 0.2067,
+          "wins": 69,
+          "matches": 300,
+          "avg_turns": 9.75
+        },
+        "varga_tensei": {
+          "overall_wr": 0.3133,
+          "first_wr": 0.3267,
+          "second_wr": 0.3,
+          "wins": 94,
+          "matches": 300,
+          "avg_turns": 9.04
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.4067,
+          "first_wr": 0.48,
+          "second_wr": 0.3333,
+          "wins": 122,
+          "matches": 300,
+          "avg_turns": 10.17
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.4167,
+          "first_wr": 0.48,
+          "second_wr": 0.3533,
+          "wins": 125,
+          "matches": 300,
+          "avg_turns": 11.05
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2933,
+          "first_wr": 0.3333,
+          "second_wr": 0.2533,
+          "wins": 88,
+          "matches": 300,
+          "avg_turns": 9.6
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.4,
+          "first_wr": 0.4133,
+          "second_wr": 0.3867,
+          "wins": 120,
+          "matches": 300,
+          "avg_turns": 11.21
+        }
+      }
+    },
+    {
+      "generation": 10,
+      "gen_seed": 900202,
+      "elapsed_sec": 44.55,
+      "unique_decks": 24,
+      "avg_distance": 17.83,
+      "best_fitness": 0.30914,
+      "best_mean_wr": 0.32476,
+      "best_min_wr": 0.24667,
+      "best_first_wr": 0.3781,
+      "best_second_wr": 0.27143,
+      "best_origin": "cx_mut_g9",
+      "best_summary": "OT:Idos Reg:Fire PG:1+0E Trg:7C/2F/2D/4iH | Drac:3 Amo:4 Gab:4 Kik:3 Urt:3 Rel:3 Alm:3 Cer:0 Dis:0 Neb:4",
+      "best_main_deck": {
+        "聖なる時の運命者 リィエル゠ドラコニス": 3,
+        "時の運命者 リィエル゠アモルタ": 4,
+        "聖竜 ガブエリウス": 4,
+        "銀鍵の魔法 キキィル": 3,
+        "刻天想命 ウルト＆ルエル": 3,
+        "明刃の騎士 レリジアル": 3,
+        "悠弓の騎士 アルモーヴ": 3,
+        "昂薬の魔法 ユユリア": 3,
+        "星海より手繰る星霧騎士の道": 4,
+        "G2 Forefront Oriflamme (Sworn Battle Flag)": 1,
+        "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+        "煌結晶": 1,
+        "パラディウムジール・ドラゴン": 1,
+        "水界の精霊王 イドスファロ": 1,
+        "ブレードフェザー・ドラゴン": 4,
+        "幸運の運び手 エポナ": 3,
+        "天音の楽士 アルパック": 2,
+        "G0 Effect Draw Trigger (Idylon 20k)": 2,
+        "インヴィガレイト・セージ": 4
+      },
+      "best_matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.2667,
+          "first_wr": 0.28,
+          "second_wr": 0.2533,
+          "wins": 80,
+          "matches": 300,
+          "avg_turns": 10.35
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.2467,
+          "first_wr": 0.32,
+          "second_wr": 0.1733,
+          "wins": 74,
+          "matches": 300,
+          "avg_turns": 9.79
+        },
+        "varga_tensei": {
+          "overall_wr": 0.3033,
+          "first_wr": 0.38,
+          "second_wr": 0.2267,
+          "wins": 91,
+          "matches": 300,
+          "avg_turns": 9.13
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.3567,
+          "first_wr": 0.3867,
+          "second_wr": 0.3267,
+          "wins": 107,
+          "matches": 300,
+          "avg_turns": 10.46
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.4333,
+          "first_wr": 0.46,
+          "second_wr": 0.4067,
+          "wins": 130,
+          "matches": 300,
+          "avg_turns": 10.74
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.2633,
+          "first_wr": 0.3333,
+          "second_wr": 0.1933,
+          "wins": 79,
+          "matches": 300,
+          "avg_turns": 9.53
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.4033,
+          "first_wr": 0.4867,
+          "second_wr": 0.32,
+          "wins": 121,
+          "matches": 300,
+          "avg_turns": 10.89
+        }
+      }
+    }
+  ]
+}

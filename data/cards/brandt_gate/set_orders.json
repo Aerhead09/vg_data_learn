@@ -1,0 +1,32 @@
+{
+  "銀河永久監獄 ギャラクトラズ": {
+    "canonical_key": "銀河永久監獄 ギャラクトラズ",
+    "code": "D-PR/1513",
+    "print_codes": [
+      "D-PR/1513"
+    ],
+    "jp_name": "銀河永久監獄 ギャラクトラズ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Set Order",
+    "category": "set_orders",
+    "clan_nation": "Brandt Gate",
+    "nation": [
+      "Brandt Gate"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "set_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](Order Zone): Lawan dapat mengeluarkan kartu dari penjara: SB1 untuk call 1 unit, atau CB1 untuk call 2 unit.",
+      "[AUTO](Order Zone): Saat kartu lawan dari penjara dipanggil ke (RC), jika kamu belum Soul Charge giliran ini, Soul Charge 1."
+    ],
+    "ruling_note": null
+  }
+}

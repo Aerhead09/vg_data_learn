@@ -1,0 +1,34 @@
+{
+  "maxtune_aichi": {
+    "name": "Aichi Icon (Max-Tune)",
+    "starter": "G0 Barcgal (Aichi)",
+    "ride_deck": [
+      "G0 Barcgal (Aichi)",
+      "G1 Wingal (Aichi)",
+      "G2 Blaster Blade (Aichi)",
+      "G3 King of Knights, Alfred (Aichi)"
+    ],
+    "g_deck": [],
+    "main_deck": {
+      "G2 Blaster Blade (Aichi)": 3,
+      "G3 Solitary Knight, Gancelot": 3,
+      "G2 Knight of Starry Skies, Zero (Gallatin)": 2,
+      "G2 High Dog Breeder, Akane (Aichi)": 2,
+      "G2 Knight of Silence, Gallatin (Aichi)": 2,
+      "G3 King of Knights, Alfred (Aichi)": 2,
+      "G3 Soul Saver Dragon (Aichi)": 2,
+      "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+      "G1 Lake Maiden, Lien (Aichi)": 4,
+      "G1 Cerrgaon": 4,
+      "G1 Pongal (Aichi)": 1,
+      "G3 Fire Regalis (Piece)": 1,
+      "G3 Nebula Knight Order (Path)": 3,
+      "G1 Sentinel (PG)": 3,
+      "G1 Elementaria Sanctitude (PG)": 1,
+      "G0 Critical Trigger": 8,
+      "G0 Effect Draw Trigger (Idylon 20k)": 3,
+      "G0 Heal Trigger": 4,
+      "G0 OverTrigger: Idosfaro": 1
+    }
+  }
+}

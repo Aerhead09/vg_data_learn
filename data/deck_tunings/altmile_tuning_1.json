@@ -1,0 +1,40 @@
+{
+  "name": "Tuned Altmile (Tuning 1 - Twincast & 4 Whitfred)",
+  "starter": "G0 Flash Knight, Millius",
+  "ride_deck": [
+    "G0 Flash Knight, Millius",
+    "G1 Knight of Thin Moon, Felax",
+    "G2 Knight of Absolute Blade, Livarot",
+    "G3 Blue Sky Knight, Altmile"
+  ],
+  "g_deck": [
+    "G4 Shrouded Divine Knight, Gablade",
+    "G4 Shrouded Divine Knight, Gablade",
+    "G4 Shrouded Divine Knight, Gablade",
+    "G4 Shrouded Divine Knight, Gablade",
+    "G4 Aerial Divine Knight, Altmile",
+    "G4 Aerial Divine Knight, Altmile",
+    "G4 Aerial Divine Knight, Altmile",
+    "G4 Aerial Divine Knight, Altmile"
+  ],
+  "main_deck": {
+    "G3 Blue Sky Knight, Altmile": 2,
+    "G3 Knight of Great Spear (G2 in Deck/Drop)": 2,
+    "G2 Protection Twincast (Regalis Piece)": 1,
+    "G3 Nebula Knight Order (Path)": 3,
+    "G2 Knight of Absolute Blade, Livarot": 3,
+    "G2 Knight of Twin Sword (10k Shield)": 4,
+    "G2 Soaring Knight, Whitfred": 4,
+    "G2 Knight of Starry Skies, Zero (Gallatin)": 2,
+    "G2 Knight of Divine White, Yscudyyd (Ace)": 1,
+    "G1 Laurel Knight, Sicilus": 2,
+    "G1 Lustration Dragon": 2,
+    "G1 Cerrgaon": 4,
+    "G1 Sentinel (PG)": 3,
+    "G1 Elementaria Sanctitude (PG)": 1,
+    "G0 Critical Trigger": 8,
+    "G0 Effect Front Trigger (20k Shield)": 3,
+    "G0 Heal Trigger": 4,
+    "G0 OverTrigger: Valnaat": 1
+  }
+}

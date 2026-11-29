@@ -1,0 +1,30 @@
+{
+  "rezael_veritas": {
+    "name": "Max-Tune Rezael Veritas (DZ-BT17 DivineZ)",
+    "starter": "G0 Wings of Aspiration, Soel",
+    "ride_deck": [
+      "G0 Wings of Aspiration, Soel",
+      "G1 Sincere Scout, Bentesta",
+      "G2 Knight of True Courage, Azenciel",
+      "G3 Fated One of Miracles, Rezael"
+    ],
+    "main_deck": {
+      "G4 Miracle of the Moon, Rezael Veritas": 4,
+      "G3 Phantasm True Beast of Twin Skies, Freivulvz": 4,
+      "G2 Flower Rain Angel": 4,
+      "G2 Knight of Vast Grace, Orcades": 4,
+      "G2 Phantasm True Beast of Miracles, Refistol": 2,
+      "G2 Knight of Swift Bow, Nilberis": 4,
+      "G1 Prescription Angel": 1,
+      "G1 Dissection Angel": 4,
+      "G2 Forefront Oriflamme (Sworn Battle Flag)": 2,
+      "G2 Protection Twincast (Regalis Piece)": 1,
+      "G1 Sentinel (PG)": 3,
+      "G0 Critical Trigger": 8,
+      "G0 Effect Draw Trigger (Idylon 20k)": 3,
+      "G0 Heal Trigger": 4,
+      "G0 OverTrigger: Idosfaro": 1,
+      "G1 Elementaria Sanctitude (Crest Ver.)": 1
+    }
+  }
+}

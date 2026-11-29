@@ -1,0 +1,34 @@
+{
+  "炎麗剣舞 “祭禮”": {
+    "canonical_key": "炎麗剣舞 “祭禮”",
+    "code": "DZ-BT15/FR04",
+    "print_codes": [
+      "DZ-BT15/FR04"
+    ],
+    "jp_name": "炎麗剣舞 “祭禮”",
+    "en_name": "Flame Sword Dance 'Festival'",
+    "aliases": [],
+    "grade": 2,
+    "type": "Blitz Order",
+    "category": "blitz_orders",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Maksimal 2 kartu dalam deck. Jika Grade Vanguard-mu lebih rendah dari Vanguard lawan, dapat dimainkan mengabaikan Grade.",
+      "Singkirkan kartu ini, pilih 1 unitmu yang sedang diserang, mendapat Power +15000 sampai akhir pertempuran.",
+      "Jika kamu jalan kedua dan belum mengambil Persona Shield Ticket pada game ini, ambil 1 Persona Shield Ticket ke tangan, kamu dapat memainkan order tambahan 1 kali giliran ini, dan tidak dapat memainkan order selain Persona Shield Ticket.",
+      "Jika lawan melakukan Persona Ride giliran ini, unit yang diserang mendapat Power +5000 tambahan (total +20000 power)."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "スニアリング・パペティアー": {
+    "canonical_key": "スニアリング・パペティアー",
+    "code": "DZ-BT16/SR15",
+    "print_codes": [
+      "DZ-BT16/SR15"
+    ],
+    "jp_name": "スニアリング・パペティアー",
+    "en_name": "Sneering Puppeteer",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Demon",
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Draw Trigger] Power +10000, draw 1 card.",
+      "[AUTO](GC): When placed on (GC), COST [Soul-Blast (1) or Energy-Blast (2)], this unit gets Shield +10000 (Shield +15000 if opponent vanguard is grade 3 or greater, total 20,000 shield)."
+    ],
+    "ruling_note": null
+  },
+  "10th anniversary 夢限大みゅーたいぷ 仲町 あられ": {
+    "canonical_key": "10th anniversary 夢限大みゅーたいぷ 仲町 あられ",
+    "code": "DZ-BT10/EX46",
+    "print_codes": [
+      "DZ-BT10/EX46"
+    ],
+    "jp_name": "10th anniversary 夢限大みゅーたいぷ 仲町 あられ",
+    "en_name": "10th anniversary Arale Nakamachi",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "-",
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger] Power +10000, Critical +1.",
+      "[AUTO](RC): When your vanguard attacks, COST [put this unit into soul], choose 1 of your vanguards, and it gets [Power] +2000 until end of turn. If opponent is G3+, draw 1 card."
+    ],
+    "ruling_note": null
+  },
+  "廉潔の聖光 ユーファ": {
+    "canonical_key": "廉潔の聖光 ユーファ",
+    "code": "DZ-SS01/Re14",
+    "print_codes": [
+      "DZ-SS01/Re14"
+    ],
+    "jp_name": "廉潔の聖光 ユーファ",
+    "en_name": "Incorruptible Holy Light, Eufha",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Human",
+    "power": 4000,
+    "shield": 10000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Heal Trigger] Power +10000, if damage count is >= opponent's damage count, heal 1 damage.",
+      "[AUTO](GC): When placed on (GC), if attacking unit has attacked 2 or more times this turn, gets Shield +15000 (total 25,000 shield)."
+    ],
+    "ruling_note": null
+  },
+  "スチームバトラー ダダシグ": {
+    "canonical_key": "スチームバトラー ダダシグ",
+    "code": "DZ-SS16/LG28",
+    "print_codes": [
+      "DZ-SS16/LG28"
+    ],
+    "jp_name": "スチームバトラー ダダシグ",
+    "en_name": "Steam Butler, Dadashig",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Critical Trigger]: Memberikan Critical +1 dan Power +10000 ke 1 unit saat ter-check."
+    ],
+    "ruling_note": null
+  },
+  "腹時計付きのギアラビット": {
+    "canonical_key": "腹時計付きのギアラビット",
+    "code": "DZ-SS16/LG29",
+    "print_codes": [
+      "DZ-SS16/LG29"
+    ],
+    "jp_name": "腹時計付きのギアラビット",
+    "en_name": "Gear Rabbit with Stomach Clock",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Beast",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Critical Trigger]: Memberikan Critical +1 dan Power +10000 ke 1 unit saat ter-check."
+    ],
+    "ruling_note": null
+  },
+  "スチームメイデン ウルル": {
+    "canonical_key": "スチームメイデン ウルル",
+    "code": "DZ-SS16/LG31",
+    "print_codes": [
+      "DZ-SS16/LG31"
+    ],
+    "jp_name": "スチームメイデン ウルル",
+    "en_name": "Steam Maiden, Uluru",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Heal Trigger]: Memberikan Power +10000 ke 1 unit, dan jika damage kamu sama atau lebih banyak dari lawan, pulihkan 1 damage!"
+    ],
+    "ruling_note": null
+  }
+}

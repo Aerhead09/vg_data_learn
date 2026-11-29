@@ -1,0 +1,104 @@
+{
+  "G1 Sentinel (PG)": {
+    "canonical_key": "G1 Sentinel (PG)",
+    "code": "DZ-SS20/014",
+    "print_codes": [
+      "DZ-SS20/014"
+    ],
+    "jp_name": "守護者 (完全ガード)",
+    "en_name": "Sentinel",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini ditaruh di (GC), COST [buang 1 kartu dari tanganmu], pilih 1 unitmu yang sedang diserang, dan unit itu tidak bisa terkena hit untuk pertempuran itu. Jika kartu di tanganmu berjumlah 1 atau kurang saat ditaruh di (GC), kamu tidak perlu membayar biaya buang 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "アイジスメア・ドラゴン": {
+    "canonical_key": "アイジスメア・ドラゴン",
+    "code": "D-BT01/SP29",
+    "print_codes": [
+      "D-BT01/SP29"
+    ],
+    "jp_name": "アイジスメア・ドラゴン",
+    "en_name": "Aegismare Dragon",
+    "aliases": [
+      "Aegismare Dragon"
+    ],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Sentinel (You may only have up to a total of four cards with \"Sentinel\" in a deck).",
+      "[AUTO]: When this unit is placed on (GC), choose one of your units, and it cannot be hit until end of that battle. If your hand has two or more cards, choose a card from your hand, and discard it."
+    ],
+    "ruling_note": null
+  },
+  "パラディウムジール・ドラゴン": {
+    "canonical_key": "パラディウムジール・ドラゴン",
+    "code": "D-BT06/050",
+    "print_codes": [
+      "D-BT06/050",
+      "D-BT06/FR27",
+      "D-SS06/012",
+      "DZ-SS13/012",
+      "DZ-SS22"
+    ],
+    "jp_name": "パラディウムジール・ドラゴン",
+    "en_name": "Palladium Zeal Dragon",
+    "aliases": [
+      "Palladium Zeal Dragon"
+    ],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Sentinel (You may only have up to a total of four cards with \"Sentinel\" in a deck).",
+      "[AUTO]: When this unit is placed on (GC), choose one of your units, and it cannot be hit until end of that battle. If your hand has two or more cards, choose a card from your hand, and discard it."
+    ],
+    "ruling_note": null
+  }
+}

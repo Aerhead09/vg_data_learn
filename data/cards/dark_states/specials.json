@@ -1,0 +1,129 @@
+{
+  "Crest: Chronojet Dragon": {
+    "canonical_key": "Crest: Chronojet Dragon",
+    "code": "DZ-SS16/017",
+    "print_codes": [
+      "DZ-SS16/017"
+    ],
+    "jp_name": "クロノジェット・ドラゴン (クレスト)",
+    "en_name": "Crest: Chronojet Dragon",
+    "aliases": [],
+    "grade": 0,
+    "type": "Crest",
+    "category": "specials",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "crest"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Kamu hanya bisa melakukan Stride ke G-Unit, dan tidak bisa ride ke kartu Grade 3 atau lebih tinggi yang tidak memiliki 'Chronojet' pada namanya.",
+      "[CONT]: Base Power dari unit Grade 3 bernama 'Chronojet' yang menjadi Vanguard atau Heart milikmu menjadi 13000.",
+      "[CONT]: Selama giliranmu, jika kamu memiliki Vanguard Grade 3 atau lebih tinggi dengan 'Chronojet' pada namanya, semua unit di barisan depanmu (Front Row) mendapat Power +5000 untuk setiap kartu terbuka (Face-Up) di G-Zone milikmu.",
+      "[AUTO]: Pada awal Battle Phase milikmu, pilih hingga 1 rear-guard Grade 3 atau lebih tinggi milikmu, dan ubah Grade unit tersebut menjadi 0 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "クロノドラゴン・ネクステージ": {
+    "canonical_key": "クロノドラゴン・ネクステージ",
+    "code": "DZ-SS16/LG04",
+    "print_codes": [
+      "DZ-SS16/LG04"
+    ],
+    "jp_name": "クロノドラゴン・ネクステージ",
+    "en_name": "Chronodragon Nextage",
+    "aliases": [],
+    "grade": 4,
+    "type": "G Unit (Triple Drive)",
+    "category": "specials",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 15000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "g_unit",
+      "triple_drive"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Stride]-Stride Step: COST [Buang 1 atau lebih kartu dari tangan dengan total Grade 3 atau lebih], Stride kartu ini ke (VC) dari kondisi face-down.",
+      "[CONT]: Kartu ini hanya bisa di-Stride jika Vanguard-mu memiliki Chrono icon.",
+      "[AUTO](VC): Di akhir battle saat unit ini menyerang vanguard, COST [Counter-Blast (1), buang 1 kartu dari tangan, dan balik 1 kartu bernama 'Chronodragon Nextage' di G-Zone menjadi face-up], taruh unit ini ke G-Zone secara face-up, pilih 1 vanguard milikmu dengan Chrono icon, [Stand] vanguard tersebut, dan ia mendapat Drive -2 sampai akhir giliran. COST [Bind 1 kartu dengan 'Chronojet' pada namanya dari tangan atau drop zone], dan vanguard tersebut mendapat Drive +1 sampai akhir giliran. Jika G-Zone memiliki 3 atau lebih kartu terbuka (Face-Up), ia mendapat Drive +2 sebagai ganti dari +1 (sehingga total Drive-nya menjadi Twin Drive!)."
+    ],
+    "ruling_note": null
+  },
+  "時空竜 フェイトライダー・ドラゴン": {
+    "canonical_key": "時空竜 フェイトライダー・ドラゴン",
+    "code": "DZ-BT06/EX02",
+    "print_codes": [
+      "DZ-BT06/EX02"
+    ],
+    "jp_name": "時空竜 フェイトライダー・ドラゴン",
+    "en_name": "Interdimensional Dragon, Faterider Dragon",
+    "aliases": [],
+    "grade": 4,
+    "type": "G Unit (Triple Drive)",
+    "category": "specials",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 15000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "g_unit",
+      "triple_drive"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Stride]-Stride Step: COST [Buang 1 atau lebih kartu dari tangan dengan total Grade 3 atau lebih], Stride kartu ini ke (VC) dari kondisi face-down.",
+      "[AUTO](VC): Saat unit ini menyerang, COST [Counter-Blast (1), balik 1 kartu dari G-Zone menjadi face-up, dan masukkan 1 rear-guard milikmu ke bagian bawah deck], cari dari deck-mu hingga 1 kartu dengan Grade +1 dari kartu yang dimasukkan ke deck tadi, panggil ke (RC), lalu kocok deck. Pilih 1 unit milikmu, dan unit tersebut mendapat Power +5000 untuk setiap kartu terbuka di G-Zone milikmu sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "時空竜 ミステリーフレア・ドラゴン": {
+    "canonical_key": "時空竜 ミステリーフレア・ドラゴン",
+    "code": "DZ-SS16/LG12",
+    "print_codes": [
+      "DZ-SS16/LG12"
+    ],
+    "jp_name": "時空竜 ミステリーフレア・ドラゴン",
+    "en_name": "Interdimensional Dragon, Mystery-flare Dragon",
+    "aliases": [],
+    "grade": 4,
+    "type": "G Unit (Triple Drive)",
+    "category": "specials",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 15000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "g_unit",
+      "triple_drive"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Stride]-Stride Step: COST [Buang 1 atau lebih kartu dari tangan dengan total Grade 3 atau lebih], Stride kartu ini ke (VC) dari kondisi face-down.",
+      "[CONT]: Kartu ini hanya bisa di-Stride jika Vanguard-mu memiliki Chrono icon.",
+      "[AUTO](VC): Saat muncul di (VC), aktifkan semua efek berikut sesuai jumlah total Grade kartu terbuka di Bind Zone milikmu: 3+ -> Drive +1; 7+ -> Critical +1; 13+ -> Pilih 6 unitmu, Power +10000; 19+ -> Di akhir giliran, COST [Buang seluruh tangan], dapatkan giliran tambahan (Extra Turn)!"
+    ],
+    "ruling_note": null
+  }
+}

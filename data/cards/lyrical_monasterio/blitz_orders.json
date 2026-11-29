@@ -1,0 +1,65 @@
+{
+  "I Won What I Wanted!": {
+    "canonical_key": "I Won What I Wanted!",
+    "code": "DZ-LBT03/043",
+    "print_codes": [
+      "DZ-LBT03/043"
+    ],
+    "jp_name": "I Won What I Wanted!",
+    "en_name": "I Won What I Wanted!",
+    "aliases": [],
+    "grade": 2,
+    "type": "Blitz Order",
+    "category": "blitz_orders",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Maksimal 2 lembar di deck.",
+      "Jika grade Vanguard-mu lebih rendah dari lawan, dapat dimainkan mengabaikan grade.",
+      "Remove kartu ini dari game, pilih 1 unit yang diserang, mendapat [Power] +15000 sampai akhir battle. Jika jalan kedua dan belum memperoleh Persona Shield ticket, masukkan 1 Persona Shield ticket ke tangan. Jika lawan Persona Ride giliran ini, unit yang diserang mendapat [Power] +5000 lagi (Total +20000)."
+    ],
+    "ruling_note": null
+  },
+  "雪舞う夜空に祝いの歌を": {
+    "canonical_key": "雪舞う夜空に祝いの歌を",
+    "code": "DZ-LBT02/019",
+    "print_codes": [
+      "DZ-LBT02/019"
+    ],
+    "jp_name": "雪舞う夜空に祝いの歌を",
+    "en_name": "Song of Celebration in the Snow-Fluttering Night Sky",
+    "aliases": [
+      "Song of Celebration in the Snow-Fluttering Night Sky",
+      "Stille Nacht"
+    ],
+    "grade": 2,
+    "type": "Blitz Order",
+    "category": "blitz_orders",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "Pilih salah satu: 1) Unit yang diserang mendapat [Power] +10000 sampai akhir battle (+20000 jika unit penyerang adalah rear-guard). 2) Jika serangan hit ke Vanguard-mu giliran ini, unit yang diserang mendapat [Power] +30000 sampai akhir battle."
+    ],
+    "ruling_note": null
+  }
+}

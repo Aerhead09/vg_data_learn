@@ -1,0 +1,180 @@
+{
+  "G0 OverTrigger: Valnaat": {
+    "canonical_key": "G0 OverTrigger: Valnaat",
+    "code": "DZ-BT01/001",
+    "print_codes": [
+      "DZ-BT01/001",
+      "DZ-BT07/027"
+    ],
+    "jp_name": "焼尽の精霊王 ヴァルナート",
+    "en_name": "Spiritual King of Ignition, Valnaat",
+    "aliases": [
+      "Spiritual King of Ignition, Valnaat",
+      "Valnaat",
+      "焼尽の精霊王 ヴァルナート"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Cray Elemental",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[OverTrigger]: Saat terungkap di Trigger Check, keluarkan (Bind) kartu ini, Draw 1 kartu, dan pilih 1 unitmu mendapat Power +100.000.000!",
+      "[Efek Tambahan (Saat Drive Check)]: Pilih 1 Rear-Guard-mu yang sedang [Stand], dan sampai akhir giliran unit itu mendapat: '[AUTO](RC)[1/Turn]: Di akhir pertempuran di mana unit ini menyerang, [Stand] unit ini.'"
+    ],
+    "ruling_note": null
+  },
+  "G0 OverTrigger: Idosfaro": {
+    "canonical_key": "G0 OverTrigger: Idosfaro",
+    "code": "D-SS05/002",
+    "print_codes": [
+      "D-SS05/002",
+      "DZ-BT02",
+      "DZ-BT13/029"
+    ],
+    "jp_name": "水界の精霊王 イドスファロ",
+    "en_name": "Spiritual King of Aquatics, Idosfaro",
+    "aliases": [
+      "Idosfaro",
+      "Spiritual King of Aquatics, Idosfaro",
+      "水界の精霊王 イドスファロ"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Cray Elemental",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[OverTrigger]: Saat terungkap di Trigger Check, keluarkan (Bind) kartu ini, Draw 1 kartu, dan pilih 1 unitmu mendapat Power +100.000.000!",
+      "[Efek Tambahan (Saat Drive Check)]: Pilih 1 kartu dari Drop Zone-mu, masukkan ke tanganmu, dan pilih 1 unitmu mendapat Critical +1 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "G0 OverTrigger: Meridzanblia": {
+    "canonical_key": "G0 OverTrigger: Meridzanblia",
+    "code": "DZ-BT02/083",
+    "print_codes": [
+      "DZ-BT02/083",
+      "DZ-SS01/001"
+    ],
+    "jp_name": "光天の精霊王 メルゼンブリア",
+    "en_name": "Spiritual King of Determination, Meridzanblia",
+    "aliases": [
+      "Meridzanblia",
+      "光天の精霊王 メルゼンブリア"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Cray Elemental",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[OverTrigger]: Saat terungkap di Trigger Check, keluarkan (Bind) kartu ini, Draw 1 kartu, dan pilih 1 unitmu mendapat Power +100.000.000!",
+      "[Efek Tambahan (Saat Drive Check)]: Draw hingga 1 kartu untuk setiap 2 lingkaran (RC) dan (GC) lawan yang kosong. Kemudian, retirasikan semua Rear-Guard dan semua Guardian lawan!"
+    ],
+    "ruling_note": null
+  },
+  "夜天の精霊王 ニクラスゼリア": {
+    "canonical_key": "夜天の精霊王 ニクラスゼリア",
+    "code": "DZ-BT07/029",
+    "print_codes": [
+      "DZ-BT07/029"
+    ],
+    "jp_name": "夜天の精霊王 ニクラスゼリア",
+    "en_name": "Spiritual King of Night Sky, Nyxlaszelia",
+    "aliases": [
+      "G0 OverTrigger: Nyxlaszelia",
+      "Nikulaszelia",
+      "Nyxlaszelia",
+      "Spiritual King of Night Sky, Nyxlaszelia"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Cray Elemental",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[OverTrigger] Draw 1, 1 unit +100,000,000 Power.",
+      "Additional Effect: Take 1 card from damage zone to hand, call 1 unit from hand to RC with Power +10000."
+    ],
+    "ruling_note": null
+  },
+  "MyGO!!!!! 高松 燈": {
+    "canonical_key": "MyGO!!!!! 高松 燈",
+    "code": "DZ-BT02/EX36",
+    "print_codes": [
+      "DZ-BT02/EX36",
+      "DZ-BT17/EX36"
+    ],
+    "jp_name": "MyGO!!!!! 高松 燈",
+    "en_name": "MyGO!!!!! Tomori Takamatsu",
+    "aliases": [
+      "MyGO!!!!! Tomori Takamatsu"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "BanG Dream!",
+    "nation": [
+      "Generic",
+      "BanG Dream!"
+    ],
+    "race": "MyGO!!!!!",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Power]+10000 and [Critical]+1 until end of turn."
+    ],
+    "ruling_note": null
+  }
+}

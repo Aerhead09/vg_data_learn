@@ -1,0 +1,371 @@
+{
+  "ドラグリッター ミスバーフ": {
+    "canonical_key": "ドラグリッター ミスバーフ",
+    "code": "DZ-BT16/024",
+    "print_codes": [
+      "DZ-BT16/024"
+    ],
+    "jp_name": "ドラグリッター ミスバーフ",
+    "en_name": "Dragritter, Misbah",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini diletakkan di (GC), COST [Soul-Blast (1) atau Energy-Blast (2)], unit ini mendapat Shield +10000 sampai akhir pertempuran itu. Jika grade Vanguard-mu lebih rendah dari lawan, ATAU Vanguard lawan Grade 3 atau lebih, unit ini mendapat Shield +15000 sebagai gantinya (Total Shield: 20000)."
+    ],
+    "ruling_note": null
+  },
+  "忍妖 アマヴィエラ": {
+    "canonical_key": "忍妖 アマヴィエラ",
+    "code": "DZ-SS01/Re06",
+    "print_codes": [
+      "DZ-SS01/Re06",
+      "D-BT05/SP19"
+    ],
+    "jp_name": "忍妖 アマヴィエラ",
+    "en_name": "Stealth Fiend, Amaviera",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Kartu ini mendapat Shield +5000 (Total Shield: 10000)."
+    ],
+    "ruling_note": null
+  },
+  "バーニングフレイル・ドラゴン": {
+    "canonical_key": "バーニングフレイル・ドラゴン",
+    "code": "D-SS05/Re05",
+    "print_codes": [
+      "D-SS05/Re05",
+      "D-SS11/SIR19"
+    ],
+    "jp_name": "バーニングフレイル・ドラゴン",
+    "en_name": "Burning Flail Dragon",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini diletakkan di (GC), jika Vanguard-mu Grade 3 atau lebih, unit ini mendapat Shield +5000 sampai akhir pertempuran itu (Total Shield: 20000)."
+    ],
+    "ruling_note": null
+  },
+  "コンダクトスパーク・ドラゴン": {
+    "canonical_key": "コンダクトスパーク・ドラゴン",
+    "code": "D-BT01/H07",
+    "print_codes": [
+      "D-BT01/H07"
+    ],
+    "jp_name": "コンダクトスパーク・ドラゴン",
+    "en_name": "Conduct Spark Dragon",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Heal Trigger]: Pulihkan 1 damage jika jumlah damage-mu sama atau lebih banyak dari lawan."
+    ],
+    "ruling_note": null
+  },
+  "再起の竜神王 ドラグヴェーダ": {
+    "canonical_key": "再起の竜神王 ドラグヴェーダ",
+    "code": "DZ-BT07/020",
+    "print_codes": [
+      "DZ-BT07/020"
+    ],
+    "jp_name": "再起の竜神王 ドラグヴェーダ",
+    "en_name": "Dragon Deity King of Resurgence, Dragveda",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[OVER TRIGGER] (Maksimal 1 kartu OverTrigger dalam deck): Saat dicek sebagai trigger, singkirkan kartu ini, Draw 1 kartu, pilih 1 unitmu dan berikan Power +100,000,000 sampai akhir giliran!",
+      "[Efek Tambahan Dragon Empire]: Pilih 1 Vanguard-mu, dan [Stand] unit tersebut!"
+    ],
+    "ruling_note": null
+  },
+  "フレアヴェイル・ドラゴン": {
+    "canonical_key": "フレアヴェイル・ドラゴン",
+    "code": "D-SS05/Re06",
+    "print_codes": [
+      "D-SS05/Re06"
+    ],
+    "jp_name": "フレアヴェイル・ドラゴン",
+    "en_name": "Flareveil Dragon",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 4000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](GC): Jika Vanguard lawan Grade 3 atau lebih, unit ini mendapat Shield +5000 (total 10000 Shield)."
+    ],
+    "ruling_note": null
+  },
+  "魔竜導師 ラクシャ": {
+    "canonical_key": "魔竜導師 ラクシャ",
+    "code": "DZ-SS15/014",
+    "print_codes": [
+      "DZ-SS15/014"
+    ],
+    "jp_name": "魔竜導師 ラクシャ",
+    "en_name": "Demonic Dragon Mage, Rakshasa",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Dragonman",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger]"
+    ],
+    "ruling_note": null
+  },
+  "槍の化身 ター": {
+    "canonical_key": "槍の化身 ター",
+    "code": "DZ-SS15/015",
+    "print_codes": [
+      "DZ-SS15/015"
+    ],
+    "jp_name": "槍の化身 ター",
+    "en_name": "Embodiment of Spear, Tahr",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Demon",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger]"
+    ],
+    "ruling_note": null
+  },
+  "ドラゴンモンク ゲンジョウ": {
+    "canonical_key": "ドラゴンモンク ゲンジョウ",
+    "code": "DZ-SS15/017",
+    "print_codes": [
+      "DZ-SS15/017"
+    ],
+    "jp_name": "ドラゴンモンク ゲンジョウ",
+    "en_name": "Dragon Monk, Genjo",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Heal Trigger]"
+    ],
+    "ruling_note": null
+  },
+  "焔の巫女 パラマ": {
+    "canonical_key": "焔の巫女 パラマ",
+    "code": "D-SS11/SIR18",
+    "print_codes": [
+      "D-SS11/SIR18"
+    ],
+    "jp_name": "焔の巫女 パラマ",
+    "en_name": "Blaze Maiden, Parama",
+    "aliases": [
+      "Blaze Maiden, Parama"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 4000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](GC): If your opponent's vanguard is grade 3 or greater, this unit gets [Shield]+5000."
+    ],
+    "ruling_note": null
+  },
+  "焔の巫女 ローナ": {
+    "canonical_key": "焔の巫女 ローナ",
+    "code": "D-SS01/011",
+    "print_codes": [
+      "D-SS01/011"
+    ],
+    "jp_name": "焔の巫女 ローナ",
+    "en_name": "Blaze Maiden, Rona",
+    "aliases": [
+      "Blaze Maiden, Rona"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Heal Trigger]: Choose one of your units, and it gets [Power]+10000 until end of turn. Then, if your damage zone has the same or more cards as your opponent's, heal 1 damage."
+    ],
+    "ruling_note": null
+  },
+  "焔の巫女 ゾンネ": {
+    "canonical_key": "焔の巫女 ゾンネ",
+    "code": "D-SS01/SP05",
+    "print_codes": [
+      "D-SS01/SP05"
+    ],
+    "jp_name": "焔の巫女 ゾンネ",
+    "en_name": "Blaze Maiden, Zonne",
+    "aliases": [
+      "Blaze Maiden, Zonne"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  }
+}

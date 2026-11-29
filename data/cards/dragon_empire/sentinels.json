@@ -1,0 +1,133 @@
+{
+  "ワイバーンガード バリィ": {
+    "canonical_key": "ワイバーンガード バリィ",
+    "code": "DZ-SS15/012",
+    "print_codes": [
+      "DZ-SS15/012"
+    ],
+    "jp_name": "ワイバーンガード バリィ",
+    "en_name": "Wyvern Guard, Barri",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Sentinel.",
+      "[AUTO]: Saat unit ini diletakkan di (GC), pilih 1 unit milikmu, dan unit tersebut tidak dapat terkena hit sampai akhir pertempuran itu. Jika kartu di tanganmu berjumlah 2 atau lebih, buang 1 kartu dari tangan."
+    ],
+    "ruling_note": null
+  },
+  "忍竜 ウツロイ": {
+    "canonical_key": "忍竜 ウツロイ",
+    "code": "D-SS09/008R",
+    "print_codes": [
+      "D-SS09/008R"
+    ],
+    "jp_name": "忍竜 ウツロイ",
+    "en_name": "Stealth Dragon, Utsuroi",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Abyss Dragon",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Sentinel (Maksimal 4 kartu Sentinel dalam deck).",
+      "[AUTO]: Saat unit ini diletakkan di (GC), pilih salah satu unitmu, dan unit itu tidak dapat terkena hit sampai akhir pertempuran itu. Jika tanganmu 2 kartu atau lebih, buang 1 kartu dari tangan."
+    ],
+    "ruling_note": null
+  },
+  "スパークルリジェクター・ドラゴン": {
+    "canonical_key": "スパークルリジェクター・ドラゴン",
+    "code": "D-BT06/FR06",
+    "print_codes": [
+      "D-BT06/FR06"
+    ],
+    "jp_name": "スパークルリジェクター・ドラゴン",
+    "en_name": "Sparkle Rejector Dragon",
+    "aliases": [
+      "Sparkle Rejector Dragon"
+    ],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Plasma Dragon",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Sentinel (You may only have up to a total of four cards with \"Sentinel\" in a deck).",
+      "[AUTO]: When this unit is placed on (GC), choose one of your units, and it cannot be hit until end of that battle. If your hand has two or more cards, choose a card from your hand, and discard it."
+    ],
+    "ruling_note": null
+  },
+  "ツインバックラー・ドラゴン": {
+    "canonical_key": "ツインバックラー・ドラゴン",
+    "code": "D-BT01/031",
+    "print_codes": [
+      "D-BT01/031",
+      "D-SS05/Re03"
+    ],
+    "jp_name": "ツインバックラー・ドラゴン",
+    "en_name": "Twin Buckler Dragon",
+    "aliases": [
+      "Twin Buckler Dragon"
+    ],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Plasma Dragon",
+    "power": 6000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Sentinel (You may only have up to a total of four cards with \"Sentinel\" in a deck).",
+      "[AUTO]: When this unit is placed on (GC), choose one of your units, and it cannot be hit until end of that battle. If your hand has two or more cards, choose a card from your hand, and discard it."
+    ],
+    "ruling_note": null
+  }
+}

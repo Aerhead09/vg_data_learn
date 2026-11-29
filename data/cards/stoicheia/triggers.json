@@ -1,0 +1,372 @@
+{
+  "夢限大みゅーたいぷ 仲町 あられ": {
+    "canonical_key": "夢限大みゅーたいぷ 仲町 あられ",
+    "code": "DZ-BT17/EX46",
+    "print_codes": [
+      "DZ-BT17/EX46"
+    ],
+    "jp_name": "夢限大みゅーたいぷ 仲町 あられ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia / BanG Dream!",
+    "nation": [
+      "Stoicheia",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] Power +10000, Critical +1."
+    ],
+    "ruling_note": null
+  },
+  "夢限大みゅーたいぷ 宮永 ののか": {
+    "canonical_key": "夢限大みゅーたいぷ 宮永 ののか",
+    "code": "DZ-BT17/EX47",
+    "print_codes": [
+      "DZ-BT17/EX47"
+    ],
+    "jp_name": "夢限大みゅーたいぷ 宮永 ののか",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia / BanG Dream!",
+    "nation": [
+      "Stoicheia",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] Power +10000, Critical +1."
+    ],
+    "ruling_note": null
+  },
+  "夢限大みゅーたいぷ 峰月 律": {
+    "canonical_key": "夢限大みゅーたいぷ 峰月 律",
+    "code": "DZ-BT17/EX48",
+    "print_codes": [
+      "DZ-BT17/EX48"
+    ],
+    "jp_name": "夢限大みゅーたいぷ 峰月 律",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia / BanG Dream!",
+    "nation": [
+      "Stoicheia",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] Power +10000, Critical +1."
+    ],
+    "ruling_note": null
+  },
+  "夢限大みゅーたいぷ 藤 都子": {
+    "canonical_key": "夢限大みゅーたいぷ 藤 都子",
+    "code": "DZ-BT17/EX49",
+    "print_codes": [
+      "DZ-BT17/EX49"
+    ],
+    "jp_name": "夢限大みゅーたいぷ 藤 都子",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia / BanG Dream!",
+    "nation": [
+      "Stoicheia",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] Power +10000, Critical +1."
+    ],
+    "ruling_note": null
+  },
+  "夢限大みゅーたいぷ 千石 ユノ": {
+    "canonical_key": "夢限大みゅーたいぷ 千石 ユノ",
+    "code": "DZ-BT17/EX50",
+    "print_codes": [
+      "DZ-BT17/EX50"
+    ],
+    "jp_name": "夢限大みゅーたいぷ 千石 ユノ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia / BanG Dream!",
+    "nation": [
+      "Stoicheia",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] Power +10000, Critical +1."
+    ],
+    "ruling_note": null
+  },
+  "リード・ラビット": {
+    "canonical_key": "リード・ラビット",
+    "code": "DZ-BT16/040",
+    "print_codes": [
+      "DZ-BT16/040"
+    ],
+    "jp_name": "リード・ラビット",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Draw Trigger] Draw 1, Power +10000.",
+      "[AUTO]: When placed on GC, COST[SB1 or EB2], Shield +10000. If your VG grade <= opp VG grade or opp VG G3+, Shield +15000 instead."
+    ],
+    "ruling_note": null
+  },
+  "狂乱の令嬢": {
+    "canonical_key": "狂乱の令嬢",
+    "code": "DZ-BT13/070",
+    "print_codes": [
+      "DZ-BT13/070"
+    ],
+    "jp_name": "狂乱の令嬢",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 4000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Front Trigger] Front row Power +10000.",
+      "[CONT](GC): If opp VG G3+, Shield +5000."
+    ],
+    "ruling_note": null
+  },
+  "10th anniversary MyGO!!!!! 要 楽奈": {
+    "canonical_key": "10th anniversary MyGO!!!!! 要 楽奈",
+    "code": "DZ-BT10/EX38",
+    "print_codes": [
+      "DZ-BT10/EX38"
+    ],
+    "jp_name": "10th anniversary MyGO!!!!! 要 楽奈",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia / BanG Dream!",
+    "nation": [
+      "Stoicheia",
+      "BanG Dream!"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Heal Trigger] Heal 1 damage if damage >= opp damage, Power +10000."
+    ],
+    "ruling_note": null
+  },
+  "ジプソフィラの妖精 アシェル": {
+    "canonical_key": "ジプソフィラの妖精 アシェル",
+    "code": "DZ-SS01/Re32",
+    "print_codes": [
+      "DZ-SS01/Re32"
+    ],
+    "jp_name": "ジプソフィラの妖精 アシェル",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Heal Trigger] Heal 1 damage if damage >= opp damage, Power +10000.",
+      "[AUTO]: When placed on GC, if opp VG attacked 2+ times this turn, Shield +10000."
+    ],
+    "ruling_note": null
+  },
+  "憧憬の乙女 アラナ": {
+    "canonical_key": "憧憬の乙女 アラナ",
+    "code": "D-SS05/Re31",
+    "print_codes": [
+      "D-SS05/Re31"
+    ],
+    "jp_name": "憧憬の乙女 アラナ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 4000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Critical Trigger] Critical +1, Power +10000.",
+      "[AUTO](RC): Pada akhir battle unit ini melakukan boost, COST[masukkan unit ini ke soul], pilih 1 unit milikmu, dan unit tersebut mendapat Power +20000 hingga akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "深淵誘い": {
+    "canonical_key": "深淵誘い",
+    "code": "D-BT01/H47",
+    "print_codes": [
+      "D-BT01/H47"
+    ],
+    "jp_name": "深淵誘い",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] Critical +1, Power +10000."
+    ],
+    "ruling_note": null
+  },
+  "天恵の源竜王 ブレスファボール": {
+    "canonical_key": "天恵の源竜王 ブレスファボール",
+    "code": "D-BT06/020",
+    "print_codes": [
+      "D-BT06/020"
+    ],
+    "jp_name": "天恵の源竜王 ブレスファボール",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[OverTrigger] (Saat terpicu: Remove kartu ini, Draw 1, pilih 1 unit dapat Power +100,000,000! Drive Check tambahan: Draw 1! Pilih 1 unit Critical +1! Semua unit Front Row Power +10000! Jika damage >= lawan, Heal 1 damage!)."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "seed_base": 7777,
+  "matches_per_opp": 1000,
+  "elapsed_sec": 119.24,
+  "candidates": [
+    {
+      "label": "g04_rank2_1x_lion",
+      "summary": "2x Altmile, 4x Great Spear, 3x Nebula, 3x Livarot, 3x Whitfred, 3x Zero, 4x Sicilus, 1x Lustration, 1x Bradiark, 1x InflameLion, 1x Twincast, OT:Meridzanblia",
+      "ga7_fit": 0.5388,
+      "ga7_mean": 0.5753,
+      "ga7_min": 0.393,
+      "un4_mean": 0.719,
+      "un4_min": 0.622,
+      "all11_fit": 0.5806,
+      "all11_mean": 0.6275,
+      "all11_min": 0.393,
+      "first_wr": 0.6051,
+      "second_wr": 0.65,
+      "matchups": {
+        "rezael_veritas": {
+          "wr": 0.393,
+          "first_wr": 0.41,
+          "second_wr": 0.376,
+          "avg_turns": 9.7
+        },
+        "varga_tensei": {
+          "wr": 0.438,
+          "first_wr": 0.436,
+          "second_wr": 0.44,
+          "avg_turns": 9.06
+        },
+        "zerith_mirazh": {
+          "wr": 0.583,
+          "first_wr": 0.618,
+          "second_wr": 0.548,
+          "avg_turns": 10.59
+        },
+        "liciafell_1zqj8c": {
+          "wr": 0.698,
+          "first_wr": 0.668,
+          "second_wr": 0.728,
+          "avg_turns": 10.68
+        },
+        "seraph_snow_wet16": {
+          "wr": 0.462,
+          "first_wr": 0.396,
+          "second_wr": 0.528,
+          "avg_turns": 10.02
+        },
+        "chronojet_1bmmf2": {
+          "wr": 0.744,
+          "first_wr": 0.632,
+          "second_wr": 0.856,
+          "avg_turns": 10.38
+        },
+        "lubna_santhi_2f596g": {
+          "wr": 0.709,
+          "first_wr": 0.67,
+          "second_wr": 0.748,
+          "avg_turns": 10.2
+        },
+        "estacion": {
+          "wr": 0.746,
+          "first_wr": 0.764,
+          "second_wr": 0.728,
+          "avg_turns": 11.34
+        },
+        "overlord_172rec": {
+          "wr": 0.622,
+          "first_wr": 0.582,
+          "second_wr": 0.662,
+          "avg_turns": 9.69
+        },
+        "liael_odium_utlsu": {
+          "wr": 0.869,
+          "first_wr": 0.888,
+          "second_wr": 0.85,
+          "avg_turns": 9.03
+        },
+        "maxtune_aichi": {
+          "wr": 0.639,
+          "first_wr": 0.592,
+          "second_wr": 0.686,
+          "avg_turns": 9.82
+        }
+      }
+    },
+    {
+      "label": "ga_champ_0x_lion",
+      "summary": "2x Altmile, 4x Great Spear, 4x Nebula, 2x Livarot, 3x Whitfred, 3x Zero, 1x Yscudyyd, 4x Sicilus, 1x Lustration, 1x Bradiark, 1x Twincast, OT:Meridzanblia",
+      "ga7_fit": 0.5419,
+      "ga7_mean": 0.5851,
+      "ga7_min": 0.369,
+      "un4_mean": 0.717,
+      "un4_min": 0.63,
+      "all11_fit": 0.5803,
+      "all11_mean": 0.6331,
+      "all11_min": 0.369,
+      "first_wr": 0.6195,
+      "second_wr": 0.6467,
+      "matchups": {
+        "rezael_veritas": {
+          "wr": 0.369,
+          "first_wr": 0.366,
+          "second_wr": 0.372,
+          "avg_turns": 9.95
+        },
+        "varga_tensei": {
+          "wr": 0.452,
+          "first_wr": 0.464,
+          "second_wr": 0.44,
+          "avg_turns": 9.17
+        },
+        "zerith_mirazh": {
+          "wr": 0.604,
+          "first_wr": 0.64,
+          "second_wr": 0.568,
+          "avg_turns": 10.8
+        },
+        "liciafell_1zqj8c": {
+          "wr": 0.733,
+          "first_wr": 0.702,
+          "second_wr": 0.764,
+          "avg_turns": 11.0
+        },
+        "seraph_snow_wet16": {
+          "wr": 0.502,
+          "first_wr": 0.458,
+          "second_wr": 0.546,
+          "avg_turns": 10.04
+        },
+        "chronojet_1bmmf2": {
+          "wr": 0.739,
+          "first_wr": 0.626,
+          "second_wr": 0.852,
+          "avg_turns": 10.5
+        },
+        "lubna_santhi_2f596g": {
+          "wr": 0.697,
+          "first_wr": 0.68,
+          "second_wr": 0.714,
+          "avg_turns": 10.4
+        },
+        "estacion": {
+          "wr": 0.752,
+          "first_wr": 0.778,
+          "second_wr": 0.726,
+          "avg_turns": 11.61
+        },
+        "overlord_172rec": {
+          "wr": 0.632,
+          "first_wr": 0.618,
+          "second_wr": 0.646,
+          "avg_turns": 9.76
+        },
+        "liael_odium_utlsu": {
+          "wr": 0.854,
+          "first_wr": 0.882,
+          "second_wr": 0.826,
+          "avg_turns": 9.14
+        },
+        "maxtune_aichi": {
+          "wr": 0.63,
+          "first_wr": 0.6,
+          "second_wr": 0.66,
+          "avg_turns": 9.94
+        }
+      }
+    },
+    {
+      "label": "ga_nebula2_zero2",
+      "summary": "3x Altmile, 4x Great Spear, 2x Nebula, 3x Livarot, 3x Whitfred, 2x Zero, 1x Yscudyyd, 1x Oriflamme, 4x Sicilus, 1x Lustration, 1x Bradiark, 1x Twincast, OT:Meridzanblia",
+      "ga7_fit": 0.5387,
+      "ga7_mean": 0.5806,
+      "ga7_min": 0.371,
+      "un4_mean": 0.7095,
+      "un4_min": 0.592,
+      "all11_fit": 0.5762,
+      "all11_mean": 0.6275,
+      "all11_min": 0.371,
+      "first_wr": 0.5962,
+      "second_wr": 0.6587,
+      "matchups": {
+        "rezael_veritas": {
+          "wr": 0.371,
+          "first_wr": 0.372,
+          "second_wr": 0.37,
+          "avg_turns": 9.85
+        },
+        "varga_tensei": {
+          "wr": 0.447,
+          "first_wr": 0.428,
+          "second_wr": 0.466,
+          "avg_turns": 9.18
+        },
+        "zerith_mirazh": {
+          "wr": 0.59,
+          "first_wr": 0.632,
+          "second_wr": 0.548,
+          "avg_turns": 10.69
+        },
+        "liciafell_1zqj8c": {
+          "wr": 0.724,
+          "first_wr": 0.668,
+          "second_wr": 0.78,
+          "avg_turns": 11.02
+        },
+        "seraph_snow_wet16": {
+          "wr": 0.509,
+          "first_wr": 0.432,
+          "second_wr": 0.586,
+          "avg_turns": 10.08
+        },
+        "chronojet_1bmmf2": {
+          "wr": 0.734,
+          "first_wr": 0.61,
+          "second_wr": 0.858,
+          "avg_turns": 10.48
+        },
+        "lubna_santhi_2f596g": {
+          "wr": 0.689,
+          "first_wr": 0.66,
+          "second_wr": 0.718,
+          "avg_turns": 10.47
+        },
+        "estacion": {
+          "wr": 0.737,
+          "first_wr": 0.73,
+          "second_wr": 0.744,
+          "avg_turns": 11.72
+        },
+        "overlord_172rec": {
+          "wr": 0.63,
+          "first_wr": 0.592,
+          "second_wr": 0.668,
+          "avg_turns": 9.86
+        },
+        "liael_odium_utlsu": {
+          "wr": 0.879,
+          "first_wr": 0.876,
+          "second_wr": 0.882,
+          "avg_turns": 9.25
+        },
+        "maxtune_aichi": {
+          "wr": 0.592,
+          "first_wr": 0.558,
+          "second_wr": 0.626,
+          "avg_turns": 9.95
+        }
+      }
+    },
+    {
+      "label": "sample_3x_lion",
+      "summary": "3x Altmile, 4x Great Spear, 2x Nebula, 3x Livarot, 3x Whitfred, 2x Zero, 1x Yscudyyd, 3x Sicilus, 1x Lustration, 3x InflameLion, 1x Twincast, OT:Meridzanblia",
+      "ga7_fit": 0.5056,
+      "ga7_mean": 0.541,
+      "ga7_min": 0.364,
+      "un4_mean": 0.672,
+      "un4_min": 0.552,
+      "all11_fit": 0.5437,
+      "all11_mean": 0.5886,
+      "all11_min": 0.364,
+      "first_wr": 0.5551,
+      "second_wr": 0.6222,
+      "matchups": {
+        "rezael_veritas": {
+          "wr": 0.364,
+          "first_wr": 0.356,
+          "second_wr": 0.372,
+          "avg_turns": 9.68
+        },
+        "varga_tensei": {
+          "wr": 0.396,
+          "first_wr": 0.396,
+          "second_wr": 0.396,
+          "avg_turns": 8.81
+        },
+        "zerith_mirazh": {
+          "wr": 0.549,
+          "first_wr": 0.598,
+          "second_wr": 0.5,
+          "avg_turns": 10.28
+        },
+        "liciafell_1zqj8c": {
+          "wr": 0.64,
+          "first_wr": 0.592,
+          "second_wr": 0.688,
+          "avg_turns": 10.45
+        },
+        "seraph_snow_wet16": {
+          "wr": 0.435,
+          "first_wr": 0.384,
+          "second_wr": 0.486,
+          "avg_turns": 9.77
+        },
+        "chronojet_1bmmf2": {
+          "wr": 0.735,
+          "first_wr": 0.59,
+          "second_wr": 0.88,
+          "avg_turns": 10.21
+        },
+        "lubna_santhi_2f596g": {
+          "wr": 0.668,
+          "first_wr": 0.598,
+          "second_wr": 0.738,
+          "avg_turns": 10.0
+        },
+        "estacion": {
+          "wr": 0.706,
+          "first_wr": 0.676,
+          "second_wr": 0.736,
+          "avg_turns": 11.24
+        },
+        "overlord_172rec": {
+          "wr": 0.579,
+          "first_wr": 0.556,
+          "second_wr": 0.602,
+          "avg_turns": 9.57
+        },
+        "liael_odium_utlsu": {
+          "wr": 0.851,
+          "first_wr": 0.84,
+          "second_wr": 0.862,
+          "avg_turns": 9.03
+        },
+        "maxtune_aichi": {
+          "wr": 0.552,
+          "first_wr": 0.52,
+          "second_wr": 0.584,
+          "avg_turns": 9.67
+        }
+      }
+    }
+  ]
+}

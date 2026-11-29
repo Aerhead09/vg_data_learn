@@ -1,0 +1,25 @@
+{
+  "title": "Cardfight!! Vanguard D-Standard Modular Card & Deck Database",
+  "schema_version": "2.0",
+  "last_updated": "2026-11-29",
+  "description": "Normalized canonical card & deck database (CR ver. 4.59) across all 15 archetypes with uniform 19-field card schema, deduplicated entries, and non-breaking alias resolution via config.CardDatabaseMap.",
+  "canonical_card_count": 296,
+  "deck_profile_count": 55,
+  "archetypes": [
+    "aichi",
+    "altmile",
+    "bavsargra",
+    "chronojet",
+    "estacion",
+    "liael_draconis",
+    "liael_odium",
+    "liciafell",
+    "lubna",
+    "nirvana",
+    "overlord",
+    "rezael",
+    "seraph_snow",
+    "varga",
+    "zerith"
+  ]
+}

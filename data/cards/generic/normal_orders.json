@@ -1,0 +1,111 @@
+{
+  "G3 Fire Regalis (Piece)": {
+    "canonical_key": "G3 Fire Regalis (Piece)",
+    "code": "DZ-SS14 / Regalis Piece",
+    "print_codes": [
+      "DZ-SS14 / Regalis Piece",
+      "DZ-BT12/019"
+    ],
+    "jp_name": "煌結晶",
+    "en_name": "Fire Regalis",
+    "aliases": [
+      "Fire Regalis",
+      "煌結晶",
+      "煌結晶 (ファイアレガリス)"
+    ],
+    "grade": 3,
+    "type": "Normal Order (Regalis Piece)",
+    "category": "normal_orders",
+    "clan_nation": "Generic / All Nations",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order",
+      "regalis_piece"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Regalis Piece]: Maksimal 1 Regalis Piece di dalam deck, hanya dapat diaktifkan 1 kali per pertandingan.",
+      "[Efek (Dari Tangan atau Drop Zone)]: Dapat dimainkan dari Drop Zone dengan membayar COST [Bind kartu ini] (atau saat memenuhi syarat Grade). Lihat 5 kartu teratas deck-mu, pilih hingga 1 kartu unit dengan Grade kurang dari atau sama dengan Grade Vanguard-mu, panggil ke (RC) (atau masukkan ke tangan sesuai mode), lalu kocok deck."
+    ],
+    "ruling_note": null
+  },
+  "G3 Primordial Heartblaze (Regalis Piece)": {
+    "canonical_key": "G3 Primordial Heartblaze (Regalis Piece)",
+    "code": "DZ-BT09/018",
+    "print_codes": [
+      "DZ-BT09/018"
+    ],
+    "jp_name": "心に熾るは原初の篝火",
+    "en_name": "Primordial Heartblaze",
+    "aliases": [
+      "A Primitive Bonfire Blazes in My Heart",
+      "Primordial Heartblaze",
+      "心に熾るは原初の篝火"
+    ],
+    "grade": 3,
+    "type": "Normal Order (Regalis Piece)",
+    "category": "normal_orders",
+    "clan_nation": "Generic / All Nations",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order",
+      "regalis_piece"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Regalis Piece]: Maksimal 1 kartu Regalis Piece dalam deck, dan hanya dapat digunakan total 1 kali per pertarungan.",
+      "[Normal Order Play]: Kartu ini dapat dimainkan dari Drop Zone, dan mainkan jika kamu memiliki Vanguard dengan ikon klan. Jika kamu memiliki Vanguard dengan Persona Ride dan kamu belum melakukan Ride pada giliran ini, keluarkan (Remove) kartu ini dan aktifkan Persona Ride. Sampai akhir giliran, kamu tidak dapat melakukan Ride dan tidak dapat Persona Ride.",
+      "[CONT](Hand/Drop): Saat kamu akan membuang kartu dari tangan untuk biaya Stride, jika TIDAK ada nama kartu spesifik yang ditentukan untuk kartu yang dibuang pada biaya tersebut (misal Gablade, BUKAN Aerial Altmile yang mewajibkan nama Altmile) dan Vanguard-mu memiliki ikon klan, biaya tersebut dapat diganti dengan: Remove 1 Primordial Heartblaze dari tangan atau Drop Zone-mu, dan balik hingga 1 kartu di Damage Zone-mu menjadi terbuka (face-up)."
+    ],
+    "ruling_note": "Errata resmi EN: substitusi Stride hanya berlaku jika biaya Stride tidak mensyaratkan nama kartu tertentu (berlaku untuk G4 Shrouded Divine Knight, Gablade; TIDAK berlaku untuk G4 Aerial Divine Knight, Altmile yang mensyaratkan buang G3 bernama Altmile). Membalik 1 damage face-up adalah bagian dari substitusi biaya, bukan efek Counter-Charge."
+  },
+  "恩寵湛えし聖なる杯": {
+    "canonical_key": "恩寵湛えし聖なる杯",
+    "code": "D-BT08/033",
+    "print_codes": [
+      "D-BT08/033",
+      "D-PR/1014",
+      "DZ-SS13/018",
+      "DZ-SS22"
+    ],
+    "jp_name": "恩寵湛えし聖なる杯",
+    "en_name": "Gratias Gradale",
+    "aliases": [
+      "Gratias Gradale",
+      "Holy Grail"
+    ],
+    "grade": 3,
+    "type": "Normal Order (Regalis Piece)",
+    "category": "normal_orders",
+    "clan_nation": "Generic / All Nations",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order",
+      "regalis_piece"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Regalis Piece] (You may only have up to one Regalis Piece in your deck, and play a total of one Regalis Piece in a fight.)",
+      "Play this if you have a grade 3 vanguard with persona ride and you did not ride this turn! Activate persona ride. (Draw a card, all of your front row units get [Power]+10000 this turn, and you are considered to have persona rode.)"
+    ],
+    "ruling_note": null
+  }
+}

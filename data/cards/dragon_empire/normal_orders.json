@@ -1,0 +1,180 @@
+{
+  "赫月光": {
+    "canonical_key": "赫月光",
+    "code": "DZ-BT16/046",
+    "print_codes": [
+      "DZ-BT16/046"
+    ],
+    "jp_name": "赫月光",
+    "en_name": "Crimson Moonlight",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "crimson_moon",
+      "normal_order"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "Dapat dimainkan jika kamu memiliki Vanguard <Fantôme>!",
+      "Lihat 5 kartu teratas dari deck-mu, pilih hingga 1 kartu dan ungkapkan. Jika tidak diungkapkan, kocok deck dan Draw 1 kartu. Jika diungkapkan: Jika kartu unit dengan Grade <= Vanguard-mu panggil ke (RC), atau jika kartu Crimson Moon masukkan ke tangan. Lalu kocok deck.",
+      "[CONT]: Tidak dapat di-bind selain untuk biaya kemampuan [Fantôme Skill] milikmu.",
+      "[CONT](Bind Zone): Tidak dapat dipilih atau dipindahkan ke zona lain oleh efek kartu pemain mana pun.",
+      "[ACT](Damage Zone): COST [Taruh kartu ini ke drop], dan taruh kartu teratas deck-mu ke damage zone."
+    ],
+    "ruling_note": null
+  },
+  "紅蓮に染まりし、黙示録の炎": {
+    "canonical_key": "紅蓮に染まりし、黙示録の炎",
+    "code": "D-PR/1214",
+    "print_codes": [
+      "D-PR/1214"
+    ],
+    "jp_name": "紅蓮に染まりし、黙示録の炎",
+    "en_name": "Flames of the Apocalypse Dyed in Crimson Lotus",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "Draw 1 kartu, pilih 1 kartu dari tangan, jika Grade <= VG Grade, Call ke (RC), selain itu Discard. Pilih 1 rear-guard baris depan lawan, Retire. Jika tidak ada yang di-retire, unit yang di-call mendapat Power +5000.",
+      "[ACT](Drop): Jika Vanguard berisi 'オーバーロード' dan kartu bernama sama belum di-bind giliran ini, COST [EB3 & Bind kartu ini]: 1) Cari dari deck 1 kartu 'オーバーロード' bernama beda, Ride sebagai [Stand], shuffle. ATAU 2) Jika VG memiliki Persona Ride dan kamu tidak ride dari G2 giliran ini: COST [Discard 1 kartu], aktifkan Persona Ride!"
+    ],
+    "ruling_note": null
+  },
+  "封焔の剣 ディヤーヴァ": {
+    "canonical_key": "封焔の剣 ディヤーヴァ",
+    "code": "DZ-BT07/033",
+    "print_codes": [
+      "DZ-BT07/033"
+    ],
+    "jp_name": "封焔の剣 ディヤーヴァ",
+    "en_name": "Sealed Blaze Sword, Dyaava",
+    "aliases": [
+      "Dyaava",
+      "Sealed Blaze Sword, Dyaava"
+    ],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "arms",
+      "normal_order",
+      "right_deity_arms",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "Right Deity Arms - \"Sealed Blaze of Arbitration, Bavsargra Aksayya\" (After being played, the specified vanguard arms it. If a new Right Deity Arms is armed, put this card into drop).",
+      "Play this with COST [Counter Blast (1)]!",
+      "[AUTO](VC): When this card is armed, choose one of your vanguards, and it gets \"[CONT](VC): All of your front row units get [Power]+5000.\" until end of turn.",
+      "[AUTO](VC): When the unit armed with this card attacks a grade 3 or greater unit, you may have the armed unit get drive +1 until end of that battle. If you do, at the end of that turn, put this card into drop."
+    ],
+    "ruling_note": null
+  },
+  "封焔の盾 ボウダナート": {
+    "canonical_key": "封焔の盾 ボウダナート",
+    "code": "DZ-BT07/071",
+    "print_codes": [
+      "DZ-BT07/071"
+    ],
+    "jp_name": "封焔の盾 ボウダナート",
+    "en_name": "Sealed Blaze Shield, Bowdhanath",
+    "aliases": [
+      "Bowdhanath",
+      "Sealed Blaze Shield, Bowdhanath"
+    ],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "arms",
+      "left_deity_arms",
+      "normal_order",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "Left Deity Arms - \"Sealed Blaze of Arbitration, Bavsargra Aksayya\" (After being played, the specified vanguard arms it. If a new Left Deity Arms is armed, put this card into drop).",
+      "Play this with COST [Counter Blast (1)]!",
+      "[AUTO](VC): When this card is armed, draw a card.",
+      "[AUTO](VC)[1/Turn]: When the unit armed with this card is attacked, the armed unit gets [Power]+10000 until end of that battle, COST [Soul Blast (1)], and it gets [Power]+20000 instead of +10000."
+    ],
+    "ruling_note": null
+  },
+  "封焔の槌 スーリヤ": {
+    "canonical_key": "封焔の槌 スーリヤ",
+    "code": "D-BT12/040",
+    "print_codes": [
+      "D-BT12/040",
+      "D-BT12/BSR01"
+    ],
+    "jp_name": "封焔の槌 スーリヤ",
+    "en_name": "Sealed Blaze Hammer, Suriiya",
+    "aliases": [
+      "Suriiya",
+      "Sealed Blaze Hammer, Suriiya"
+    ],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "arms",
+      "normal_order",
+      "right_deity_arms",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "Right Deity Arms - \"Sealed Blaze Maiden, Bavsargra\" (After being played, the specified vanguard arms it. If a new Right Deity Arms is armed, put this card into drop).",
+      "[AUTO](VC): When this card is armed, choose one of your opponent's back row rear-guards, retire it, choose one of your vanguards, and it gets [Power]+10000 until end of turn.",
+      "[AUTO](VC): At the end of your turn, COST [put this card into drop], choose a card with the Right Deity Arms ability and a different card name from this card from your drop, and put it into hand."
+    ],
+    "ruling_note": null
+  }
+}

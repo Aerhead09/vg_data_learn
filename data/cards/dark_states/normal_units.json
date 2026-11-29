@@ -1,0 +1,669 @@
+{
+  "スチームディーヴァ アルティサリア “幻影”": {
+    "canonical_key": "スチームディーヴァ アルティサリア “幻影”",
+    "code": "DZ-BT16/004",
+    "print_codes": [
+      "DZ-BT16/004"
+    ],
+    "jp_name": "スチームディーヴァ アルティサリア “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States / Stoicheia",
+    "nation": [
+      "Dark States",
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "G3 Mirage toolbox unit. Treated as Stoicheia."
+    ],
+    "ruling_note": null
+  },
+  "時の宿命者 リィエル゠オディウム": {
+    "canonical_key": "時の宿命者 リィエル゠オディウム",
+    "code": "DZ-BT05/FFR05",
+    "print_codes": [
+      "DZ-BT05/FFR05"
+    ],
+    "jp_name": "時の宿命者 リィエル゠オディウム",
+    "en_name": "Destined One of Time, Liael=Odium",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Angel",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "rideline_g3"
+    ],
+    "effects_lang": "mixed(en+jp)",
+    "effects": [
+      "[CONT](VC): During your turn, all of your front row rear-guards get [Power] +5000 for each of your '因果歪曲・断罪' regress gauges.",
+      "[AUTO](VC): When this unit attacks, COST [Soul-Blast (1)], choose a card from your (RC) or hand, and put it face up as a regress gauge. If you put a card, this unit gets 'Triple Drive' until end of turn.",
+      "[Divine Skill]-[AUTO](VC): At the end of the battle this unit attacked, if you have five or more regress gauges, COST [discard two cards from hand], and you get an additional turn. During that additional turn, this unit gets drive -1, and you skip the ride phase and main phase of that additional turn."
+    ],
+    "ruling_note": null
+  },
+  "命脈途絶の時空巨兵": {
+    "canonical_key": "命脈途絶の時空巨兵",
+    "code": "D-PR/1151",
+    "print_codes": [
+      "D-PR/1151"
+    ],
+    "jp_name": "命脈途絶の時空巨兵",
+    "en_name": "Time-Space Colossus of Severed Lifeline",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Colossus",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "mixed(en+jp)",
+    "effects": [
+      "[AUTO]: When this unit is rode upon 'スチームメイデン ティグラット', COST [put 1 card from hand face up as a regress gauge], and draw 2 cards."
+    ],
+    "ruling_note": null
+  },
+  "スチームメイデン ティグラット": {
+    "canonical_key": "スチームメイデン ティグラット",
+    "code": "D-PR/1152",
+    "print_codes": [
+      "D-PR/1152"
+    ],
+    "jp_name": "スチームメイデン ティグラット",
+    "en_name": "Steam Maiden, Tiglat",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "mixed(en+jp)",
+    "effects": [
+      "[AUTO]: When this unit is rode upon a grade 0, COST [reveal 1 grade 3 with 'Liael' in its card name from ride deck], and put 1 '時辰儀・宿命之翼' (Destined Timepiece) token into your order zone."
+    ],
+    "ruling_note": null
+  },
+  "キュートなテディベア ティティ": {
+    "canonical_key": "キュートなテディベア ティティ",
+    "code": "D-PR/1343",
+    "print_codes": [
+      "D-PR/1343"
+    ],
+    "jp_name": "キュートなテディベア ティティ",
+    "en_name": "Cute Teddy Bear, Titi",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "High Beast",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon, if you went second, draw a card."
+    ],
+    "ruling_note": null
+  },
+  "アナクロノス・ドラゴン": {
+    "canonical_key": "アナクロノス・ドラゴン",
+    "code": "DZ-BT05/004",
+    "print_codes": [
+      "DZ-BT05/004"
+    ],
+    "jp_name": "アナクロノス・ドラゴン",
+    "en_name": "Anachronos Dragon",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO](Regress Gauge): At the beginning of your battle phase, if this card is a regress gauge, COST [Counter-Blast (1)], choose a card from your drop zone, put it face up as a regress gauge, and call this card to (RC).",
+      "[AUTO](RC): When this unit attacks a vanguard, if you have a grade 3 or greater vanguard with 'Liael', this unit gets [Power] +5000 until end of battle. If you have 3 or more regress gauges, COST [Energy-Blast (2)], choose one of opponent's rear-guards, and retire it."
+    ],
+    "ruling_note": null
+  },
+  "夢天相愛 ナアマ＆サマエル": {
+    "canonical_key": "夢天相愛 ナアマ＆サマエル",
+    "code": "DZ-SS16/028",
+    "print_codes": [
+      "DZ-SS16/028"
+    ],
+    "jp_name": "夢天相愛 ナアマ＆サマエル",
+    "en_name": "Dream Heaven Mutual Love, Naama & Samael",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Succubus / Angel",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When placed on (RC) from hand other than during battle phase, perform 1 of the following: COST [Counter-Blast (1)], choose 1 card from your damage zone, add to hand, and put top of deck to damage zone face down; OR COST [Energy-Blast (3)], look at top 5 cards of deck, choose up to 1 card with grade equal to or less than your VG, and call to (RC) or add to hand."
+    ],
+    "ruling_note": null
+  },
+  "スチームフェンサー アン・ムーナ": {
+    "canonical_key": "スチームフェンサー アン・ムーナ",
+    "code": "DZ-BT17/005",
+    "print_codes": [
+      "DZ-BT17/005"
+    ],
+    "jp_name": "スチームフェンサー アン・ムーナ",
+    "en_name": "Steam Fencer, Anne Moona",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](GC): If your order zone has a 'Destined Timepiece', gets Shield +5000. If you have 3 or more regress gauges, gets Shield +10000 instead of +5000 (total 15,000 shield).",
+      "[ACT](Drop): If you have a grade 3 or greater vanguard with 'Odium' and haven't played an order this turn, COST [Counter-Blast (1) & bind this card], draw 1 card, choose 1 unit card from drop, and put it face up as a regress gauge."
+    ],
+    "ruling_note": null
+  },
+  "スチームパフォーマー ラエラ": {
+    "canonical_key": "スチームパフォーマー ラエラ",
+    "code": "DZ-BT13/037",
+    "print_codes": [
+      "DZ-BT13/037"
+    ],
+    "jp_name": "スチームパフォーマー ラエラ",
+    "en_name": "Steam Performer, Laela",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: During your turn, when discarded from hand, if order zone has 'Destined Timepiece', COST [Soul-Blast (1)], call this card to back row (RC).",
+      "[CONT](GC): If order zone has 'Destined Timepiece', gets Shield +5000 (total 10,000 shield)."
+    ],
+    "ruling_note": null
+  },
+  "ティックダウン・ドラゴン": {
+    "canonical_key": "ティックダウン・ドラゴン",
+    "code": "DZ-BT10/006",
+    "print_codes": [
+      "DZ-BT10/006"
+    ],
+    "jp_name": "ティックダウン・ドラゴン",
+    "en_name": "Tick-down Dragon",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(en+jp)",
+    "effects": [
+      "[AUTO](RC): When placed on (RC), if reveal 'Liael' G3 from ride deck or have 'Liael' G3+ on (VC), COST [Energy-Blast (3)], look at top 7 cards of deck, add up to 1 G3 without Regalis Piece to hand, and shuffle deck; OR choose 1 face-up '因果歪曲・断罪' from damage zone, add to hand, and put top card of deck to damage zone face down.",
+      "[AUTO](RC): At the end of battle this unit boosted a 'Liael' vanguard, if you have 4 or more regress gauges, COST [put this unit into soul], and Counter-Charge (1)."
+    ],
+    "ruling_note": null
+  },
+  "アヴァリス・レスター": {
+    "canonical_key": "アヴァリス・レスター",
+    "code": "DZ-BT02/025",
+    "print_codes": [
+      "DZ-BT02/025"
+    ],
+    "jp_name": "アヴァリス・レスター",
+    "en_name": "Avaris Rester",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Demon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When placed on (RC) from hand, if haven't played an order this turn, COST [discard 1 card from hand], search deck for up to 1 order without Regalis Piece, discard it, and until end of turn, you may play it from drop zone, and shuffle deck."
+    ],
+    "ruling_note": null
+  },
+  "クロノ・ドラン": {
+    "canonical_key": "クロノ・ドラン",
+    "code": "DZ-SS16/LG27",
+    "print_codes": [
+      "DZ-SS16/LG27"
+    ],
+    "jp_name": "クロノ・ドラン",
+    "en_name": "Chrono Dran",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua, draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "メーザーギア・ドラゴン": {
+    "canonical_key": "メーザーギア・ドラゴン",
+    "code": "DZ-SS16/LG25",
+    "print_codes": [
+      "DZ-SS16/LG25"
+    ],
+    "jp_name": "メーザーギア・ドラゴン",
+    "en_name": "Masergear Dragon",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (VC) dengan me-ride dari unit Grade 0 dengan Chrono icon, COST [tunjukkan kartu Grade 3 dengan Chrono icon dari ride deck], draw 2 kartu, pilih 1 kartu dari tangan, dan taruh di bagian bawah deck.",
+      "[ACT](Drop): Jika vanguard-mu memiliki Chrono icon, dan vanguard lawan Grade 3 atau lebih tinggi, COST [masukkan kartu ini dari ride deck ke ride deck secara face up], pilih 1 rear-guard milikmu, taruh di bagian bawah deck, cari dari deck hingga 1 unit dengan Grade sama dengan Grade unit tersebut +1, panggil ke (RC), dan unit tersebut mendapat Power +5000 sampai akhir giliran. Kocok deck."
+    ],
+    "ruling_note": null
+  },
+  "スモークギア・ドラゴン": {
+    "canonical_key": "スモークギア・ドラゴン",
+    "code": "DZ-SS16/LG24",
+    "print_codes": [
+      "DZ-SS16/LG24"
+    ],
+    "jp_name": "スモークギア・ドラゴン",
+    "en_name": "Smokegear Dragon",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh unit Grade 3 dengan Chrono icon, COST [Soul-Blast (1)], cari dari deck-mu hingga 1 kartu unit Grade 3, tunjukkan ke lawan dan tambahkan ke tangan, lalu kocok deck.",
+      "[CONT](RC/GC) Generation Break 1: Jika vanguard-mu memiliki Chrono icon, unit ini mendapat Power +5000 / Shield +5000."
+    ],
+    "ruling_note": null
+  },
+  "クロノジェット・ドラゴン": {
+    "canonical_key": "クロノジェット・ドラゴン",
+    "code": "DZ-SS16/LG05",
+    "print_codes": [
+      "DZ-SS16/LG05"
+    ],
+    "jp_name": "クロノジェット・ドラゴン",
+    "en_name": "Chronojet Dragon",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "heart",
+      "normal_unit",
+      "vanguard"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Kartu ini hanya bisa di-ride jika Crest Zone kamu tidak memiliki kartu selain 'Energy Generator'.",
+      "[CONT](VC): Kamu dapat melakukan Stride. Selama giliranmu, jika G-Zone memiliki 1 atau lebih kartu terbuka, semua unit di barisan depanmu mendapat Power +5000. Jika G-Zone memiliki 3 atau lebih kartu terbuka, mereka mendapat Power +10000 sebagai gantinya.",
+      "[AUTO](VC): Saat G-Unit milikmu melakukan Stride pada giliranmu, pilih 1 rear-guard lawan, dan taruh di bagian bawah deck lawan. Jika kamu tidak memilih kartu, draw 1 kartu.",
+      "[AUTO](VC) Generation Break 2: Saat unit ini menyerang vanguard, untuk setiap kartu bernama 'Chronojet' di Bind Zone milikmu, unit ini mendapat Power +5000 sampai akhir battle. Lawan tidak dapat memanggil kartu Grade 1 atau lebih tinggi dari tangan ke (GC) sampai akhir battle."
+    ],
+    "ruling_note": null
+  },
+  "スチームファイター バリフ": {
+    "canonical_key": "スチームファイター バリフ",
+    "code": "DZ-SS16/LG13",
+    "print_codes": [
+      "DZ-SS16/LG13"
+    ],
+    "jp_name": "スチームファイター バリフ",
+    "en_name": "Steam Fighter, Balih",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan sebagai biaya untuk Stride, jika seluruh rear-guard milikmu memiliki nama berbeda dari kartu ini, kamu dapat memanggil kartu ini ke (RC). Jika dipanggil, unit ini mendapat Grade -2 sampai akhir giliran (menjadi Grade 1).",
+      "[AUTO](RC) Generation Break 1: Saat unit ini menyerang, jika vanguard-mu memiliki Chrono icon, unit ini mendapat Power +10000 sampai akhir battle.",
+      "[CONT](GC): Jika vanguard-mu memiliki Chrono icon, unit ini mendapat Shield +10000."
+    ],
+    "ruling_note": null
+  },
+  "魂葬竜 ノクタルジオ": {
+    "canonical_key": "魂葬竜 ノクタルジオ",
+    "code": "DZ-BT06/SR11",
+    "print_codes": [
+      "DZ-BT06/SR11"
+    ],
+    "jp_name": "魂葬竜 ノクタルジオ",
+    "en_name": "Soul Burial Dragon, Nocturgio",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Abyss Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC) atau diletakkan di (GC), kamu dapat menunjukkan hingga 1 kartu Grade 4 dari tanganmu. Jika ditunjukkan atau vanguard-mu adalah Grade 4, lakukan salah satu berikut: (RC): COST [CB1], draw 1 kartu, pilih 2 kartu dari drop zone, masukkan ke soul; (GC): unit ini mendapat Shield +15000.",
+      "[AUTO]: Saat kartu ini dibuang dari tangan sebagai biaya ride ke Grade 3 dari ride deck atau biaya Stride, draw 1 kartu!"
+    ],
+    "ruling_note": null
+  },
+  "アップストリーム・ドラゴン": {
+    "canonical_key": "アップストリーム・ドラゴン",
+    "code": "DZ-SS16/LG06",
+    "print_codes": [
+      "DZ-SS16/LG06"
+    ],
+    "jp_name": "アップストリーム・ドラゴン",
+    "en_name": "Upstream Dragon",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC) Generation Break 1: Saat unit ini menyerang vanguard, unit ini mendapat Power +5000 sampai akhir battle. Di akhir battle tersebut, COST [taruh unit ini ke bagian bawah deck], cari dari deck-mu hingga 1 kartu Grade 1, panggil ke (RC) baris belakang, lalu kocok deck."
+    ],
+    "ruling_note": null
+  },
+  "堕落葬裁 ヴァラック": {
+    "canonical_key": "堕落葬裁 ヴァラック",
+    "code": "DZ-SS11/002",
+    "print_codes": [
+      "DZ-SS11/002"
+    ],
+    "jp_name": "堕落葬裁 ヴァラック",
+    "en_name": "Corruption Funeral Judgment, Valack",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit (Ace Unit)",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Demon",
+    "power": 10000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "ace_unit",
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Ace Unit] (Maksimal 1 di deck).",
+      "[AUTO]: Saat unit ini muncul di (RC) di luar battle phase, Power +5000 sampai akhir giliran. COST [Energy-Blast (3)], lihat 7 kartu teratas deck, pilih hingga 1 kartu, masukkan ke soul, kocok deck. Kemudian, pilih hingga 1 kartu dari soul dengan Grade kurang dari atau sama dengan vanguard-mu, dan panggil ke (RC).",
+      "[AUTO](RC): Saat unit ini menyerang, jika vanguard lawan Grade 3+, unit ini mendapat Power +5000. Jika soul memiliki 5+ kartu atau kamu telah melakukan SB3+ giliran ini, Power +5000 lagi (total +10000)."
+    ],
+    "ruling_note": null
+  },
+  "スチームスカラー ジジ": {
+    "canonical_key": "スチームスカラー ジジ",
+    "code": "DZ-SS16/LG15",
+    "print_codes": [
+      "DZ-SS16/LG15"
+    ],
+    "jp_name": "スチームスカラー ジジ",
+    "en_name": "Steam Scholar, Gigi",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gearoid",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC), jika vanguard Grade 3 atau lebih tinggi milikmu memiliki Chrono icon, unit ini mendapat Power +5000 sampai akhir giliran.",
+      "[AUTO](RC): Di akhir battle saat unit ini menyerang atau mem-boost, jika vanguard-mu memiliki Chrono icon dan kamu melakukan Stride giliran ini, COST [masukkan unit ini ke soul], dan draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "スチームブレス・ドラゴン": {
+    "canonical_key": "スチームブレス・ドラゴン",
+    "code": "DZ-SS16/LG16",
+    "print_codes": [
+      "DZ-SS16/LG16"
+    ],
+    "jp_name": "スチームブレス・ドラゴン",
+    "en_name": "Steam Breath Dragon",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](Hand): Saat kamu membuang kartu dari tangan untuk biaya ability G-Unit milikmu (termasuk Stride), kamu dapat membuang kartu ini sebagai Grade 0 ~ 3.",
+      "[AUTO]: Saat unit ini muncul di (RC), jika vanguard-mu memiliki Chrono icon: COST [Counter-Blast 1], lihat 7 kartu teratas deck, pilih hingga 1 kartu Grade 3, tunjukkan dan masukkan ke tangan, lalu kocok deck. Jika kamu tidak menunjukkan kartu, Counter-Charge 1. Jika vanguard-mu Grade 3 atau lebih tinggi, unit ini mendapat Power +5000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "時廻竜 クロックワイズ": {
+    "canonical_key": "時廻竜 クロックワイズ",
+    "code": "DZ-SS01/006",
+    "print_codes": [
+      "DZ-SS01/006"
+    ],
+    "jp_name": "時廻竜 クロックワイズ",
+    "en_name": "Timeturner Dragon, Clockwize",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dark States",
+    "nation": [
+      "Dark States"
+    ],
+    "race": "Gear Dragon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC), jika Grade vanguard-mu kurang dari atau sama dengan vanguard lawan, Soul-Charge 1, dan unit ini mendapat Power +2000 sampai akhir giliran.",
+      "[AUTO](RC/Drop): Selama giliranmu, saat kartu lain milikmu dibuang dari tangan, COST [Energy-Blast (3) & bind kartu ini], pilih 1 kartu yang dibuang tersebut, dan kembalikan ke tanganmu!"
+    ],
+    "ruling_note": null
+  }
+}

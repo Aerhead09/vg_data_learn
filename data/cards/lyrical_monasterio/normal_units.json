@@ -1,0 +1,303 @@
+{
+  "( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) ルブナ": {
+    "canonical_key": "( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) ルブナ",
+    "code": "DZ-SS19/001R",
+    "print_codes": [
+      "DZ-SS19/001R"
+    ],
+    "jp_name": "( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) ルブナ",
+    "en_name": "\"( ´>_<`;)Ghost meets Gal( ơ ∇く,,)\", Lubna",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Ghost",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[ACT](VC): 【D-双闘】「( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) サンティ」(相手のヴァンガードがグレード3以上なら、ドロップからトリガー最大2枚とノーマルカード最大2枚の計4枚を山札に戻し、山札から指定カードを探してD-双闘する。D-双闘中、ペルソナライドアイコンを失う)",
+      "[AUTO](VC)[1/Turn]: Di akhir pertempuran unit ini menyerang, COST [Counter Blast (1)], [Stand] unit ini, dan drive-nya menjadi 1 sampai akhir giliran.",
+      "[AUTO](Soul): Saat Vanguard-mu dengan 'ルブナ' diserang, COST [Taruh kartu ini ke bawah deck], unit itu mendapat [Power] +20000 sampai akhir pertempuran itu. (1/turn per nama sama)."
+    ],
+    "ruling_note": null
+  },
+  "ライブへの道 ルブナ": {
+    "canonical_key": "ライブへの道 ルブナ",
+    "code": "DZ-SS19/002R",
+    "print_codes": [
+      "DZ-SS19/002R"
+    ],
+    "jp_name": "ライブへの道 ルブナ",
+    "en_name": "Road to a Live, Lubna",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Ghost",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[AUTO]: Saat diletakkan dengan me-ride dari unit bernama 'サンティ', Draw 1 kartu.",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard Grade 3+ bernama 'ルブナ', Power +5000 sampai akhir battle, dan di akhir battle itu, taruh unit ini ke Soul.",
+      "[AUTO](Soul): Saat Vanguard-mu bernama 'ルブナ' diserang, COST [Taruh kartu ini ke bawah deck], unit itu mendapat [Power] +10000 sampai akhir battle. (1/turn per nama sama)."
+    ],
+    "ruling_note": null
+  },
+  "レッスンの日々 サンティ": {
+    "canonical_key": "レッスンの日々 サンティ",
+    "code": "DZ-SS19/003R",
+    "print_codes": [
+      "DZ-SS19/003R"
+    ],
+    "jp_name": "レッスンの日々 サンティ",
+    "en_name": "Days of Lesson, Santhi",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Dragoroid",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh 'ライブへの道 ルブナ', pilih 1 rear-guard lawan, retire. Jika tidak me-retire, Draw 1 kartu.",
+      "[ACT](Soul/Drop): Jika kamu memiliki Vanguard Grade 3 bernama 'ルブナ', dan kamu belum ride giliran ini, COST [CB1 & Bind kartu ini], cari hingga 1 kartu Grade 3+ bernama 'ルブナ' dari deck, ride sebagai [Stand], shuffle."
+    ],
+    "ruling_note": null
+  },
+  "アイドル目指して！ ルブナ＆サンティ": {
+    "canonical_key": "アイドル目指して！ ルブナ＆サンティ",
+    "code": "DZ-SS19/004R",
+    "print_codes": [
+      "DZ-SS19/004R"
+    ],
+    "jp_name": "アイドル目指して！ ルブナ＆サンティ",
+    "en_name": "Aiming to be Idols! Lubna & Santhi",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Ghost",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua (going second), Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) サンティ": {
+    "canonical_key": "( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) サンティ",
+    "code": "DZ-SS19/006R",
+    "print_codes": [
+      "DZ-SS19/006R"
+    ],
+    "jp_name": "( ´>ㅿ<`;)Ghost meets Gal( ơ ∇く,,) サンティ",
+    "en_name": "\"( ´>_<`;)Ghost meets Gal( ơ ∇く,,)\", Santhi",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Dragoroid",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[AUTO]: Saat diletakkan di (VC) atau (RC), jika Vanguard bernama 'ルブナ', COST [CB1 (jika diletakkan di VC biaya ini gratis)]: pilih 1: 1) Retire 1 rear-guard lawan. 2) Jika diletakkan di luar battle phase, lihat 7 kartu teratas deck, call hingga 1 kartu dengan grade <= grade VG ke (RC), shuffle.",
+      "[AUTO](VC): Saat unit ini menyerang, jika Vanguard berstatus D-Legion, semua rear-guard baris depanmu mendapat [Power] +5000 sampai akhir giliran. Kemudian, jika unit ini telah melakukan 2 battle pada giliran ini, COST [EB3], pilih 1 kartu dari tangan, call ke (RC) baris depan, unit itu mendapat [Power] +10000. Jika unit ini D-Legion pada giliran ini, pilih 1 unit di kolom yang sama dengan unit yang di-call, [Stand] unit itu.",
+      "[CONT](RC): Jika Vanguard-mu Grade 3+ bernama 'ルブナ', unit ini mendapat [Power] +5000 (aktif pada giliran lawan juga)."
+    ],
+    "ruling_note": null
+  },
+  "生存舞踏訓練 セルジャーン軍曹": {
+    "canonical_key": "生存舞踏訓練 セルジャーン軍曹",
+    "code": "DZ-SS19/008R",
+    "print_codes": [
+      "DZ-SS19/008R"
+    ],
+    "jp_name": "生存舞踏訓練 セルジャーン軍曹",
+    "en_name": "Deadly Bootcamp, Sergeant Serjean",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat diletakkan di (RC), COST [EB2], lihat 5 kartu teratas deck, pilih hingga 1 kartu Order non-Regalis Piece, atau hingga 1 kartu bernama 'ルブナ' atau 'サンティ', masukkan ke tangan, shuffle. Jika VG Grade 3+, pilih 1 unit bernama 'ルブナ' atau 'サンティ', Power +5000 sampai akhir giliran.",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard Grade 3+, Power +5000 sampai akhir battle."
+    ],
+    "ruling_note": null
+  },
+  "小さな名物教師 ペチー先生": {
+    "canonical_key": "小さな名物教師 ペチー先生",
+    "code": "DZ-SS19/010",
+    "print_codes": [
+      "DZ-SS19/010"
+    ],
+    "jp_name": "小さな名物教師 ペチー先生",
+    "en_name": "Little Famous Instructor, Miss Petie",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Ghost",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO](RC): Saat unit ini mem-boost, jika Vanguard bernama 'ルブナ' atau 'サンティ', atau ada Set Order di order zone, atau memainkan Order giliran ini, unit ini mendapat [Power] +5000 sampai akhir battle. Di akhir battle itu, pilih salah satu (1/turn per nama): 1) Energy Charge (2). 2) COST [Taruh unit ini ke Soul], Counter Charge (1)."
+    ],
+    "ruling_note": null
+  },
+  "ラヴィング・ピンク フランセット": {
+    "canonical_key": "ラヴィング・ピンク フランセット",
+    "code": "DZ-BT02/017",
+    "print_codes": [
+      "DZ-BT02/017"
+    ],
+    "jp_name": "ラヴィング・ピンク フランセット",
+    "en_name": "Loving Pink, Francette",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat unit ini menyerang, pilih sejumlah unit-mu. Jika kamu memilih 3 atau lebih unit dengan nama berbeda, unit ini mendapat [Power] +5000 sampai akhir giliran. Jika memilih 4 atau lebih dengan nama berbeda, di akhir battle itu, pilih hingga 1 rear-guard milikmu lainnya, kembalikan ke tangan."
+    ],
+    "ruling_note": null
+  },
+  "彼岸の使徒 ヒガナ": {
+    "canonical_key": "彼岸の使徒 ヒガナ",
+    "code": "DZ-LBT03/018",
+    "print_codes": [
+      "DZ-LBT03/018"
+    ],
+    "jp_name": "彼岸の使徒 ヒガナ",
+    "en_name": "Apostle of the Other Shore, Higana",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Ghost",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[CONT](Deck): Kartu ini juga dianggap bernama 'ルブナの妹' (Lubna's Sister).",
+      "[AUTO]: Saat diletakkan di (RC), jika Vanguard-mu <Ghost>, COST [CB1 & taruh 1 kartu dari tangan ke Soul], Draw 2 kartu.",
+      "[CONT](RC/GC): Jika Vanguard-mu <Ghost>, unit ini mendapat [Shield] +5000 (Total 10000 Shield). Jika Vanguard Grade 3+, unit ini mendapat 'Boost'."
+    ],
+    "ruling_note": null
+  },
+  "クーリング・ハート ユイカ": {
+    "canonical_key": "クーリング・ハート ユイカ",
+    "code": "D-LBT04/014",
+    "print_codes": [
+      "D-LBT04/014"
+    ],
+    "jp_name": "クーリング・ハート ユイカ",
+    "en_name": "Cooling Heart, Yuika",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": "Warbeast",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC)[1/Turn]: Saat unit lain diletakkan di kolom yang sama dengan unit ini, jika Vanguard lawan Grade 3+, unit ini mendapat [Power] +5000 sampai akhir giliran.",
+      "[AUTO](RC): Di akhir pertempuran unit ini mem-boost rear-guard, COST [SB1], pilih salah satu rear-guard yang di-boost itu, kembalikan ke tangan."
+    ],
+    "ruling_note": null
+  }
+}

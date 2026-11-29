@@ -1,0 +1,37 @@
+{
+  "G2 Forefront Oriflamme (Sworn Battle Flag)": {
+    "canonical_key": "G2 Forefront Oriflamme (Sworn Battle Flag)",
+    "code": "DZ-BT15/036",
+    "print_codes": [
+      "DZ-BT15/036"
+    ],
+    "jp_name": "陣頭を往く誓いの戦旗",
+    "en_name": "Forefront Oriflamme",
+    "aliases": [
+      "Forefront Oriflamme",
+      "陣頭を往く誓いの戦旗"
+    ],
+    "grade": 2,
+    "type": "Blitz Order",
+    "category": "blitz_orders",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Kamu dapat memasukkan hingga 2 lembar kartu ini ke dalam deck. Jika Grade Vanguard-mu lebih rendah daripada Grade Vanguard lawan, kartu ini dapat dimainkan mengabaikan syarat Grade.",
+      "[Blitz Order Play]: Keluarkan (Bind/Remove) kartu ini dari game, pilih 1 unitmu yang sedang diserang, selama pertempuran itu unit tersebut mendapat Power +15000, lalu lakukan semua hal berikut:",
+      "  • Jika kamu adalah pemain giliran kedua (Going Second), dan pada pertarungan ini kamu belum pernah menambahkan tiket Persona Shield ke tangan melalui kemampuan kartu dengan nama yang sama: tambahkan 1 'Persona Shield Ticket' ke tanganmu, pada giliran ini kamu dapat memainkan Order tambahan 1 kali, dan kamu tidak dapat memainkan Order selain Persona Shield Ticket.",
+      "  • Jika lawan telah melakukan Persona Ride pada giliran ini, pilih 1 unitmu yang sedang diserang, dan unit tersebut mendapat Power +5000 tambahan sampai akhir pertempuran."
+    ],
+    "ruling_note": null
+  }
+}

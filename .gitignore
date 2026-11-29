@@ -1,0 +1,41 @@
+# Python & Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual Environments & Local Secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# IDE / OS Junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large Binary Assets, Backups & Legacy Archives
+altmile_card/
+archive/
+runners/legacy/
+
+# Copyrighted Rulebook PDFs & Raw Scrape / State Dumps
+data/*.pdf
+data/game_state.json
+data/decklog_*.json
+
+# Heavy Simulation Outputs & Raw Debug Logs (keep lightweight reports/*.json)
+reports/*.xlsx
+reports/*.pdf
+*.log
+game_log_*.txt
+
+# Internal Pre-Publish Notes & AI Agent Protocol
+strategy/GitHubReadiness.md
+strategy/Agent.md

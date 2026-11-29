@@ -1,0 +1,1815 @@
+{
+  "月華忍姫 リシアフェール “幻影”": {
+    "canonical_key": "月華忍姫 リシアフェール “幻影”",
+    "code": "DZ-BT16/001",
+    "print_codes": [
+      "DZ-BT16/001"
+    ],
+    "jp_name": "月華忍姫 リシアフェール “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO](VC)[1/Turn]: Saat unit ini menyerang, COST [Counter-Blast (1) & masukkan 2 atau lebih rear-guard ke soul], untuk setiap 2 kartu yang dimasukkan ke soul dengan biaya ini, cari dari deck-mu hingga 1 kartu unit dengan 'Moonflower' (月華), panggil ke (RC) di kolom yang sama (maksimal 2 unit jika 4 kartu dikorbankan), lalu kocok deck. Untuk setiap 2 kartu yang dimasukkan ke soul, semua unit barisan depanmu mendapat Power +5000 sampai akhir giliran.",
+      "[Fantôme Skill]-[AUTO](VC)[1/Turn]: Saat unit ini diserang, COST [Bind 1 kartu 'Crimson Moon' (赫月) dari tangan, soul, atau drop], pilih sejumlah kartu dengan nama berbeda yang memiliki 'Moonflower' dari soul-mu, panggil semuanya ke (GC)!"
+    ],
+    "ruling_note": null
+  },
+  "穿雷竜 アルファルド “幻影”": {
+    "canonical_key": "穿雷竜 アルファルド “幻影”",
+    "code": "DZ-BT13/001",
+    "print_codes": [
+      "DZ-BT13/001"
+    ],
+    "jp_name": "穿雷竜 アルファルド “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire / Stoicheia",
+    "nation": [
+      "Dragon Empire",
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "G3 Mirage toolbox unit. Treated as Stoicheia."
+    ],
+    "ruling_note": null
+  },
+  "無双の羅刹竜 ヴァルガ・ドラグレス “天醒”": {
+    "canonical_key": "無双の羅刹竜 ヴァルガ・ドラグレス “天醒”",
+    "code": "DZ-BT17/001",
+    "print_codes": [
+      "DZ-BT17/001"
+    ],
+    "jp_name": "無双の羅刹竜 ヴァルガ・ドラグレス “天醒”",
+    "en_name": "Peerless Rakshasa Dragon, Varga Dragres \"Tensei\"",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "vanguard"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Kartu ini menjadi Persona Ride jika di-ride secara normal dari kartu Grade 3 bernama lain yang memiliki 'Varga', dan juga menjadi Persona Ride jika di-ride secara normal oleh kartu Grade 3 bernama lain yang memiliki 'Varga'.",
+      "[ACT](VC)[1/Turn]: COST [Bind 1 kartu dengan 'Varga' pada namanya dari tangan atau Soul], pilih hingga 2 kartu tanpa Sentinel dengan grade berbeda dari Drop Zone yang total grade-nya kurang dari atau sama dengan jumlah kartu di Damage Zone-mu, dan panggil (Call) mereka ke (RC).",
+      "[AUTO](VC)[1/Turn]: Saat unit ini menyerang Vanguard, COST [Counter-Blast (1)], retire semua Rear-Guard di baris depan (Front Row) kedua pemain, dan unit ini mendapat Power +10000 sampai akhir giliran. Di akhir pertempuran itu, [Stand] unit ini, dan sampai akhir giliran, Power +5000 / Drive -2, dan jika Vanguard lawan Grade 3 atau lebih, semua Rear-Guard di baris depanmu mendapat Power +5000 sampai akhir giliran.",
+      "[Divine Skill]-[AUTO](VC): Di akhir pertempuran unit ini menyerang unit Grade 3 atau lebih, jika unit ini telah menyerang 2 kali atau lebih pada giliran ini, dan Damage Zone kamu ATAU lawan berjumlah 4 atau lebih ATAU kamu telah melakukan Persona Ride pada giliran ini, COST [Counter-Blast (1)], [Stand] unit ini, dan sampai akhir giliran ubah Drive-nya menjadi 2 (Twin Drive)!"
+    ],
+    "ruling_note": "Bentuk terkuat Varga Dragres (Tensei) di DZ-BT17. Total menyerang 3 kali: Serangan 1 (Twin Drive, wipe front row), Serangan 2 (Drive 0, +5k power), dan Serangan 3 via Divine Skill (Kembali Twin Drive!)."
+  },
+  "ボルダーアクス・ドラゴン “斧巌”": {
+    "canonical_key": "ボルダーアクス・ドラゴン “斧巌”",
+    "code": "DZ-BT17/074",
+    "print_codes": [
+      "DZ-BT17/074"
+    ],
+    "jp_name": "ボルダーアクス・ドラゴン “斧巌”",
+    "en_name": "Boulderaxe Dragon \"Fugan\"",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh Grade 3 dengan 'Varga' pada namanya, Call kartu ini ke (RC), pilih 1 kemampuan [AUTO] asli dari Vanguard-mu, dan pengurangan Counter-Blast sebesar (1) untuk pembayaran biaya berikutnya pada giliran ini.",
+      "[AUTO](RC): Saat unit ini menyerang Vanguard, jika Vanguard-mu Grade 3 atau lebih dengan 'Varga' pada namanya, unit ini mendapat Power +5000 sampai akhir pertempuran itu, dan di akhir pertempuran itu retire unit ini, lalu draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "ブレイズザンバー・ドラゴン “灯焔”": {
+    "canonical_key": "ブレイズザンバー・ドラゴン “灯焔”",
+    "code": "DZ-BT17/079",
+    "print_codes": [
+      "DZ-BT17/079"
+    ],
+    "jp_name": "ブレイズザンバー・ドラゴン “灯焔”",
+    "en_name": "Blaze Zanbar Dragon \"Touen\"",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh 'ボルダーアクス・ドラゴン “斧巌”', Call kartu ini ke (RC), dan Soul-Charge (1).",
+      "[CONT](RC): Selama giliranmu, jika Vanguard-mu Grade 3 atau lebih dengan 'Varga' pada namanya, unit ini mendapat Power +5000."
+    ],
+    "ruling_note": null
+  },
+  "ヴァージルア": {
+    "canonical_key": "ヴァージルア",
+    "code": "DZ-SS07/004",
+    "print_codes": [
+      "DZ-SS07/004"
+    ],
+    "jp_name": "ヴァージルア",
+    "en_name": "Virgila",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu pemain kedua (going second), draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "燼華のドラグリッター シュウラ": {
+    "canonical_key": "燼華のドラグリッター シュウラ",
+    "code": "DZ-BT17/002",
+    "print_codes": [
+      "DZ-BT17/002"
+    ],
+    "jp_name": "燼華のドラグリッター シュウラ",
+    "en_name": "Dragritter of Ashen Flower, Shuura",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan selama giliranmu, kamu dapat memilih 1 kartu Grade 3 dengan 'Varga' pada namanya dari Ride Deck-mu dan mengungkapkannya (reveal). Jika kamu mengungkapkannya atau Vanguard-mu Grade 3 atau lebih dengan 'Varga' pada namanya, COST [Soul-Blast (1) atau Energy-Blast (3)], draw 1 kartu.",
+      "[CONT](RC): Jika Vanguard-mu Grade 3 atau lebih dengan 'Varga' pada namanya, unit ini mendapat Power +5000. (Aktif juga di giliran lawan!).",
+      "[AUTO]: Saat unit ini di-retire dari (RC) oleh kemampuan Vanguard Grade 3 atau lebih dengan 'Varga' pada namanya, jika Vanguard lawan Grade 3 atau lebih, COST [Counter-Blast (1)], Call kartu ini ke (RC), dan unit ini mendapat Power +10000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "ドラグリッター ナビーラ": {
+    "canonical_key": "ドラグリッター ナビーラ",
+    "code": "DZ-BT17/049",
+    "print_codes": [
+      "DZ-BT17/049"
+    ],
+    "jp_name": "ドラグリッター ナビーラ",
+    "en_name": "Dragritter, Nabilla",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](Drop): Saat Vanguard Grade 3 atau lebih dengan 'Varga' pada namanya diserang, COST [Bind kartu ini dari Drop], sampai akhir pertempuran itu unit tersebut mendapat Power +10000. Selama giliran itu, kamu tidak dapat melakukan bind kartu bernama sama dari Drop."
+    ],
+    "ruling_note": null
+  },
+  "旋虐竜 ベリジェアクロ": {
+    "canonical_key": "旋虐竜 ベリジェアクロ",
+    "code": "DZ-BT12/003",
+    "print_codes": [
+      "DZ-BT12/003"
+    ],
+    "jp_name": "旋虐竜 ベリジェアクロ",
+    "en_name": "Dragonvortex, Belligeacro",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan selama Ride Phase-mu, kamu dapat melakukan Call kartu ini ke (RC) sebagai [Rest]. Jika Vanguard-mu Grade 2 atau lebih, kamu dapat melakukan Call sebagai [Stand].",
+      "[CONT](RC): Jika Vanguard-mu Grade 3 atau lebih, unit ini mendapat kemampuan 'Boost' dan dapat melakukan Intercept dari baris belakang (Back Row).",
+      "[CONT](GC): Jika Vanguard lawan Grade 3 atau lebih, unit ini mendapat Shield +5000 (Total Shield: 10000)."
+    ],
+    "ruling_note": null
+  },
+  "ドラグリッター シュウラ": {
+    "canonical_key": "ドラグリッター シュウラ",
+    "code": "DZ-BT01/002",
+    "print_codes": [
+      "DZ-BT01/002"
+    ],
+    "jp_name": "ドラグリッター シュウラ",
+    "en_name": "Dragritter, Shuura",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat unit ini menyerang, COST [Energy-Blast (2)], unit ini mendapat Power +5000 sampai akhir pertempuran itu, pilih hingga 1 Rear-Guard milikmu lainnya dengan nama berbeda, dan unit itu mendapat: '[AUTO]: Saat unit ini di-retire dari (RC), kembalikan kartu ini ke tangan' sampai akhir giliran.",
+      "[AUTO]: Saat unit ini di-retire dari (RC) oleh kemampuan Vanguard Grade 3 atau lebih dengan 'Varga' pada namanya, jika Vanguard lawan Grade 3 atau lebih, COST [Counter-Blast (1)], Call kartu ini ke (RC), dan unit ini mendapat Power +10000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "祭砲竜 ディノフェスト": {
+    "canonical_key": "祭砲竜 ディノフェスト",
+    "code": "D-PR/1386",
+    "print_codes": [
+      "D-PR/1386"
+    ],
+    "jp_name": "祭砲竜 ディノフェスト",
+    "en_name": "Festival Cannon Dragon, Dinofest",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO](RC): Saat unit ini melakukan Boost, jika Vanguard-mu Grade 3 atau lebih dan lawan tidak memiliki Rear-Guard di kolom yang sama dengan unit ini, unit ini mendapat Power +5000 sampai akhir pertempuran itu.",
+      "[AUTO](RC): Di akhir pertempuran unit ini melakukan Boost, jika kamu memiliki Rear-Guard lebih banyak daripada lawan, ATAU ada Rear-Guard lawan yang di-retire pada giliran ini, COST [Bind unit ini], lihat 5 kartu teratas dari deck-mu, pilih hingga 1 kartu unit Grade 2 atau lebih ATAU 1 kartu unit normal non-Sentinel bertipe <Dinodragon> bernama berbeda dari kartu ini, masukkan ke tangan, lalu kocok deck-mu."
+    ],
+    "ruling_note": null
+  },
+  "ドラゴンモンク ゴジョー": {
+    "canonical_key": "ドラゴンモンク ゴジョー",
+    "code": "DZ-SS15/010",
+    "print_codes": [
+      "DZ-SS15/010"
+    ],
+    "jp_name": "ドラゴンモンク ゴジョー",
+    "en_name": "Dragon Monk, Gojo",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan selama Ride Phase-mu, lakukan salah satu: Call kartu ini ke (RC) sebagai [Rest], ATAU COST [Soul-Blast (1)] lalu Call kartu ini ke (RC) sebagai [Stand].",
+      "[AUTO]: Saat unit ini diletakkan di (RC), kamu dapat draw 1 kartu. Jika kamu draw, pilih 1 kartu dari tanganmu dan buang ke Drop Zone."
+    ],
+    "ruling_note": null
+  },
+  "猛炎の武僧 ロクセイ": {
+    "canonical_key": "猛炎の武僧 ロクセイ",
+    "code": "DZ-BT02/003",
+    "print_codes": [
+      "DZ-BT02/003"
+    ],
+    "jp_name": "猛炎の武僧 ロクセイ",
+    "en_name": "Battle Monk of Raging Flames, Rokusei",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO](RC): Saat unit ini diletakkan di (RC), jika Vanguard-mu Grade 3 atau lebih dengan 'Varga' pada namanya, lawan tidak dapat melakukan Intercept sampai akhir giliran.",
+      "[AUTO](RC): Saat unit siapapun di-retire dari front row (RC) di kolom yang sama dengan unit ini selama giliranmu, jika Vanguard-mu Grade 3 atau lebih dengan 'Varga' pada namanya, COST [Retire unit ini], dan draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "月華忍妖 ルティカ": {
+    "canonical_key": "月華忍妖 ルティカ",
+    "code": "DZ-BT16/074",
+    "print_codes": [
+      "DZ-BT16/074"
+    ],
+    "jp_name": "月華忍妖 ルティカ",
+    "en_name": "Moonflower Stealth Fiend, Rutica",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh kartu Grade 3 dengan nama 'Liciafell', pilih hingga 1 kartu dari soul atau drop-mu, jika itu normal unit 'Moonflower' panggil ke (RC), dan jika itu normal order tanpa Regalis Piece masukkan ke tangan.",
+      "[AUTO](GC): Saat unit ini diletakkan di (GC), jika Vanguard-mu Grade 3 atau lebih dengan 'Moonflower', COST [Taruh 1 kartu 'Moonflower' dari drop ke bawah deck], unit ini mendapat Shield +5000 (total 10000 shield)."
+    ],
+    "ruling_note": null
+  },
+  "月華忍妖 ヴィレア": {
+    "canonical_key": "月華忍妖 ヴィレア",
+    "code": "DZ-BT16/077",
+    "print_codes": [
+      "DZ-BT16/077"
+    ],
+    "jp_name": "月華忍妖 ヴィレア",
+    "en_name": "Moonflower Stealth Fiend, Vilea",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh '月華忍妖 ルティカ', cari dari deck-mu hingga masing-masing 1 kartu 'Moonflower' dan 1 kartu 'Crimson Moon' (赫月), masukkan keduanya ke Soul, lalu kocok deck.",
+      "[ACT](Drop): Jika kamu memiliki Vanguard Grade 3 atau lebih bernama 'Liciafell', dan tidak ada Rear-Guard dengan nama kartu ini, COST [Soul-Blast (1)], panggil kartu ini ke (RC), dan jika lawan memiliki Vanguard Grade 3 atau lebih, unit ini mendapat Power +2000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "月華忍妖 ミリス": {
+    "canonical_key": "月華忍妖 ミリス",
+    "code": "DZ-BT16/080",
+    "print_codes": [
+      "DZ-BT16/080"
+    ],
+    "jp_name": "月華忍妖 ミリス",
+    "en_name": "Moonflower Stealth Fiend, Miris",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu pemain kedua (Going Second), Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "月華忍妖 ミーファ": {
+    "canonical_key": "月華忍妖 ミーファ",
+    "code": "DZ-BT17/FR06",
+    "print_codes": [
+      "DZ-BT17/FR06"
+    ],
+    "jp_name": "月華忍妖 ミーファ",
+    "en_name": "Moonflower Stealth Fiend, Mifa",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat unit ini menyerang Grade 3 atau lebih, COST [Taruh hingga 2 kartu unit 'Moonflower' dari drop ke bawah deck sesuai urutan], untuk setiap kartu yang ditaruh ke deck dengan biaya ini, unit ini mendapat Power +5000 sampai akhir pertempuran.",
+      "[CONT](GC): Jika Vanguard-mu memiliki 'Moonflower', unit ini mendapat Shield +10000."
+    ],
+    "ruling_note": null
+  },
+  "月華忍妖 エルベリーナ": {
+    "canonical_key": "月華忍妖 エルベリーナ",
+    "code": "DZ-BT16/003",
+    "print_codes": [
+      "DZ-BT16/003"
+    ],
+    "jp_name": "月華忍妖 エルベリーナ",
+    "en_name": "Moonflower Stealth Fiend, Elberina",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC), jika Vanguard-mu memiliki 'Moonflower', COST [Counter-Blast (1)], lihat 7 kartu teratas dari deck-mu, panggil hingga 1 kartu unit dengan Grade kurang dari atau sama dengan Vanguard-mu dan nama berbeda dari unit ini ke (RC), lalu kocok deck. Jika tidak memanggil, Draw 1 kartu.",
+      "[CONT](RC): Selama giliranmu, jika Vanguard-mu Grade 3 atau lebih bernama 'Liciafell', unit ini mendapat Power +5000.",
+      "[AUTO](RC)[1/Turn]: Pada akhir pertempuran unit ini menyerang Grade 3 atau lebih, jika pada giliran ini unit ini muncul oleh kemampuan Vanguard <Fantôme> bernama 'Liciafell', COST [Energy-Blast (3)], [Stand] unit ini, dan jika critical unit ini 2 atau lebih, unit ini mendapat Power +10000 dan critical-nya menjadi 1 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "月華忍妖 チェルナーチカ": {
+    "canonical_key": "月華忍妖 チェルナーチカ",
+    "code": "DZ-BT16/FR01",
+    "print_codes": [
+      "DZ-BT16/FR01"
+    ],
+    "jp_name": "月華忍妖 チェルナーチカ",
+    "en_name": "Moonflower Stealth Fiend, Chernarchka",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Warbeast / Fantôme",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](RC/GC): Jika kamu memiliki Vanguard Grade 3 atau lebih bernama 'Liciafell', unit ini mendapat Power +5000 dan Shield +5000 (menjadi 15000 Power / 10000 Shield).",
+      "[AUTO]: Saat unit ini muncul di (RC), COST [Taruh hingga 3 kartu 'Moonflower' dari drop ke bawah deck sesuai urutan & Soul-Blast (1)], pilih 1 kartu 'Moonflower' dengan nama berbeda dari soul atau drop dengan Grade sama dengan jumlah kartu yang ditaruh ke deck untuk biaya ini, panggil ke (RC), dan unit tersebut mendapat efek 'Pada akhir giliran, masukkan unit ini ke Soul'."
+    ],
+    "ruling_note": null
+  },
+  "ドラグリッター ハビタブルゾォン": {
+    "canonical_key": "ドラグリッター ハビタブルゾォン",
+    "code": "DZ-BT13/SR03",
+    "print_codes": [
+      "DZ-BT13/SR03"
+    ],
+    "jp_name": "ドラグリッター ハビタブルゾォン",
+    "en_name": "Dragritter, Habitable Zone",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human / Fantôme",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[AUTO]: Saat kartu ini dibuang dari tangan saat melakukan Ride dari Ride Deck, jika kamu memiliki Vanguard, COST [Soul-Blast (1) atau Energy-Blast (3)], cari dari deck-mu hingga 1 kartu 'Crimson Moon' (赫月), perlihatkan dan masukkan ke tangan, lalu kocok deck.",
+      "[AUTO]: Saat unit ini diletakkan di (GC) dari tangan, jika kamu memiliki Vanguard, COST [Counter-Blast (1) atau Energy-Blast (3)], Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "忍竜 ヘニエイトラック": {
+    "canonical_key": "忍竜 ヘニエイトラック",
+    "code": "DZ-BT16/023",
+    "print_codes": [
+      "DZ-BT16/023"
+    ],
+    "jp_name": "忍竜 ヘニエイトラック",
+    "en_name": "Stealth Dragon, Henieytrack",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Abyss Dragon / Fantôme",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO]: Saat unit ini muncul di (RC) dari deck atau tangan, jika Vanguard-mu <Fantôme>, dan giliran ini belum mengambil kartu ke tangan dengan efek nama kartu ini, lihat 5 kartu teratas dari deck, pilih hingga 1 kartu 'Habitable Zone' atau kartu Grade 3 atau lebih tanpa Regalis Piece, perlihatkan dan masukkan ke tangan, lalu kocok deck.",
+      "[CONT](RC): Jika Vanguard-mu <Fantôme>, unit ini mendapat 'Intercept' dan dapat melakukan intercept dari barisan belakang (Back Row).",
+      "[AUTO]: Saat unit ini melakukan intercept, jika Vanguard lawan Grade 3 atau lebih, COST [Soul-Blast (1)], unit ini mendapat Shield +5000 (total 10000 Shield)."
+    ],
+    "ruling_note": null
+  },
+  "月華忍鬼 リヴェサル": {
+    "canonical_key": "月華忍鬼 リヴェサル",
+    "code": "DZ-BT16/FR08",
+    "print_codes": [
+      "DZ-BT16/FR08"
+    ],
+    "jp_name": "月華忍鬼 リヴェサル",
+    "en_name": "Moonflower Stealth Fiend, Reversal",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Demon / Fantôme",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini dimasukkan dari (RC) ke soul oleh kemampuan Vanguard-mu bernama 'Liciafell', Draw 1 kartu, dan Vanguard-mu mendapat Power +5000 sampai akhir giliran.",
+      "[AUTO]: Saat unit ini diletakkan di (GC) dari soul, unit ini mendapat Shield +10000 sampai akhir pertempuran itu (total 15000 Shield)."
+    ],
+    "ruling_note": null
+  },
+  "ドラゴニック・オーバーロード": {
+    "canonical_key": "ドラゴニック・オーバーロード",
+    "code": "DZ-SS15/001",
+    "print_codes": [
+      "DZ-SS15/001"
+    ],
+    "jp_name": "ドラゴニック・オーバーロード",
+    "en_name": "Dragonic Overlord",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT]: Kartu ini menjadi Persona Ride bahkan jika di-normal-ride di atas unit Grade 3 bernama beda yang memiliki Kai icon.",
+      "[AUTO](VC)[1/Turn]: Di akhir pertempuran unit ini menyerang, COST [Counter Blast (1)], [Stand] unit ini, dan unit ini mendapat Drive -1 sampai akhir giliran. Jika kamu Persona Ride pada giliran ini, COST [Taruh 1 kartu dari tangan ke Soul], unit ini mendapat Drive +1 sampai akhir giliran (Twin Drive), dan seluruh unit baris depanmu mendapat [Power] +5000.",
+      "[AUTO](RC)[1/Turn]: Di akhir pertempuran unit ini menyerang rear-guard, jika Vanguard-mu memiliki Kai icon, COST [Energy Blast (3)], [Stand] unit ini."
+    ],
+    "ruling_note": null
+  },
+  "ボーテックス・ドラゴン": {
+    "canonical_key": "ボーテックス・ドラゴン",
+    "code": "DZ-SS15/006",
+    "print_codes": [
+      "DZ-SS15/006"
+    ],
+    "jp_name": "ボーテックス・ドラゴン",
+    "en_name": "Vortex Dragon",
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Kartu ini menjadi Persona Ride bahkan jika di-normal-ride di atas unit Grade 3 bernama beda yang memiliki Kai icon.",
+      "[ACT](VC)[1/Turn]: COST [CB1, SB1 unit Grade 3 dengan Kai icon], Retire semua rear-guard baris depan lawan, dan sampai akhir giliran, unit ini mendapat: '[AUTO](VC): Saat unit ini menyerang, pilih 1 kolom, [Stand] semua rear-guard milikmu di kolom tersebut, dan mereka mendapat [Power] +5000. Jika kamu Persona Ride pada giliran ini, pilih 2 kolom alih-alih 1.'",
+      "[CONT](VC/RC): Selama giliranmu, jika Vanguard-mu memiliki Kai icon, Vanguard lawan Grade 3+, dan pada giliran ini Vanguard-mu menyerang 2x atau lebih ATAU ada rear-guard lawan yang di-retire, unit ini mendapat [Power] +10000.",
+      "[CONT](GC): Jika Vanguard-mu memiliki Kai icon, unit ini mendapat [Shield] +10000."
+    ],
+    "ruling_note": null
+  },
+  "ドラゴンナイト ネハーレン": {
+    "canonical_key": "ドラゴンナイト ネハーレン",
+    "code": "DZ-SS15/002",
+    "print_codes": [
+      "DZ-SS15/002"
+    ],
+    "jp_name": "ドラゴンナイト ネハーレン",
+    "en_name": "Dragon Knight, Nehalem",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat diletakkan di (VC), lihat 7 kartu teratas deck, pilih hingga 1 kartu unit ber-Kai icon tanpa Sentinel, masukkan ke tangan, shuffle. Jika diletakkan dari tangan, Power +5000.",
+      "[AUTO](Drop): Saat Vanguard Grade 3+ ber-Kai icon milikmu diletakkan di (VC), lakukan 1: 1) Jika tidak ada unit bernama sama di (RC), Superior Call kartu ini ke (RC). Jika di-call, Vanguard dan unit ini mendapat [Power] +5000. 2) COST [Bind kartu ini], pilih 1 AUTO ability Vanguard-mu, saat membayar cost itu berikutnya, Counter Blast berkurang 1."
+    ],
+    "ruling_note": null
+  },
+  "バーサーク・ドラゴン": {
+    "canonical_key": "バーサーク・ドラゴン",
+    "code": "DZ-SS15/008",
+    "print_codes": [
+      "DZ-SS15/008"
+    ],
+    "jp_name": "バーサーク・ドラゴン",
+    "en_name": "Berserk Dragon",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat diletakkan dari tangan ke (VC) atau (RC), jika Vanguard-mu ber-Kai icon, COST [CB1 atau SB2], pilih 1: Power +5000 jika VG G3+; Draw 1; atau Retire 1 rear-guard lawan.",
+      "[CONT](RC): Selama giliranmu, jika Vanguard-mu Grade 3+, unit ini mendapat [Power] +5000."
+    ],
+    "ruling_note": null
+  },
+  "ドラグリッター ミグダルド": {
+    "canonical_key": "ドラグリッター ミグダルド",
+    "code": "DZ-SS11/001",
+    "print_codes": [
+      "DZ-SS11/001"
+    ],
+    "jp_name": "ドラグリッター ミグダルド",
+    "en_name": "Dragritter, Migdald",
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[Ace Unit] (Hanya boleh 1 kartu Ace di dalam deck).",
+      "[Unique Skill]-[AUTO]: Saat diletakkan di (RC) di luar battle phase, Power +5000. COST [EB3], Draw 1, pilih 1 (RC) lawan, semua kartu di (RC) itu kehilangan semua ability lalu ditaruh di Drop.",
+      "[AUTO](RC): Saat unit ini menyerang, jika Vanguard lawan Grade 3+, Power +5000. Jika lawan tidak memiliki rear-guard atau ada rear-guard lawan yang meninggalkan arena giliran ini karena skill, Power +5000 lagi."
+    ],
+    "ruling_note": null
+  },
+  "鎧の化身 バー": {
+    "canonical_key": "鎧の化身 バー",
+    "code": "DZ-SS15/003",
+    "print_codes": [
+      "DZ-SS15/003"
+    ],
+    "jp_name": "鎧の化身 バー",
+    "en_name": "Embodiment of Armor, Bahr",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Demon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat di-ride oleh 'ドラゴンナイト ネハーレン', COST [Counter Blast (1)], cari hingga 1 kartu Grade 1 dari deck, masukkan ke tangan, shuffle.",
+      "[AUTO](RC)[1/Turn]: Saat serangan Vanguard-mu hit, unit ini mendapat [Power] +5000."
+    ],
+    "ruling_note": null
+  },
+  "リザードソルジャー コンロー": {
+    "canonical_key": "リザードソルジャー コンロー",
+    "code": "DZ-SS15/004",
+    "print_codes": [
+      "DZ-SS15/004"
+    ],
+    "jp_name": "リザードソルジャー コンロー",
+    "en_name": "Lizard Soldier, Conroe",
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Dragonman",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua (going second), Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "約束の火 エルモ": {
+    "canonical_key": "約束の火 エルモ",
+    "code": "DZ-SS16/LG03",
+    "print_codes": [
+      "DZ-SS16/LG03"
+    ],
+    "jp_name": "約束の火 エルモ",
+    "en_name": "Promised Fire, Elmo",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Salamander",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO](RC): Di akhir pertempuran unit ini melakukan boost, jika Vanguard ber-Kai icon, COST [Taruh kartu ini ke Soul], Draw 1 kartu.",
+      "[ACT](Soul): Jika Vanguard-mu Grade 3+ ber-Kai icon dan Vanguard lawan Grade 3+, COST [Bind kartu ini], base power Vanguard-mu menjadi 18000 sampai akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "ワイバーンストライク ジャラン": {
+    "canonical_key": "ワイバーンストライク ジャラン",
+    "code": "DZ-SS15/011",
+    "print_codes": [
+      "DZ-SS15/011"
+    ],
+    "jp_name": "ワイバーンストライク ジャラン",
+    "en_name": "Wyvern Strike, Jarran",
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Wyvern",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat diletakkan di (RC), COST [Counter Blast (1)], lihat 5 kartu teratas deck, pilih hingga 1 kartu unit ber-Kai icon tanpa Sentinel, masukkan ke tangan, shuffle. Jika tidak ada yang dipilih, Counter Charge (1).",
+      "[AUTO](RC): Saat unit ini mem-boost, jika Vanguard ber-Kai icon dan lawan tidak memiliki rear-guard baris depan, Power +5000."
+    ],
+    "ruling_note": null
+  },
+  "天輪神竜 ニルヴァーナ・バガヴァーン": {
+    "canonical_key": "天輪神竜 ニルヴァーナ・バガヴァーン",
+    "code": "DZ-SS16/SR02",
+    "print_codes": [
+      "DZ-SS16/SR02"
+    ],
+    "jp_name": "天輪神竜 ニルヴァーナ・バガヴァーン",
+    "en_name": "Chakrabarthi Deity Dragon, Nirvana Bagarvan",
+    "aliases": [
+      "Chakrabarthi Deity Dragon, Nirvana Bagarvan",
+      "Nirvana Bagarvan",
+      "Nirvana Bhagavan"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "twin_drive",
+      "vanguard"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[ACT](VC)[1/Turn]: COST [Discard a card from hand], choose up to one \"Trickstar\" and up to one <Prayer Dragon> unit from your drop, and call them to (RC).",
+      "[ACT](VC)[1/Turn]: COST [Soul Blast (2)], choose one of your opponent's rear-guards, and retire it.",
+      "[AUTO](VC)[1/Turn]: When this unit attacks, COST [Counter Blast (1)], and perform one of the following: (1) Choose one of your rear-guards in the [X-overDress] state, and [Stand] it. (2) If you persona rode this turn, choose any number of your rear-guards each with different card names in the [X-overDress] state, and [Stand] them."
+    ],
+    "ruling_note": null
+  },
+  "祈り紡ぐ焔の巫女 レイユ": {
+    "canonical_key": "祈り紡ぐ焔の巫女 レイユ",
+    "code": "DZ-SS16/SR08",
+    "print_codes": [
+      "DZ-SS16/SR08"
+    ],
+    "jp_name": "祈り紡ぐ焔の巫女 レイユ",
+    "en_name": "Weaving Prayers Blaze Maiden, Reiyu",
+    "aliases": [
+      "Blaze Maiden, Reiyu (DZ-SS16)",
+      "Weaving Prayers Blaze Maiden, Reiyu"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon by a grade 3 card with \"Nirvana\" in its card name, COST [Soul Blast (1)], look at the top seven cards of your deck, choose up to one card with \"Blaze Maiden\" in its card name, or up to one <Talisman> or <Prayer Dragon> from among them, reveal it and put it into hand, and shuffle the deck."
+    ],
+    "ruling_note": null
+  },
+  "巡り逢う焔の巫女 リノ": {
+    "canonical_key": "巡り逢う焔の巫女 リノ",
+    "code": "DZ-SS16/SR09",
+    "print_codes": [
+      "DZ-SS16/SR09"
+    ],
+    "jp_name": "巡り逢う焔の巫女 リノ",
+    "en_name": "Reunion Blaze Maiden, Rino",
+    "aliases": [
+      "Blaze Maiden, Rino (DZ-SS16)",
+      "Reunion Blaze Maiden, Rino"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed by riding from a grade 0 card, COST [reveal a grade 3 card with \"Nirvana\" in its card name from ride deck], search your deck for up to one \"Trickstar\", reveal it and put it into hand, and shuffle the deck."
+    ],
+    "ruling_note": null
+  },
+  "サンライト・エッグ": {
+    "canonical_key": "サンライト・エッグ",
+    "code": "DZ-SS16/SR10",
+    "print_codes": [
+      "DZ-SS16/SR10"
+    ],
+    "jp_name": "サンライト・エッグ",
+    "en_name": "Sunlight Egg",
+    "aliases": [
+      "Sunlight Egg"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon, if you went second, draw a card."
+    ],
+    "ruling_note": null
+  },
+  "武装裁刃 アルスヴェルリーナ": {
+    "canonical_key": "武装裁刃 アルスヴェルリーナ",
+    "code": "DZ-BT11/001",
+    "print_codes": [
+      "DZ-BT11/001"
+    ],
+    "jp_name": "武装裁刃 アルスヴェルリーナ",
+    "en_name": "Judgment Blades Equip, Ars Vairina",
+    "aliases": [
+      "Ars Vairina",
+      "Judgment Blades Equip, Ars Vairina"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "x_overdress"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[X-overDress] - \"Trickstar\" and one or more <Prayer Dragon> with different card names from each other.",
+      "[AUTO]: When this card is discarded from hand during your turn, put this card into soul, search your deck for up to one <Talisman>, discard it, and shuffle the deck.",
+      "[AUTO]: When this unit is placed on (RC) by [X-overDress], until end of turn, the [AUTO] abilities of cards put as originalDress by this effect do not activate. Put all cards from your drop as this unit's originalDress.",
+      "[CONT](RC): When this unit would leave a (RC), if it is put other than into drop, put all of this unit's originalDress into drop.",
+      "[AUTO](RC): When this unit in the [X-overDress] state attacks, until end of that battle, this unit gets [Power]+1000 for each of this unit's originalDress. If this unit [Stand] by your card's ability this turn, you may also have it get [Critical]+1. If you do, at the end of that turn, retire this unit."
+    ],
+    "ruling_note": null
+  },
+  "武装焔聖剣 ストラヴェルリーナ": {
+    "canonical_key": "武装焔聖剣 ストラヴェルリーナ",
+    "code": "D-BT13/001",
+    "print_codes": [
+      "D-BT13/001"
+    ],
+    "jp_name": "武装焔聖剣 ストラヴェルリーナ",
+    "en_name": "Blazing Holy Sword Equip, Stravairina",
+    "aliases": [
+      "Blazing Holy Sword Equip, Stravairina",
+      "Stravairina"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "x_overdress"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[X-overDress] - \"Trickstar\" and two or more <Prayer Dragon> with different card names from each other.",
+      "[CONT](Front Row RC): During your turn, if this unit is in the [X-overDress] state, this unit gets [Power]+10000, and all of your vanguards with \"Nirvana\" in their card names get \"Triple Drive\" and [Power]+10000.",
+      "[AUTO](RC): When this unit in the [X-overDress] state [Stand] by your vanguard's ability, if your opponent's vanguard is grade 3 or greater, COST [Counter Blast (1)], and [Stand] all of your <Talisman> or <Prayer Dragon> rear-guards. If this unit has five or more originalDress, remove all markers from your opponent's (RC), and retire all of your opponent's rear-guards."
+    ],
+    "ruling_note": null
+  },
+  "武装烈砲 バウルヴェルリーナ": {
+    "canonical_key": "武装烈砲 バウルヴェルリーナ",
+    "code": "D-BT07/001",
+    "print_codes": [
+      "D-BT07/001"
+    ],
+    "jp_name": "武装烈砲 バウルヴェルリーナ",
+    "en_name": "Flaring Cannon Equip, Baur Vairina",
+    "aliases": [
+      "Baur Vairina",
+      "Flaring Cannon Equip, Baur Vairina"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "persona_ride",
+      "x_overdress"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[X-overDress] - \"Trickstar\" and one <Prayer Dragon>.",
+      "[ACT](RC): If this unit is in the [X-overDress] state, COST [Soul Blast (2)], choose one of your opponent's rear-guards, and retire it.",
+      "[AUTO](RC): When this unit in the [X-overDress] state attacks a vanguard, this unit gets [Power]+2000 until end of that battle for each of your opponent's open (RC). Then, if your opponent has one or less rear-guards, COST [Counter Blast (1)], until end of that battle, this unit gets drive -1, and this unit performs drive checks."
+    ],
+    "ruling_note": null
+  },
+  "武装神撃 ガルナヴェルリーナ": {
+    "canonical_key": "武装神撃 ガルナヴェルリーナ",
+    "code": "DZ-SS16/SR03",
+    "print_codes": [
+      "DZ-SS16/SR03"
+    ],
+    "jp_name": "武装神撃 ガルナヴェルリーナ",
+    "en_name": "Deity Strike Equip, Garna Vairina",
+    "aliases": [
+      "Deity Strike Equip, Garna Vairina",
+      "Galnavairina",
+      "Garna Vairina"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "x_overdress"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[X-overDress] - \"Trickstar\" and one <Prayer Dragon>.",
+      "[AUTO]: When this unit is placed on (RC) by [X-overDress], COST [Counter Blast (1)], and draw a card.",
+      "[CONT](RC): If your opponent's vanguard is grade 3 or greater, and this unit is in the [X-overDress] state, this unit gets \"Boost\".",
+      "[AUTO](RC): When this unit attacks, if you have a grade 3 or greater vanguard with \"Nirvana\" in its card name, this unit gets [Power]+5000 until end of that battle."
+    ],
+    "ruling_note": null
+  },
+  "焔天の装裂竜 アパラジア": {
+    "canonical_key": "焔天の装裂竜 アパラジア",
+    "code": "D-BT13/003",
+    "print_codes": [
+      "D-BT13/003"
+    ],
+    "jp_name": "焔天の装裂竜 アパラジア",
+    "en_name": "Blazing Heavenly Render Equip Dragon, Aparajea",
+    "aliases": [
+      "Aparajea",
+      "Blazing Heavenly Render Equip Dragon, Aparajea",
+      "焔天の装裂竜 アパラチア"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Prayer Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "prayer_dragon"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC) other than from deck, COST [Soul Blast (1) & discard a card from hand], search your deck for up to one <Prayer Dragon>, call it to (RC), and shuffle the deck.",
+      "[AUTO]: When this card becomes an originalDress, draw a card, choose one of this card's outerDress units, and until the end of your opponent's next turn, it cannot be chosen by your opponent's card effects."
+    ],
+    "ruling_note": null
+  },
+  "武装鏡鳴 ミラズヴェルリーナ": {
+    "canonical_key": "武装鏡鳴 ミラズヴェルリーナ",
+    "code": "D-BT10/003",
+    "print_codes": [
+      "D-BT10/003"
+    ],
+    "jp_name": "武装鏡鳴 ミラズヴェルリーナ",
+    "en_name": "Mirror Reflection Equip, Mirrors Vairina",
+    "aliases": [
+      "Mirror Reflection Equip, Mirrors Vairina",
+      "Mirrors Vairina"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "x_overdress"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[X-overDress] - \"Trickstar\" and one <Prayer Dragon>.",
+      "[AUTO]: When this unit is placed on (RC) by [X-overDress], choose up to two cards with \"Vairina\" in their card names from your drop, put them as this unit's originalDress.",
+      "[AUTO](RC): When this unit attacks, if this unit is in the [X-overDress] state, this unit gets [Power]+10000 until end of that battle. Then, COST [put one of this unit's originalDress with \"Vairina\" in its card name into drop], and perform \"draw a card\" or \"Counter Charge (1)\"."
+    ],
+    "ruling_note": null
+  },
+  "焔の巫女 シンディ": {
+    "canonical_key": "焔の巫女 シンディ",
+    "code": "D-PR/684",
+    "print_codes": [
+      "D-PR/684",
+      "DZ-SS11/Re38"
+    ],
+    "jp_name": "焔の巫女 シンディ",
+    "en_name": "Blaze Maiden, Cindi",
+    "aliases": [
+      "Blaze Maiden, Cindi",
+      "Blaze Maiden, Cindy"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[ACT](RC): If you have a grade 3 or greater vanguard with \"Nirvana\" or \"Bavsargra\" in its card name, COST [put this unit into soul], choose an Arms card from your drop or a card with the [overDress] or [X-overDress] ability from your drop, and put it into hand.",
+      "[AUTO](Drop): When a unit with \"Trickstar\" or \"Trickmoon\" in its card name is placed on (RC) by your grade 3 or greater vanguard's ability other than during the battle phase, if you do not have a rear-guard with the same card name as this card, you may call this card to (RC)."
+    ],
+    "ruling_note": null
+  },
+  "焔の巫女 ブレシア": {
+    "canonical_key": "焔の巫女 ブレシア",
+    "code": "DZ-BT13/034",
+    "print_codes": [
+      "DZ-BT13/034"
+    ],
+    "jp_name": "焔の巫女 ブレシア",
+    "en_name": "Blaze Maiden, Blessia",
+    "aliases": [
+      "Blaze Maiden, Blessia"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this card is discarded from hand during your turn, choose a grade 3 card with \"Nirvana\" in its card name from your ride deck, and you may reveal it. If you revealed a card, or you have a grade 3 or greater vanguard with \"Nirvana\" in its card name, COST [Energy Blast (3)], search your deck for up to one card with the [overDress] ability or [X-overDress] ability, reveal it and put it into hand, and shuffle the deck.",
+      "[ACT](RC): If you have a grade 3 or greater vanguard with \"Nirvana\" in its card name, COST [Soul Blast (2) & retire this unit], choose a <Prayer Dragon> from your drop, and call it to (RC)."
+    ],
+    "ruling_note": null
+  },
+  "装穿竜 アルグネアス": {
+    "canonical_key": "装穿竜 アルグネアス",
+    "code": "DZ-BT02/022",
+    "print_codes": [
+      "DZ-BT02/022",
+      "DZ-BT02/SR07"
+    ],
+    "jp_name": "装穿竜 アルグネアス",
+    "en_name": "Piercing Equip Dragon, Argneas",
+    "aliases": [
+      "Argneas",
+      "Piercing Equip Dragon, Argneas"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Prayer Dragon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "prayer_dragon"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC) during your turn or is discarded from hand during your turn, if you have a grade 3 or greater vanguard with \"Nirvana\" in its card name, COST [Energy Blast (3)], choose a card with the [X-overDress] ability from your drop, and put it into hand.",
+      "[AUTO]: When this card becomes an originalDress, COST [Soul Blast (1)], and Counter Charge (1)."
+    ],
+    "ruling_note": null
+  },
+  "トリクスタ＆スエンディ": {
+    "canonical_key": "トリクスタ＆スエンディ",
+    "code": "DZ-BT11/003",
+    "print_codes": [
+      "DZ-BT11/003"
+    ],
+    "jp_name": "トリクスタ＆スエンディ",
+    "en_name": "Trickstar & Suendi",
+    "aliases": [
+      "Trickstar",
+      "Trickstar & Suendi"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "prayer_dragon",
+      "trickstar"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](RC/Deck/Drop): This card is also regarded as \"Trickstar\".",
+      "[CONT](RC): When you would choose originalDress for [X-overDress], you may choose this unit as one \"Trickstar\" and one <Prayer Dragon> for a total of two cards.",
+      "[AUTO]: When your unit is attacked, you may move this card from originalDress to (GC). If you do, this unit gets [Shield]+5000 until end of that battle.",
+      "[CONT]: When this card's outerDress would be put into the deck or bind zone, put all of that unit's originalDress into drop."
+    ],
+    "ruling_note": null
+  },
+  "調停の封焔 バヴサーガラ・アークシャイア": {
+    "canonical_key": "調停の封焔 バヴサーガラ・アークシャイア",
+    "code": "DZ-BT07/001",
+    "print_codes": [
+      "DZ-BT07/001",
+      "DZ-BT07/SR01",
+      "DZ-BT07/SEC01"
+    ],
+    "jp_name": "調停の封焔 バヴサーガラ・アークシャイア",
+    "en_name": "Sealed Blaze of Arbitration, Bavsargra Aksayya",
+    "aliases": [
+      "Bavsargra Aksayya",
+      "Sealed Blaze of Arbitration, Bavsargra Aksayya"
+    ],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Human",
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "bavsargra",
+      "normal_unit",
+      "persona_ride",
+      "sealed_blaze",
+      "twin_drive"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](VC): This unit is also regarded as \"Sealed Blaze Maiden, Bavsargra\".",
+      "[ACT](VC)[1/Turn]: COST [Put a card from hand into soul], choose an Arms card from your drop, and arm it to this unit.",
+      "[ACT](VC)[1/Turn]: If this unit is armed with two or more cards, COST [Soul Blast (2)], retire all of your opponent's front row rear-guards, and this unit gets [Critical]+1 until end of turn. If you did not retire any cards, draw a card.",
+      "[AUTO](VC)[1/Turn]: When this unit is armed, Energy Charge (1), choose a grade 1 or less card from your drop, and call it to (RC). If you chose a card with \"Vairlord\" in its card name, you may [overDress] it on a \"Trickmoon\" on your (RC) instead of calling it."
+    ],
+    "ruling_note": null
+  },
+  "封焔竜 ハリバドラ・バラート": {
+    "canonical_key": "封焔竜 ハリバドラ・バラート",
+    "code": "DZ-BT07/099",
+    "print_codes": [
+      "DZ-BT07/099",
+      "D-PR/1332"
+    ],
+    "jp_name": "封焔竜 ハリバドラ・バラート",
+    "en_name": "Sealed Blaze Dragon, Halibadra Balat",
+    "aliases": [
+      "Sealed Blaze Dragon, Halibadra Balat",
+      "Sealed Blaze Dragon, Halibadra Balaht"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "ride_line",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon by \"Sealed Blaze of Arbitration, Bavsargra Aksayya\", COST [Counter Blast (1)], search your deck for up to two Arms cards with different card names, discard them, and shuffle the deck. Choose up to one Arms card from your drop, and arm it to one of your vanguards.",
+      "[AUTO](RC): When this unit attacks, if your vanguard is armed, this unit gets [Power]+5000 until end of that battle."
+    ],
+    "ruling_note": null
+  },
+  "封焔竜 ナモーカール・アヌイ": {
+    "canonical_key": "封焔竜 ナモーカール・アヌイ",
+    "code": "DZ-BT07/101",
+    "print_codes": [
+      "DZ-BT07/101",
+      "D-PR/1333"
+    ],
+    "jp_name": "封焔竜 ナモーカール・アヌイ",
+    "en_name": "Sealed Blaze Dragon, Namorkahr Anui",
+    "aliases": [
+      "Sealed Blaze Dragon, Namorkahr Anui"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "normal_unit",
+      "ride_line",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed by riding from \"Sealed Blaze Dragon, Arhinsa Svr\", COST [Soul Blast (1) & reveal a \"Sealed Blaze of Arbitration, Bavsargra Aksayya\" from ride deck], perform one of the following, and shuffle the deck. If you went second, perform all of the following instead of one. (1) Search your deck for up to one \"Sealed Blaze Sword, Dyaava\", reveal it and put it into hand. (2) Search your deck for up to one \"Sealed Blaze Shield, Bowdhanath\", reveal it and put it into hand.",
+      "[CONT](RC): If your vanguard is armed with two or more cards, this unit gets [Power]+2000. (Active on opponent's turn too)"
+    ],
+    "ruling_note": null
+  },
+  "封焔竜 アーヒンサ・スウル": {
+    "canonical_key": "封焔竜 アーヒンサ・スウル",
+    "code": "DZ-BT07/104",
+    "print_codes": [
+      "DZ-BT07/104",
+      "D-PR/1334"
+    ],
+    "jp_name": "封焔竜 アーヒンサ・スウル",
+    "en_name": "Sealed Blaze Dragon, Arhinsa Svr",
+    "aliases": [
+      "Sealed Blaze Dragon, Arhinsa Svr"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "first_vanguard",
+      "normal_unit",
+      "ride_line",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is rode upon, if you went second, draw a card."
+    ],
+    "ruling_note": null
+  },
+  "封焔竜 ユーグマシャド": {
+    "canonical_key": "封焔竜 ユーグマシャド",
+    "code": "DZ-BT07/003",
+    "print_codes": [
+      "DZ-BT07/003"
+    ],
+    "jp_name": "封焔竜 ユーグマシャド",
+    "en_name": "Sealed Blaze Dragon, Yyugmashad",
+    "aliases": [
+      "Yyugmashad",
+      "Sealed Blaze Dragon, Yyugmashad"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC) from hand, if you have a vanguard with \"Sealed Blaze\" in its card name, COST [Energy Blast (3) & discard an Arms card from hand], draw two cards, and if your opponent's vanguard is grade 3 or greater, this unit gets [Power]+5000 until end of turn.",
+      "[AUTO](RC)[1/Turn]: At the end of the battle your vanguard with \"Bavsargra\" in its card name attacked, if your opponent's vanguard is grade 3 or greater, COST [Counter Blast (1)], and [Stand] this unit."
+    ],
+    "ruling_note": null
+  },
+  "封焔竜 アパルラ": {
+    "canonical_key": "封焔竜 アパルラ",
+    "code": "DZ-BT04/019",
+    "print_codes": [
+      "DZ-BT04/019"
+    ],
+    "jp_name": "封焔竜 アパルラ",
+    "en_name": "Sealed Blaze Dragon, Apalra",
+    "aliases": [
+      "Apalra",
+      "Sealed Blaze Dragon, Apalra"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC) from hand, if you have a vanguard with \"Sealed Blaze\" in its card name, look at the top five cards of your deck, choose up to one card with the [overDress] ability or the [DressBoost] ability or up to one Arms card from among them, discard it, and shuffle the deck.",
+      "[AUTO](Drop): When your vanguard is armed, COST [Energy Blast (3)], call this card to (RC), and it gets [Power]+5000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "封焔竜 カーンクシャティ": {
+    "canonical_key": "封焔竜 カーンクシャティ",
+    "code": "D-BT09/001",
+    "print_codes": [
+      "D-BT09/001",
+      "D-BT09/FFR01"
+    ],
+    "jp_name": "封焔竜 カーンクシャティ",
+    "en_name": "Sealed Blaze Dragon, Kaankshati",
+    "aliases": [
+      "Kaankshati",
+      "Sealed Blaze Dragon, Kaankshati"
+    ],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Flame Dragon",
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "intercept",
+      "normal_unit",
+      "sealed_blaze"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on (RC) from hand, if you have a vanguard with \"Bavsargra\" in its card name, COST [Soul Blast (1) & discard a card from hand], search your deck or drop for up to one Arms card, reveal it and put it into your hand, and if you searched your deck, shuffle your deck.",
+      "[ACT](RC)[1/Turn]: COST [Counter Blast (1) & put an Arms card from (VC) into soul], draw a card, and this unit gets [Power]+5000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "ヴェルロード": {
+    "canonical_key": "ヴェルロード",
+    "code": "D-BT12/002",
+    "print_codes": [
+      "D-BT12/002",
+      "D-BT12/FFR02",
+      "D-BT12/SEC01"
+    ],
+    "jp_name": "ヴェルロード",
+    "en_name": "Vairlord",
+    "aliases": [
+      "Vairlord"
+    ],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "dress_boost",
+      "normal_unit",
+      "overdress"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[overDress] - \"Trickmoon\" (You may place it by stacking it on the specified unit instead of normal calling it to (RC)).",
+      "[CONT](RC): This unit cannot be chosen by your opponent's card effects.",
+      "[AUTO]: When this unit is placed on (RC) by [overDress], COST [Counter Blast (1)], choose up to a total of two Arms cards from your hand or drop, arm one card from among them to your vanguard, and put the rest into soul.",
+      "[DressBoost] - [AUTO](RC): When this unit in the [overDress] state boosts, all of your front row units get [Power]+5000 until end of turn for each card your vanguard is armed with."
+    ],
+    "ruling_note": null
+  },
+  "トリクムーン": {
+    "canonical_key": "トリクムーン",
+    "code": "D-BT04/003",
+    "print_codes": [
+      "D-BT04/003",
+      "D-BT09/Re06"
+    ],
+    "jp_name": "トリクムーン",
+    "en_name": "Trickmoon",
+    "aliases": [
+      "Trickmoon"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "dress_boost",
+      "normal_unit",
+      "trickmoon"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When this unit is placed on your back row center (RC) from drop, Counter Charge (1).",
+      "[DressBoost] - [AUTO](RC): When this unit boosts, the boosted unit gets [Power]+10000 until end of that battle for each card your \"Sealed Blaze Maiden, Bavsargra\" is Armed with."
+    ],
+    "ruling_note": null
+  },
+  "絶望を超えた絆 トリクムーン": {
+    "canonical_key": "絶望を超えた絆 トリクムーン",
+    "code": "DZ-SS23/006",
+    "print_codes": [
+      "DZ-SS23/006"
+    ],
+    "jp_name": "絶望を超えた絆 トリクムーン",
+    "en_name": "Bonds Beyond Despair, Trickmoon",
+    "aliases": [
+      "Bonds Beyond Despair, Trickmoon"
+    ],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Dragon Empire",
+    "nation": [
+      "Dragon Empire"
+    ],
+    "race": "Talisman",
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "boost",
+      "dress_boost",
+      "normal_unit",
+      "trickmoon"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT](RC/Deck/Drop): This card is also regarded as \"Trickmoon\".",
+      "[AUTO]: When this unit is placed on (RC) from drop, perform one of the following. If it was placed on a back row center (RC), Energy Charge (2). (1) You may draw a card. If you drew a card, choose a card from your hand, and put it into soul or discard it. (2) Search your deck for up to one \"Vairlord\", discard it, and shuffle the deck.",
+      "[DressBoost] - [AUTO](RC): When this unit attacks or boosts, this unit gets [Power]+5000 until end of that battle for each card your \"Sealed Blaze Maiden, Bavsargra\" is armed with.",
+      "[CONT](GC): If you have a vanguard with \"Sealed Blaze\" in its card name, this unit gets [Shield]+5000."
+    ],
+    "ruling_note": "From VG-DZ-SS23 Triple Drive Booster D Climax (JP release 2026-12-18). Treated as 'Trickmoon' on (RC), in Deck, and in Drop."
+  }
+}

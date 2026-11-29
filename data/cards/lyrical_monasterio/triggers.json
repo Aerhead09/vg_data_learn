@@ -1,0 +1,154 @@
+{
+  "Shout Out Loud ロティエス": {
+    "canonical_key": "Shout Out Loud ロティエス",
+    "code": "DZ-LBT03/062",
+    "print_codes": [
+      "DZ-LBT03/062"
+    ],
+    "jp_name": "Shout Out Loud ロティエス",
+    "en_name": "Shout Out Loud, Roties",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Critical Trigger] +10000 Power, Critical +1"
+    ],
+    "ruling_note": null
+  },
+  "Cerise-Chu♡LiP カレット": {
+    "canonical_key": "Cerise-Chu♡LiP カレット",
+    "code": "DZ-BT16/045",
+    "print_codes": [
+      "DZ-BT16/045"
+    ],
+    "jp_name": "Cerise-Chu♡LiP カレット",
+    "en_name": "Cerise-Chu♡LiP, Carret",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Front Trigger] Baris depan mendapat [Power] +10000.",
+      "[AUTO]: Saat diletakkan di (GC), COST [SB1 atau EB2], Shield +10000 (atau Shield +15000 jika VG lawan G3+ / grade VG-mu lebih rendah, Total Shield 20000)."
+    ],
+    "ruling_note": null
+  },
+  "澄み渡る雪夜 ベレトア": {
+    "canonical_key": "澄み渡る雪夜 ベレトア",
+    "code": "DZ-BT13/072",
+    "print_codes": [
+      "DZ-BT13/072"
+    ],
+    "jp_name": "澄み渡る雪夜 ベレトア",
+    "en_name": "Clear Snow Night, Belletore",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Heal Trigger] Heal 1 damage jika damage >= damage lawan, Power +10000."
+    ],
+    "ruling_note": null
+  },
+  "スノウスキップ パルヴィ": {
+    "canonical_key": "スノウスキップ パルヴィ",
+    "code": "DZ-LBT01/Re03",
+    "print_codes": [
+      "DZ-LBT01/Re03"
+    ],
+    "jp_name": "スノウスキップ パルヴィ",
+    "en_name": "Snow Skip, Palvi",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[Draw Trigger] Draw 1 kartu, Power +10000."
+    ],
+    "ruling_note": null
+  },
+  "ファンタスティックフィニャーレ キャトリーナ": {
+    "canonical_key": "ファンタスティックフィニャーレ キャトリーナ",
+    "code": "DZ-BT01/024",
+    "print_codes": [
+      "DZ-BT01/024"
+    ],
+    "jp_name": "ファンタスティックフィニャーレ キャトリーナ",
+    "en_name": "Fantastic Finale, Catrina",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Lyrical Monasterio",
+    "nation": [
+      "Lyrical Monasterio"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[OverTrigger] Power +100 Million!",
+      "[Additional Effect]: Pilih 1 rear-guard milikmu, unit itu mendapat [Power] +100 Million, [Critical] +1, dan [Drive] +1 sampai akhir giliran!"
+    ],
+    "ruling_note": null
+  }
+}

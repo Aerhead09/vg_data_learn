@@ -1,0 +1,558 @@
+{
+  "G0 Critical Trigger": {
+    "canonical_key": "G0 Critical Trigger",
+    "code": "Trigger-Crit",
+    "print_codes": [
+      "Trigger-Crit"
+    ],
+    "jp_name": "クリティカルトリガー",
+    "en_name": "Critical Trigger",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Trigger Check]: Pilih 1 unitmu mendapat Critical +1, dan pilih 1 unitmu mendapat Power +10000."
+    ],
+    "ruling_note": null
+  },
+  "G0 Effect Front Trigger (20k Shield)": {
+    "canonical_key": "G0 Effect Front Trigger (20k Shield)",
+    "code": "Trigger-Front-20k",
+    "print_codes": [
+      "Trigger-Front-20k"
+    ],
+    "jp_name": "効果付きフロントトリガー",
+    "en_name": "Effect Front Trigger",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 4000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Trigger Check]: Semua unit di barisan depanmu mendapat Power +10000.",
+      "[CONT](GC): Jika Vanguard lawan adalah Grade 3 atau lebih, unit ini mendapat Shield +5000 (total 20000 Shield)."
+    ],
+    "ruling_note": null
+  },
+  "G0 Effect Draw Trigger (Idylon 20k)": {
+    "canonical_key": "G0 Effect Draw Trigger (Idylon 20k)",
+    "code": "DZ-BT16",
+    "print_codes": [
+      "DZ-BT16"
+    ],
+    "jp_name": "インデックスの賢者 アイディロン",
+    "en_name": "Effect Draw Trigger",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Draw)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 4000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "draw_trigger",
+      "trigger"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[Trigger Check]: Draw 1 kartu, dan pilih 1 unitmu mendapat Power +10000.",
+      "[AUTO](GC): Saat ditaruh di (GC), jika Vanguard lawan adalah Grade 3 atau lebih, COST [Energy-Blast (2)] (atau syarat tangan), unit ini mendapat Shield +15000 (total 20000 Shield)."
+    ],
+    "ruling_note": null
+  },
+  "G0 Heal Trigger": {
+    "canonical_key": "G0 Heal Trigger",
+    "code": "Trigger-Heal",
+    "print_codes": [
+      "Trigger-Heal"
+    ],
+    "jp_name": "ヒールトリガー",
+    "en_name": "Heal Trigger",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[Trigger Check]: Pilih 1 unitmu mendapat Power +10000. Jika jumlah kartu di Damage Zone-mu sama dengan atau lebih banyak dari lawan, pilih 1 kartu di Damage Zone-mu dan sembuhkan (Heal ke Drop Zone)."
+    ],
+    "ruling_note": null
+  },
+  "G0 Vanilla Front Trigger (15k Shield)": {
+    "canonical_key": "G0 Vanilla Front Trigger (15k Shield)",
+    "code": "DZ-SS02/015",
+    "print_codes": [
+      "DZ-SS02/015"
+    ],
+    "jp_name": "フロントトリガー (Vanilla)",
+    "en_name": "Front Trigger (Vanilla 15k Shield)",
+    "aliases": [],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "[Front Trigger]: All front row units get Power +10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "栄典の光竜神 アマルティノア": {
+    "canonical_key": "栄典の光竜神 アマルティノア",
+    "code": "DZ-BT07/023",
+    "print_codes": [
+      "DZ-BT07/023",
+      "D-BT01/SP22",
+      "DZ-SS22"
+    ],
+    "jp_name": "栄典の光竜神 アマルティノア",
+    "en_name": "Light Dragon Deity of Honors, Amartinoa",
+    "aliases": [
+      "Amartinoa",
+      "Light Dragon Deity of Honors, Amartinoa"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (OverTrigger)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 5000,
+    "shield": 50000,
+    "critical": 1,
+    "tags": [
+      "over_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[OverTrigger] (You may only have one [OverTrigger] in a deck. When revealed as a trigger, remove that card, draw a card, choose one of your units, and it gets [Power]+100 Million until end of turn!)",
+      "Additional Effect: During this turn, you perform drive checks for the battles your rear-guards attack!"
+    ],
+    "ruling_note": null
+  },
+  "白牙の魔女 ディスマ": {
+    "canonical_key": "白牙の魔女 ディスマ",
+    "code": "D-PR/067",
+    "print_codes": [
+      "D-PR/067"
+    ],
+    "jp_name": "白牙の魔女 ディスマ",
+    "en_name": "White Fang Witch, Disma",
+    "aliases": [
+      "White Fang Witch, Disma"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Human",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "ブレードフェザー・ドラゴン": {
+    "canonical_key": "ブレードフェザー・ドラゴン",
+    "code": "D-BT03/SP39",
+    "print_codes": [
+      "D-BT03/SP39"
+    ],
+    "jp_name": "ブレードフェザー・ドラゴン",
+    "en_name": "Bladefeather Dragon",
+    "aliases": [
+      "Bladefeather Dragon"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Cosmo Dragon",
+    "power": 4000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn.",
+      "[AUTO](RC): At the end of the battle this unit boosted, COST [put this unit into soul], choose one of your units, and it gets [Power]+2000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "天音の楽士 アルパック": {
+    "canonical_key": "天音の楽士 アルパック",
+    "code": "D-BT02/SP29",
+    "print_codes": [
+      "D-BT02/SP29",
+      "DZ-BT13/067",
+      "D-PR/1510"
+    ],
+    "jp_name": "天音の楽士 アルパック",
+    "en_name": "Bard of Heavenly Song, Alpacc",
+    "aliases": [
+      "Bard of Heavenly Song, Alpacc",
+      "Divinez 明導ヒカリ(未来)"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 4000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Front Trigger]: All of your front row units get [Power]+10000 until end of turn.",
+      "[CONT](GC): If your opponent's vanguard is grade 3 or greater, this unit gets [Shield]+5000."
+    ],
+    "ruling_note": null
+  },
+  "インヴィガレイト・セージ": {
+    "canonical_key": "インヴィガレイト・セージ",
+    "code": "D-BT05/034",
+    "print_codes": [
+      "D-BT05/034",
+      "DZ-SS01/Re27"
+    ],
+    "jp_name": "インヴィガレイト・セージ",
+    "en_name": "Invigorate Sage",
+    "aliases": [
+      "Invigorate Sage"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 4000,
+    "shield": 10000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Heal Trigger]: Choose one of your units, and it gets [Power]+10000 until end of turn. Then, if your damage zone has the same or more cards as your opponent's, heal 1 damage.",
+      "[AUTO]: When this unit is placed on (GC), if your opponent's attacking unit attacked two or more times this turn, this unit gets [Shield]+15000 until end of that battle."
+    ],
+    "ruling_note": null
+  },
+  "しゔぁるみゃー": {
+    "canonical_key": "しゔぁるみゃー",
+    "code": "DZ-SD04/014",
+    "print_codes": [
+      "DZ-SD04/014",
+      "DZ-SS01/041",
+      "DZ-SS22"
+    ],
+    "jp_name": "しゔぁるみゃー",
+    "en_name": "Chivalmya",
+    "aliases": [
+      "Chivalmya"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "整弓の騎士 サヴァルフ": {
+    "canonical_key": "整弓の騎士 サヴァルフ",
+    "code": "D-SS05/051",
+    "print_codes": [
+      "D-SS05/051",
+      "D-SS10/013",
+      "DZ-SS16/061",
+      "DZ-SS22"
+    ],
+    "jp_name": "整弓の騎士 サヴァルフ",
+    "en_name": "Straight Arrow Knight, Savalf",
+    "aliases": [
+      "Straight Arrow Knight, Savalf"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "しゃるがおん": {
+    "canonical_key": "しゃるがおん",
+    "code": "D-SS05/053",
+    "print_codes": [
+      "D-SS05/053",
+      "D-SS10/014",
+      "DZ-SS16/063",
+      "DZ-SS22"
+    ],
+    "jp_name": "しゃるがおん",
+    "en_name": "Shargaon",
+    "aliases": [
+      "Shargaon"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Front)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "front_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Front Trigger]: All of your front row units get [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "悠音の運び手 アラウヌス": {
+    "canonical_key": "悠音の運び手 アラウヌス",
+    "code": "DZ-SD04/017",
+    "print_codes": [
+      "DZ-SD04/017",
+      "DZ-SS22/268"
+    ],
+    "jp_name": "悠音の運び手 アラウヌス",
+    "en_name": "Bringer of Distant Sounds, Araunus",
+    "aliases": [
+      "Bringer of Distant Sounds, Araunus"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Sylph",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Heal Trigger]: Choose one of your units, and it gets [Power]+10000 until end of turn. Then, if your damage zone has the same or more cards as your opponent's, heal 1 damage."
+    ],
+    "ruling_note": null
+  },
+  "幸運の運び手 エポナ": {
+    "canonical_key": "幸運の運び手 エポナ",
+    "code": "DZ-SS14/014",
+    "print_codes": [
+      "DZ-SS14/014"
+    ],
+    "jp_name": "幸運の運び手 エポナ",
+    "en_name": "Bringer of Good Luck, Epona",
+    "aliases": [
+      "Bringer of Good Luck, Epona"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Sylph",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "ふろうがる": {
+    "canonical_key": "ふろうがる",
+    "code": "DZ-SS14/015",
+    "print_codes": [
+      "DZ-SS14/015"
+    ],
+    "jp_name": "ふろうがる",
+    "en_name": "Flogal",
+    "aliases": [
+      "Flogal"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Critical)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "High Beast",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "critical_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Critical Trigger]: Choose one of your units, and it gets [Critical]+1 until end of turn. Choose one of your units, and it gets [Power]+10000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "世界樹の巫女 エレイン": {
+    "canonical_key": "世界樹の巫女 エレイン",
+    "code": "DZ-SS14/017",
+    "print_codes": [
+      "DZ-SS14/017"
+    ],
+    "jp_name": "世界樹の巫女 エレイン",
+    "en_name": "Yggdrasil Maiden, Elaine",
+    "aliases": [
+      "Yggdrasil Maiden, Elaine"
+    ],
+    "grade": 0,
+    "type": "Trigger Unit (Heal)",
+    "category": "triggers",
+    "clan_nation": "Keter Sanctuary / Royal Paladin",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": "Elf",
+    "power": 5000,
+    "shield": 15000,
+    "critical": 1,
+    "tags": [
+      "heal_trigger",
+      "trigger"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[Heal Trigger]: Choose one of your units, and it gets [Power]+10000 until end of turn. Then, if your damage zone has the same or more cards as your opponent's, heal 1 damage."
+    ],
+    "ruling_note": null
+  }
+}

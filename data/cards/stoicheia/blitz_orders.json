@@ -1,0 +1,31 @@
+{
+  "蟲の掟": {
+    "canonical_key": "蟲の掟",
+    "code": "DZ-BT15/SR40",
+    "print_codes": [
+      "DZ-BT15/SR40"
+    ],
+    "jp_name": "蟲の掟",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Blitz Order",
+    "category": "blitz_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[CONT]: '蟲の掟' dapat dimasukkan hingga 2 lembar ke deck. Jika grade vanguard milikmu lebih rendah dari lawan, abaikan batasan grade kartu ini untuk memainkannya. Singkirkan kartu ini, pilih 1 unit yang sedang diserang, unit tersebut mendapat Power +15000 hingga akhir battle. Jika lawan melakukan persona ride giliran ini, tambah Power +5000 lagi."
+    ],
+    "ruling_note": null
+  }
+}

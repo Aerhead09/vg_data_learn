@@ -1,0 +1,34 @@
+{
+  "Token: Gate of the Moon": {
+    "canonical_key": "Token: Gate of the Moon",
+    "code": "DZ-BT17/T01",
+    "print_codes": [
+      "DZ-BT17/T01"
+    ],
+    "jp_name": "月の門 (トークン)",
+    "en_name": "Token: Gate of the Moon",
+    "aliases": [],
+    "grade": 3,
+    "type": "Token Set Order",
+    "category": "set_orders",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "set_order",
+      "token"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[CONT](Order Zone): Kamu hanya dapat melakukan Ride pada 'Miracle of the Moon, Rezael Veritas'.",
+      "[ACT](Order Zone)[1/Turn]: COST [Soul-Blast (2) ATAU Energy-Blast (3)], cari dari deck-mu hingga 1 kartu dengan 'Phantasm True Beast (幻真獣)' pada namanya, panggil ke (RC), lalu kocok deck.",
+      "[CONT](Order Zone): Selama giliranmu, semua Rear-Guard dengan 'Phantasm True Beast (幻真獣)' pada namanya yang dipanggil pada giliran ini oleh kemampuan kartumu mendapat Power +5000."
+    ],
+    "ruling_note": null
+  }
+}

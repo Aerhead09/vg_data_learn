@@ -1,0 +1,29 @@
+{
+  "triple_drive_vs_drive_plus_one": {
+    "title": "Perbedaan Formal 'Triple Drive' vs 'Drive +1' & Aturan Interaksi 'Elementaria Sanctitude'",
+    "summary": "Drive +1 (modifikasi jumlah drive check) BUKANLAH kemampuan/keyword icon 'Triple Drive'. Elementaria Sanctitude TIDAK bisa dimainkan gratis saat diserang unit dengan Drive +1 kecuali unit itu memiliki icon/keyword 'Triple Drive' atau ada Crest di circle lawan.",
+    "keyword_triple_drive": {
+      "definition": "Icon / keyword ability khusus 'トリプルドライブ' (Triple Drive) yang tercetak pada kartu (misal G-Unit Grade 4 seperti Gablade, Aerial Altmile). Unit dengan icon ini secara inherent memiliki status Triple Drive.",
+      "elementaria_cost_bypass": true,
+      "explanation": "Memenuhi syarat pembebasan biaya Elementaria Sanctitude (COST buang 1 kartu dari tangan menjadi GRATIS / 0 discard)."
+    },
+    "drive_plus_one": {
+      "definition": "Efek teks kartu yang menambahkan jumlah drive check ('ドライブ＋１'). Contoh: King of Knights, Alfred (DZ-SS14/001) yang memiliki Twin Drive lalu mendapat efek 'Drive +1' saat memiliki 3+ Rear-Guard sehingga melakukan 3 kali drive check.",
+      "elementaria_cost_bypass": false,
+      "explanation": "TIDAK memberikan unit icon/keyword ability 'Triple Drive'. Maka TIDAK memenuhi syarat pembebasan biaya Elementaria Sanctitude. Defending player TETAP WAJIB MEMBAYAR COST [Buang 1 kartu dari tangan] untuk memainkan Elementaria Sanctitude!"
+    },
+    "crest_condition": {
+      "definition": "Klausul alternatif Elementaria Sanctitude: '相手のサークルにクレストがあるなら' (Jika terdapat Crest di circle lawan).",
+      "explanation": "Jika lawan memiliki Crest di circle (seperti pemain Stride Altmile yang memiliki Stride Crest), Elementaria Sanctitude BISA dimainkan gratis oleh lawan Altmile (Aichi). Namun deck Alfred / Aichi Icon TIDAK memiliki Crest di circle, sehingga pemain Altmile tidak bisa menggunakan klausul Crest ini saat diserang Alfred."
+    },
+    "matchup_scenarios": {
+      "altmile_defending_vs_alfred": "Alfred menyerang dengan 3 Drive (Twin Drive + 1): Alfred BUKAN unit dengan keyword Triple Drive & Aichi TIDAK memiliki Crest di circle. Maka jika pemain Altmile memainkan Elementaria Sanctitude, BIAYA BUANG 1 KARTU DARI TANGAN TETAP WAJIB DIBAYAR (TIDAK GRATIS)!",
+      "aichi_defending_vs_g4_altmile": "G4 Aerial Altmile / Gablade menyerang: Unit G4 memiliki keyword Triple Drive tercetak & Altmile memiliki Stride Crest di circle. Maka jika pemain Aichi memainkan Elementaria Sanctitude, BIAYA BUANG 1 KARTU MENJADI GRATIS (0 DISCARD)!"
+    },
+    "official_cr_reference": "Bushiroad Cardfight!! Vanguard Comprehensive Rules: Section 3.12 (Icon Abilities: Twin Drive, Triple Drive) & Section 10.33 (Drive Check Modifiers vs Ability Keywords)."
+  },
+  "elementaria_two_versions": {
+    "title": "Dua Versi Resmi Elementaria Sanctitude (Triple Drive Ver. D-SS02 vs Crest Ver. DZ-SS01/Re41)",
+    "summary": "Versi 1 (D-SS02/001) mensyaratkan VG sendiri Grade 3 atau kurang dan gratis melawan VG lawan ber-icon Triple Drive (dipakai oleh Altmile). Versi 2 (DZ-SS01/Re41) mensyaratkan Crest Zone sendiri tidak memiliki kartu selain Energy Generator (bisa dipakai saat VG Grade 4 Rezael Veritas!) dan gratis melawan lawan yang memiliki Crest selain Energy Generator (dipakai oleh Rezael Veritas)."
+  }
+}

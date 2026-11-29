@@ -1,0 +1,63 @@
+{
+  "プラナプリベント・ドラゴン": {
+    "canonical_key": "プラナプリベント・ドラゴン",
+    "code": "D-BT01/052",
+    "print_codes": [
+      "D-BT01/052"
+    ],
+    "jp_name": "プラナプリベント・ドラゴン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[CONT]: Sentinel. When placed on GC, COST[discard 1], 1 unit cannot be hit. If hand <= 1, no discard needed."
+    ],
+    "ruling_note": null
+  },
+  "竜巻のジン": {
+    "canonical_key": "竜巻のジン",
+    "code": "DZ-SS03/011R",
+    "print_codes": [
+      "DZ-SS03/011R"
+    ],
+    "jp_name": "竜巻のジン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "sentinel"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[CONT]: Sentinel.",
+      "[AUTO]: Saat unit ini ditaruh di (GC), COST[discard 1 kartu dari tangan], pilih 1 unit milikmu yang sedang diserang, dan unit tersebut tidak bisa terkena hit dalam battle tersebut."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "G3 Nebula Knight Order (Path)": {
+    "canonical_key": "G3 Nebula Knight Order (Path)",
+    "code": "D-BT08",
+    "print_codes": [
+      "D-BT08",
+      "D-PR/1247"
+    ],
+    "jp_name": "星海より手繰る星霧騎士の道",
+    "en_name": "Nebula Knight Order",
+    "aliases": [
+      "Nebula Knight Order",
+      "星海より手繰る星霧騎士の道"
+    ],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Keter Sanctuary",
+    "nation": [
+      "Keter Sanctuary"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[CONT](Drop): Kartu ini dapat dimainkan dari Drop Zone! Jika dimainkan dari Drop Zone, Bind kartu ini setelah efeknya selesai.",
+      "[Efek Order]: Lihat 7 kartu teratas deck-mu, pilih hingga 1 kartu unit dengan Grade kurang dari atau sama dengan Grade Vanguard-mu dari antaranya, panggil ke (RC), lalu kocok deck."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "G1 Elementaria Sanctitude (PG)": {
+    "canonical_key": "G1 Elementaria Sanctitude (PG)",
+    "code": "D-SS02/001",
+    "print_codes": [
+      "D-SS02/001",
+      "DZ-SS01/Re41",
+      "DZ-SS12/019",
+      "D-PR/264",
+      "DZ-SS13/019"
+    ],
+    "jp_name": "四精織り成す清浄の盾",
+    "en_name": "Elementaria Sanctitude",
+    "aliases": [
+      "Elementaria Sanctitude",
+      "G1 Elementaria Sanctitude (Crest Ver.)",
+      "四精織り成す清浄の盾"
+    ],
+    "grade": 1,
+    "type": "Blitz Order (Sentinel)",
+    "category": "sentinels",
+    "clan_nation": "Cray Elemental",
+    "nation": [
+      "Generic"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "blitz_order",
+      "sentinel"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[CONT]: Kamu hanya boleh memasukkan total maksimal 1 kartu bernama 'Elementaria Sanctitude' di dalam deck.",
+      "[SYARAT MAIN - Triple Drive Ver. (D-SS02/001)]: Jika Vanguard-mu adalah Grade 3 atau kurang, COST [Buang 1 kartu dari tanganmu] untuk memainkan kartu ini. Gratis (0 Discard) jika Vanguard lawan memiliki icon/keyword 「Triple Drive」(トリプルドライブ).",
+      "[SYARAT MAIN - Crest Ver. (DZ-SS01/Re41 / DZ-SS12/019)]: Jika di Crest Zone-mu tidak ada kartu selain 'Energy Generator', COST [Buang 1 kartu dari tanganmu] untuk memainkan kartu ini. Gratis (0 Discard) jika di Crest Zone lawan terdapat kartu selain 'Energy Generator'.",
+      "[EFEK]: Pilih 1 unitmu yang sedang diserang, dan selama pertempuran itu unit tersebut tidak bisa terkena hit. Jika kartu ini dimainkan tanpa membayar biaya karena efek kartu ini, atau dimainkan dari selain tangan, keluarkan (Remove) kartu ini pada akhir pertempuran."
+    ],
+    "ruling_note": "Unified entry untuk dua versi resmi Elementaria Sanctitude: Versi 1 (D-SS02/001 Triple Drive Ver., syarat VG G3 ke bawah & gratis vs Triple Drive icon) dan Versi 2 (DZ-SS01/Re41 / DZ-SS12/019 Crest Ver., syarat tanpa Crest selain Energy Generator & gratis vs lawan ber-Crest selain Energy Generator). Engine mempertahankan perilaku spesifik tiap alias saat dimainkan."
+  }
+}

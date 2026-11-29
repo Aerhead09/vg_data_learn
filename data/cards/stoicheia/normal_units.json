@@ -1,0 +1,601 @@
+{
+  "赫月の大魔法師 ゼーリス “幻創”": {
+    "canonical_key": "赫月の大魔法師 ゼーリス “幻創”",
+    "code": "DZ-BT17/015",
+    "print_codes": [
+      "DZ-BT17/015"
+    ],
+    "jp_name": "赫月の大魔法師 ゼーリス “幻創”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(en+jp)",
+    "effects": [
+      "[Fantome Skill] - [ACT](VC)[1/Turn]: COST[EB3 & put a Crimson Moon card from bind zone on RC without Crimson Moon marker face up as Crimson Moon marker], this unit gets Power +5000. If opponent VG G3+, drive +1.",
+      "Divine Skill - [ACT](VC): COST[SB1 containing 赫月の大魔法師 ゼーリス “幻創”], call up to 5 G3+ Mirage units with different names from drop to RC.",
+      "[AUTO](VC): At end of battle it attacked, COST[CB1], Stand all G3 Mirage units on RC with Crimson Moon marker."
+    ],
+    "ruling_note": null
+  },
+  "稀代の魔法師 ゼーリス": {
+    "canonical_key": "稀代の魔法師 ゼーリス",
+    "code": "DZ-BT14/110",
+    "print_codes": [
+      "DZ-BT14/110"
+    ],
+    "jp_name": "稀代の魔法師 ゼーリス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When rode upon by G3 Zerith, search deck or face-up damage zone for 1 Great Magic or Crimson Moon card, put to drop, shuffle. If from damage, put top deck to damage. Gain 'You can play orders twice this turn' until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "見習い魔法師 ゼーリス": {
+    "canonical_key": "見習い魔法師 ゼーリス",
+    "code": "DZ-BT14/112",
+    "print_codes": [
+      "DZ-BT14/112"
+    ],
+    "jp_name": "見習い魔法師 ゼーリス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(en+jp)",
+    "effects": [
+      "[AUTO]: When rode upon 未来の魔法師 ゼーリス, COST[SB1], search deck or hand for up to 3 different named Magic cards, put into order zone. If searched deck, shuffle. If put from hand, draw 1."
+    ],
+    "ruling_note": null
+  },
+  "未来の魔法師 ゼーリス": {
+    "canonical_key": "未来の魔法師 ゼーリス",
+    "code": "DZ-BT14/113",
+    "print_codes": [
+      "DZ-BT14/113"
+    ],
+    "jp_name": "未来の魔法師 ゼーリス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When rode upon, if going second, draw 1 card."
+    ],
+    "ruling_note": null
+  },
+  "征標艦隊提督 ヴェルストラ “幻影”": {
+    "canonical_key": "征標艦隊提督 ヴェルストラ “幻影”",
+    "code": "DZ-BT16/015",
+    "print_codes": [
+      "DZ-BT16/015"
+    ],
+    "jp_name": "征標艦隊提督 ヴェルストラ “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "G3 Mirage toolbox unit. Treated as Stoicheia."
+    ],
+    "ruling_note": null
+  },
+  "泡沫の大魔法師 ゼーリス “幻影”": {
+    "canonical_key": "泡沫の大魔法師 ゼーリス “幻影”",
+    "code": "DZ-BT14/016",
+    "print_codes": [
+      "DZ-BT14/016"
+    ],
+    "jp_name": "泡沫の大魔法師 ゼーリス “幻影”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "short",
+    "effects": [
+      "G3 Mirage toolbox unit. Treated as Stoicheia."
+    ],
+    "ruling_note": null
+  },
+  "追憶の妖精 エィネルク": {
+    "canonical_key": "追憶の妖精 エィネルク",
+    "code": "DZ-BT17/016",
+    "print_codes": [
+      "DZ-BT17/016"
+    ],
+    "jp_name": "追憶の妖精 エィネルク",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When discarded from hand during your turn, look at top 7 cards of deck, add up to 1 G3 Mirage or Great Magic card to hand, shuffle."
+    ],
+    "ruling_note": null
+  },
+  "湖心の学匠 フォンタイン": {
+    "canonical_key": "湖心の学匠 フォンタイン",
+    "code": "DZ-BT14/018",
+    "print_codes": [
+      "DZ-BT14/018"
+    ],
+    "jp_name": "湖心の学匠 フォンタイン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When placed on RC, if VG has Zerith, COST[CB1], look at top X (X = Mirage count) cards, add 1 to hand, put up to 1 Mirage or Normal Order to drop, shuffle.",
+      "[AUTO](Front RC): When G3+ Mirage attacks, if VG is G3+ Zerith, Power +5000 until end of turn."
+    ],
+    "ruling_note": null
+  },
+  "ジェニュインセパル ネクスロト": {
+    "canonical_key": "ジェニュインセパル ネクスロト",
+    "code": "DZ-BT16/039",
+    "print_codes": [
+      "DZ-BT16/039"
+    ],
+    "jp_name": "ジェニュインセパル ネクスロト",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "en",
+    "effects": [
+      "[AUTO]: When placed on RC from deck or hand, if VG has Mirage and haven't used this skill this turn: look at top 5, add up to 1 G3+ non-Regalis Piece, shuffle.",
+      "[CONT](RC): If VG has Mirage, gains Intercept and can intercept from back row.",
+      "[AUTO](GC): If opp VG G3+, COST[SB1], Shield +5000."
+    ],
+    "ruling_note": null
+  },
+  "エスタシオン": {
+    "canonical_key": "エスタシオン",
+    "code": "DZ-SS08/004",
+    "print_codes": [
+      "DZ-SS08/004"
+    ],
+    "jp_name": "エスタシオン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 0,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 6000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "starter"
+    ],
+    "effects_lang": "mixed(id+en)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride, jika kamu jalan kedua (Going Second), Draw 1 kartu."
+    ],
+    "ruling_note": null
+  },
+  "乱舞の伝説・エスタシオン": {
+    "canonical_key": "乱舞の伝説・エスタシオン",
+    "code": "DZ-SS08/003",
+    "print_codes": [
+      "DZ-SS08/003"
+    ],
+    "jp_name": "乱舞の伝説・エスタシオン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g1"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh '羅上の伝説・エスタシオン', COST[SB1 kartu 'エスタシオン' & perlihatkan Grade 3 'エスタシオン' dari ride deck], panggil 1 '舞羅主疾・トークン' (Blast Token) ke RC belakang tengah (BC)."
+    ],
+    "ruling_note": null
+  },
+  "羅上の伝説・エスタシオン": {
+    "canonical_key": "羅上の伝説・エスタシオン",
+    "code": "DZ-SS08/002",
+    "print_codes": [
+      "DZ-SS08/002"
+    ],
+    "jp_name": "羅上の伝説・エスタシオン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "rideline_g2"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat unit ini di-ride oleh Grade 3 dengan 'エスタシオン', cari hingga 1 kartu '翆嶺の群英・舞羅主疾' dari deck milikmu, perlihatkan dan masukkan ke tangan, lalu kocok deck."
+    ],
+    "ruling_note": null
+  },
+  "疾駆の伝説・エスタシオン": {
+    "canonical_key": "疾駆の伝説・エスタシオン",
+    "code": "DZ-SS08/001",
+    "print_codes": [
+      "DZ-SS08/001"
+    ],
+    "jp_name": "疾駆の伝説・エスタシオン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "vanguard"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[ACT](VC)[1/Turn]: Jika kamu memiliki '舞羅主疾・トークン', saat Plant Token muncul di (RC) oleh efek ini, ia ditaruh menghadap ke atas sebagai Plant Gauge di bawah Blast Token milikmu. COST[CB1], panggil hingga 1 Plant Token ke (RC), lihat 3 kartu teratas deck (5 kartu jika Plant Gauge 6+), pilih 1 kartu ke tangan, dan kocok deck.",
+      "[AUTO](VC): Saat unit ini menyerang, COST[buang 2 Plant Gauge dari Blast Token], pilih hingga 1 kartu <舞羅主疾> dari deck atau drop milikmu, panggil ke (RC), dan jika mencari dari deck, kocok deck."
+    ],
+    "ruling_note": null
+  },
+  "主峰の伝説・エスタシオン “華馳弩樹”": {
+    "canonical_key": "主峰の伝説・エスタシオン “華馳弩樹”",
+    "code": "DZ-BT16/014",
+    "print_codes": [
+      "DZ-BT16/014"
+    ],
+    "jp_name": "主峰の伝説・エスタシオン “華馳弩樹”",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 13000,
+    "shield": 0,
+    "critical": 1,
+    "tags": [
+      "normal_unit",
+      "vanguard"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat muncul di (VC) dengan me-ride Grade 3 bernama 'エスタシオン', pilih 1 '疾駆の伝説・エスタシオン' dari soul atau drop milikmu, dan selama fight ini unit ini mendapatkan semua kemampuannya. Jika Persona Ride belum aktif dari ride tersebut, aktifkan Persona Ride.",
+      "[ACT](VC)[1/Turn]: Jika kamu memiliki '舞羅主疾・トークン', saat Plant Token muncul di (RC), kamu dapat menaruhnya sebagai Plant Gauge. COST[SB1 kartu 'エスタシオン'], pilih 1 kartu dari drop: jika <舞羅主疾>, panggil ke (RC); jika Normal Order, kamu dapat memainkannya tanpa membayar biaya.",
+      "[AUTO](VC): Pada awal Battle Phase, pilih 'Offense Mode' (Selama giliranmu, semua unit di front row mendapat Power +5000) atau 'Defense Mode' (Selama giliran lawan, semua unit di front row mendapat Power +5000) hingga akhir giliran lawan berikutnya."
+    ],
+    "ruling_note": null
+  },
+  "夏汪のルヴァルグロス": {
+    "canonical_key": "夏汪のルヴァルグロス",
+    "code": "DZ-BT12/038",
+    "print_codes": [
+      "DZ-BT12/038"
+    ],
+    "jp_name": "夏汪のルヴァルグロス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+en+jp)",
+    "effects": [
+      "[AUTO](RC): Saat unit ini menyerang vanguard, jika vanguard milikmu Grade 3+ dengan 'エスタシオン', unit ini mendapat Power +5000 hingga akhir battle. Pada akhir battle tersebut, retire unit ini dan Draw 1 kartu.",
+      "[AUTO]: Saat unit ini ditaruh di (GC), jika kamu memiliki '舞羅主疾・トークン', pilih 1 rear-guard lawan, dan base power unit tersebut menjadi 5000 hingga akhir giliran."
+    ],
+    "ruling_note": null
+  },
+  "秋暁のグラノリンド": {
+    "canonical_key": "秋暁のグラノリンド",
+    "code": "DZ-SS08/008",
+    "print_codes": [
+      "DZ-SS08/008"
+    ],
+    "jp_name": "秋暁のグラノリンド",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO][Drop]: Selama main phase-mu, saat Plant Gauge ditaruh, jika vanguard milikmu memiliki 'エスタシオン', COST[CB1], panggil kartu ini ke (RC).",
+      "[AUTO]: Saat unit ini muncul di (RC), jika vanguard milikmu memiliki 'エスタシオン', COST[EB3], panggil 1 Plant Token ke (RC)."
+    ],
+    "ruling_note": null
+  },
+  "夏烈のイグナシオ": {
+    "canonical_key": "夏烈のイグナシオ",
+    "code": "DZ-SS08/007",
+    "print_codes": [
+      "DZ-SS08/007"
+    ],
+    "jp_name": "夏烈のイグナシオ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO](RC): Saat unit ini dipanggil ke (RC) oleh kemampuan kartu, jika kamu memiliki 3+ Plant Gauge, pilih 1 rear-guard lawan, dan hingga akhir giliran lawan berikutnya unit tersebut tidak bisa intercept dan tidak bisa Stand di stand phase.",
+      "[CONT](RC/GC): Jika vanguard milikmu memiliki 'エスタシオン' dan kamu memiliki '舞羅主疾・トークン', unit ini mendapat Power +5000 dan Shield +5000."
+    ],
+    "ruling_note": null
+  },
+  "相思の乙女 パンセ": {
+    "canonical_key": "相思の乙女 パンセ",
+    "code": "DZ-SS11/005",
+    "print_codes": [
+      "DZ-SS11/005"
+    ],
+    "jp_name": "相思の乙女 パンセ",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 10000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "id",
+    "effects": [
+      "[AUTO](RC): Saat unit ini menyerang, jika vanguard lawan Grade 3+, unit ini mendapat Power +5000 hingga akhir battle. Lalu jika drop milikmu memiliki 10+ kartu, ia mendapat tambahan Power +5000 lagi."
+    ],
+    "ruling_note": null
+  },
+  "春歓のフレデュール": {
+    "canonical_key": "春歓のフレデュール",
+    "code": "DZ-BT12/016",
+    "print_codes": [
+      "DZ-BT12/016"
+    ],
+    "jp_name": "春歓のフレデュール",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[AUTO]: Saat kartu ini di-discard dari tangan pada ride phase, jika vanguard memiliki 'エスタシオン', panggil hingga 1 Plant Token ke (RC).",
+      "[ACT][Drop]: Jika vanguard milikmu Grade 3+ dengan 'エスタシオン', COST[bind kartu ini], panggil hingga 2 Plant Token ke (RC). Kamu tidak bisa mengaktifkan efek bind Fredule dari drop lagi pada giliran ini.",
+      "[AUTO](RC): Saat vanguard Grade 3+ 'エスタシオン' milikmu diserang, COST[bind kartu ini], vanguard milikmu mendapat Power +10000 hingga akhir battle."
+    ],
+    "ruling_note": null
+  },
+  "錦秋のフォルリーバス": {
+    "canonical_key": "錦秋のフォルリーバス",
+    "code": "DZ-BT16/065",
+    "print_codes": [
+      "DZ-BT16/065"
+    ],
+    "jp_name": "錦秋のフォルリーバス",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Unit",
+    "category": "normal_units",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 8000,
+    "shield": 5000,
+    "critical": 1,
+    "tags": [
+      "normal_unit"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "[CONT]: Jika vanguard memiliki 'エスタシオン', unit ini mendapat: [AUTO]: Saat muncul di (RC), panggil hingga 1 Plant Token ke (RC); [AUTO](RC): Pada akhir battle unit ini melakukan boost, jika vanguard Grade 3+, COST[retire 2 rear-guard di kolom yang sama], panggil hingga 1 Plant Token ke RC barisan belakang yang kosong."
+    ],
+    "ruling_note": null
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "赫月の極大魔法 レインダルト・ガルヴァトン": {
+    "canonical_key": "赫月の極大魔法 レインダルト・ガルヴァトン",
+    "code": "DZ-BT17/066",
+    "print_codes": [
+      "DZ-BT17/066"
+    ],
+    "jp_name": "赫月の極大魔法 レインダルト・ガルヴァトン",
+    "en_name": null,
+    "aliases": [],
+    "grade": 3,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "jp",
+    "effects": [
+      "Play from drop if VG is 赫月の大魔法師 ゼーリス “幻創” with COST[SB1]! Bind this card, search deck for 1 G3 Mirage, call to RC, shuffle.",
+      "[CONT]: Cannot be bound other than by this card's abilities.",
+      "[ACT](Drop): If order zone lacks 泡沫結界・幻影侵蝕, COST[bind this card], put 泡沫結界・幻影侵蝕 token to order zone.",
+      "[ACT](Damage): COST[put this card to drop], put top deck to damage."
+    ],
+    "ruling_note": null
+  },
+  "翆嶺の群英・舞羅主疾": {
+    "canonical_key": "翆嶺の群英・舞羅主疾",
+    "code": "DZ-SS08/018",
+    "print_codes": [
+      "DZ-SS08/018"
+    ],
+    "jp_name": "翆嶺の群英・舞羅主疾",
+    "en_name": null,
+    "aliases": [],
+    "grade": 2,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "COST[SB1], jika vanguard memiliki 'エスタシオン', taruh kartu ini sebagai Plant Gauge di bawah Blast Token, lihat 5 kartu teratas deck, panggil hingga 1 unit dengan grade <= grade vanguard ke (RC), lalu kocok deck. Jika tidak ada yang dipanggil, kamu dapat memanggil 1 Plant Token ke (RC)."
+    ],
+    "ruling_note": null
+  },
+  "厳嶺の俊英・御芽我舞羅主疾": {
+    "canonical_key": "厳嶺の俊英・御芽我舞羅主疾",
+    "code": "DZ-BT16/041",
+    "print_codes": [
+      "DZ-BT16/041"
+    ],
+    "jp_name": "厳嶺の俊英・御芽我舞羅主疾",
+    "en_name": null,
+    "aliases": [],
+    "grade": 1,
+    "type": "Normal Order",
+    "category": "normal_orders",
+    "clan_nation": "Stoicheia",
+    "nation": [
+      "Stoicheia"
+    ],
+    "race": null,
+    "power": 0,
+    "shield": 0,
+    "critical": 0,
+    "tags": [
+      "normal_order"
+    ],
+    "effects_lang": "mixed(id+jp)",
+    "effects": [
+      "Dapat dimainkan jika vanguard memiliki 'エスタシオン'! Taruh kartu ini ke soul atau sebagai Plant Gauge di bawah Blast Token. Pilih 1: Panggil hingga 2 Plant Token ke (RC); ATAU jika vanguard Grade 2+, panggil 1 kartu <舞羅主疾> Grade 2 atau kurang dari drop ke (RC)."
+    ],
+    "ruling_note": null
+  }
+}

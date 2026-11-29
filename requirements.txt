@@ -1,0 +1,5 @@
+# Core runtime dependencies (simulation engine & GA rely on Python stdlib)
+openpyxl>=3.1.0
+
+# Optional test runner (standard library unittest works out of the box)
+pytest>=8.0.0
