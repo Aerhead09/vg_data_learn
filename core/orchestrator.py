@@ -6,10 +6,11 @@ Guard Step execution while delegating all deck-specific decisions to modular
 policies in the `heuristics/` package.
 """
 
-from typing import Any, List, Optional, Tuple, Dict
+from typing import Any, List, Optional, Sequence, Tuple, Dict
 from core.models import CardInstance, UnitState, CardTelemetry, PlayerState
 from core.engine import VanguardGameEngine
 from heuristics import BaseDeckPolicy, create_deck_policy
+from heuristics.universal_guard import BlitzOrderCandidate, GuardPlan
 
 class HeuristicPolicyEngine:
 
@@ -28,6 +29,8 @@ class HeuristicPolicyEngine:
         }
 
         self._vg_grade_at_turn_start: int = 0
+        self._current_battle_slot: Optional[str] = None
+        self._current_battle_has_booster: bool = False
 
 
 
@@ -109,6 +112,10 @@ class HeuristicPolicyEngine:
                     self,
                     p,
                     rollouts_per_action=getattr(pol, "shallow_search_rollouts", 2),
+                    min_iterations=getattr(pol, "shallow_search_min_iterations", 8),
+                    max_iterations=getattr(pol, "shallow_search_max_iterations", 16),
+                    exploration_c=getattr(pol, "shallow_search_exploration_c", 0.7),
+                    lookahead_turns=getattr(pol, "shallow_search_lookahead_turns", 0),
                 )
                 if best_act is None or best_act.kind == "END_BATTLE":
                     break
@@ -161,6 +168,8 @@ class HeuristicPolicyEngine:
 
         self.game.current_battle_defender = defender_p.vc
         self.game.current_battle_attacker = attacker_unit
+        self._current_battle_slot = slot
+        self._current_battle_has_booster = False
 
 
 
@@ -197,6 +206,7 @@ class HeuristicPolicyEngine:
             booster_unit = back_cand
 
             booster_unit.rested = True
+            self._current_battle_has_booster = True
 
 
 
@@ -258,7 +268,21 @@ class HeuristicPolicyEngine:
 
         )
 
+        self._finish_battle_after_guard(
+            attacker_p, defender_p, attacker_unit, booster_unit, back_slot, is_pged
+        )
 
+    def _finish_battle_after_guard(
+        self,
+        attacker_p: PlayerState,
+        defender_p: PlayerState,
+        attacker_unit: UnitState,
+        booster_unit: Optional[UnitState],
+        back_slot: str,
+        is_pged: bool,
+    ) -> None:
+        """Executes Drive Step (10.6), Damage Step (10.7), and Close Step (10.8)."""
+        atk_pol = self.policy_for(attacker_p)
 
         # ---------------------------------------------------------------------
 
@@ -369,6 +393,8 @@ class HeuristicPolicyEngine:
 
         self.game.current_battle_defender = None
         self.game.current_battle_attacker = None
+        self._current_battle_slot = None
+        self._current_battle_has_booster = False
 
 
 
@@ -1122,25 +1148,51 @@ class HeuristicPolicyEngine:
 
         return avail_intercepts, avail_hand_guards
 
-    def _estimate_blitz_order_shield(
+    def _find_wings_of_bond_bind_target(
+        self,
+        defender_p: PlayerState,
+    ) -> Optional[Tuple[str, CardInstance]]:
+        """Finds a VG-named card in Soul (preferred) or Drop for Wings of Bond's +25k bonus."""
+        vg_name_sub = (
+            "Chronojet"
+            if defender_p.vg_has_name("Chronojet")
+            else (defender_p.vc.card.name if defender_p.vc else "")
+        )
+        if not vg_name_sub:
+            return None
+        for sc in defender_p.soul:
+            if vg_name_sub in sc.name or "クロノジェット" in sc.name:
+                return ("soul", sc)
+        for dc in defender_p.drop:
+            if vg_name_sub in dc.name or "クロノジェット" in dc.name:
+                return ("drop", dc)
+        return None
+
+    def _collect_legal_blitz_candidates(
         self,
         attacker_p: PlayerState,
         defender_p: PlayerState,
         attacker_unit: UnitState,
-    ) -> Tuple[int, float]:
-        """Estimates best available non-sentinel Blitz Order shield and its sacrifice cost."""
+    ) -> List[BlitzOrderCandidate]:
+        """Enumerates all CR-legal non-Sentinel Blitz Order candidates in hand for exact DP."""
         if defender_p.orders_played_this_turn >= defender_p.order_limit_this_turn:
-            return 0, 0.85
+            return []
 
-        best_sh = 0
-        best_cost = 0.85
+        candidates: List[BlitzOrderCandidate] = []
+        opp_other_crests = [cr for cr in attacker_p.crest_zone if cr != "Energy Generator"]
+        tk_boost = 10000 + (5000 if opp_other_crests else 0)
 
-        tickets = [c for c in defender_p.hand if c.name == "Ticket: Persona Shield"]
-        if tickets:
-            opp_other_crests = [cr for cr in attacker_p.crest_zone if cr != "Energy Generator"]
-            tk_boost = 10000 + (5000 if opp_other_crests else 0)
-            best_sh = tk_boost
-            best_cost = 0.45
+        for tk in [c for c in defender_p.hand if c.name == "Ticket: Persona Shield"]:
+            candidates.append(
+                BlitzOrderCandidate(
+                    kind="ticket",
+                    card=tk,
+                    shield=tk_boost,
+                    cost=0.45,
+                    uses_regalis=False,
+                    raises_order_limit_to_two=True,
+                )
+            )
 
         if not defender_p.only_persona_shield_order:
             if defender_p.vg_grade() >= 2 or defender_p.vg_grade() < attacker_p.vg_grade():
@@ -1151,104 +1203,136 @@ class HeuristicPolicyEngine:
                     or "Mystery Creepy Artillery" in c.name or "アーティラリー" in c.name
                     or "I Won What I Wanted!" in c.name
                 ]
-                if oriflammes:
-                    ori_boost = 15000 + (5000 if attacker_p.persona_ride_active else 0)
-                    ori_cost = 0.50 if (defender_p.going_second and not defender_p.persona_shield_ticket_added_game) else 0.78
-                    if ori_boost > best_sh:
-                        best_sh, best_cost = ori_boost, ori_cost
+                ori_boost = 15000 + (5000 if attacker_p.persona_ride_active else 0)
+                spawns_tk = bool(defender_p.going_second and not defender_p.persona_shield_ticket_added_game)
+                for ori in oriflammes:
+                    candidates.append(
+                        BlitzOrderCandidate(
+                            kind="oriflamme",
+                            card=ori,
+                            shield=ori_boost,
+                            cost=0.50 if spawns_tk else 0.78,
+                            uses_regalis=False,
+                            spawns_ticket_shield=tk_boost if spawns_tk else 0,
+                            spawns_ticket_cost=0.45,
+                            sets_only_persona_shield_order=spawns_tk,
+                        )
+                    )
 
-                stille_in_hand = [c for c in defender_p.hand if "雪舞う夜空" in c.name or "Stille Nacht" in c.name]
-                if stille_in_hand:
-                    if getattr(defender_p, "vg_hit_this_turn", False):
-                        st_boost = 30000
-                    else:
-                        st_boost = 20000 if attacker_unit.circle != "VC" else 10000
-                    if st_boost > best_sh:
-                        best_sh, best_cost = st_boost, 0.82
+                stille_in_hand = [
+                    c for c in defender_p.hand
+                    if "雪舞う夜空" in c.name or "Stille Nacht" in c.name
+                ]
+                if getattr(defender_p, "vg_hit_this_turn", False):
+                    st_boost = 30000
+                else:
+                    st_boost = 20000 if attacker_unit.circle != "VC" else 10000
+                for st in stille_in_hand:
+                    candidates.append(
+                        BlitzOrderCandidate(
+                            kind="stille_nacht",
+                            card=st,
+                            shield=st_boost,
+                            cost=0.82,
+                            uses_regalis=False,
+                        )
+                    )
 
             if not defender_p.regalis_piece_used_game and defender_p.vg_grade() >= 2:
-                twincast_in_hand = [c for c in defender_p.hand if "Twincast" in c.name or "双つに連なる守護の法陣" in c.name]
-                if twincast_in_hand and 10000 > best_sh:
-                    best_sh, best_cost = 10000, 0.72
+                twincast_in_hand = [
+                    c for c in defender_p.hand
+                    if "Twincast" in c.name or "双つに連なる守護の法陣" in c.name
+                ]
+                for tc in twincast_in_hand[:1]:
+                    candidates.append(
+                        BlitzOrderCandidate(
+                            kind="twincast",
+                            card=tc,
+                            shield=10000,
+                            cost=0.72,
+                            uses_regalis=True,
+                        )
+                    )
 
-                wings_in_hand = [c for c in defender_p.hand if "天へと導く絆の翼" in c.name or "Wings of Bond" in c.name]
+                wings_in_hand = [
+                    c for c in defender_p.hand
+                    if "天へと導く絆の翼" in c.name or "Wings of Bond" in c.name
+                ]
                 if wings_in_hand and (defender_p.face_up_damage_count >= 1 or defender_p.energy >= 3):
-                    if 15000 > best_sh:
-                        best_sh, best_cost = 15000, 0.80
+                    has_bind_target = self._find_wings_of_bond_bind_target(defender_p) is not None
+                    wing_sh = 25000 if has_bind_target else 15000
+                    # Net sacrifice accounts for EB3/CB1 + Regalis consumption offset by Draw 1
+                    wing_cost = 0.62 if defender_p.energy >= 3 else 0.78
+                    candidates.append(
+                        BlitzOrderCandidate(
+                            kind="wings_of_bond",
+                            card=wings_in_hand[0],
+                            shield=wing_sh,
+                            cost=wing_cost,
+                            uses_regalis=True,
+                        )
+                    )
 
-        return best_sh, best_cost
+        return candidates
 
-    def _play_non_sentinel_blitz_orders_for_guard(
+    def _execute_planned_blitz_orders(
         self,
         attacker_p: PlayerState,
         defender_p: PlayerState,
         attacker_unit: UnitState,
+        used_blitz: Sequence[BlitzOrderCandidate],
         cur_def_power: int,
-        needed_shield: int,
-        is_lethal: bool,
-    ) -> Tuple[int, int]:
-        """Executes Step D non-Sentinel Blitz Orders and returns updated (cur_def_power, needed_shield)."""
-        if defender_p.orders_played_this_turn >= defender_p.order_limit_this_turn or needed_shield <= 0:
-            return cur_def_power, needed_shield
+    ) -> int:
+        """Executes only the exact Blitz Order sequence chosen by the Blitz-in-DP solver."""
+        for step in used_blitz:
+            if defender_p.orders_played_this_turn >= defender_p.order_limit_this_turn:
+                break
 
-        twincast_in_hand = [c for c in defender_p.hand if "Twincast" in c.name or "双つに連なる守護の法陣" in c.name]
-        if (
-            twincast_in_hand
-            and not defender_p.regalis_piece_used_game
-            and not defender_p.only_persona_shield_order
-            and defender_p.vg_grade() >= 2
-            and (needed_shield >= 10000 or is_lethal)
-        ):
-            tc = twincast_in_hand[0]
-            defender_p.hand.remove(tc)
-            defender_p.drop.append(tc)
-            defender_p.orders_played_this_turn += 1
-            defender_p.regalis_piece_used_game = True
-            tc_boost = 10000
-            defender_p.vc.power_battle += tc_boost
-            cur_def_power += tc_boost
-            needed_shield = max(0, needed_shield - tc_boost)
-            self.game.record_stat(defender_p, tc.name, "played_as_order", 1)
-            self.game.record_stat(defender_p, tc.name, "guarded_with", 1)
-            self.game.record_stat(defender_p, tc.name, "total_shield_value", tc_boost)
-            self.game.log(
-                f"  🛡️ [{defender_p.name} Blitz Order]: Played '{tc.name}' from Hand -> VG gets +{tc_boost} Power! (Sent to Drop Zone)"
-            )
+            if step.kind == "twincast":
+                tc = step.card
+                if (
+                    tc is None
+                    or tc not in defender_p.hand
+                    or defender_p.regalis_piece_used_game
+                    or defender_p.only_persona_shield_order
+                ):
+                    continue
+                defender_p.hand.remove(tc)
+                defender_p.drop.append(tc)
+                defender_p.orders_played_this_turn += 1
+                defender_p.regalis_piece_used_game = True
+                tc_boost = 10000
+                defender_p.vc.power_battle += tc_boost
+                cur_def_power += tc_boost
+                self.game.record_stat(defender_p, tc.name, "played_as_order", 1)
+                self.game.record_stat(defender_p, tc.name, "guarded_with", 1)
+                self.game.record_stat(defender_p, tc.name, "total_shield_value", tc_boost)
+                self.game.log(
+                    f"  🛡️ [{defender_p.name} Blitz Order]: Played '{tc.name}' from Hand -> VG gets +{tc_boost} Power! (Sent to Drop Zone)"
+                )
 
-        wings_in_hand = [c for c in defender_p.hand if "天へと導く絆の翼" in c.name or "Wings of Bond" in c.name]
-        if (
-            wings_in_hand
-            and defender_p.orders_played_this_turn < defender_p.order_limit_this_turn
-            and not defender_p.regalis_piece_used_game
-            and not defender_p.only_persona_shield_order
-            and defender_p.vg_grade() >= 2
-            and (needed_shield >= 15000 or is_lethal)
-            and (defender_p.face_up_damage_count >= 1 or defender_p.energy >= 3)
-        ):
-            wing = wings_in_hand[0]
-            paid = False
-            if defender_p.energy >= 3:
-                paid = self.game.pay_eb(defender_p, 3)
-            elif defender_p.face_up_damage_count >= 1:
-                paid = self.game.pay_cb(defender_p, 1, source_card=wing.name)
-            if paid:
+            elif step.kind == "wings_of_bond":
+                wing = step.card
+                if (
+                    wing is None
+                    or wing not in defender_p.hand
+                    or defender_p.regalis_piece_used_game
+                    or defender_p.only_persona_shield_order
+                ):
+                    continue
+                paid = False
+                if defender_p.energy >= 3:
+                    paid = self.game.pay_eb(defender_p, 3)
+                elif defender_p.face_up_damage_count >= 1:
+                    paid = self.game.pay_cb(defender_p, 1, source_card=wing.name)
+                if not paid:
+                    continue
                 defender_p.hand.remove(wing)
                 defender_p.bind.append(wing)
                 defender_p.orders_played_this_turn += 1
                 defender_p.regalis_piece_used_game = True
                 self.game.draw_cards(defender_p, 1, reason="Wings of Bond Draw", source_card=wing.name)
-                vg_name_sub = "Chronojet" if defender_p.vg_has_name("Chronojet") else (defender_p.vc.card.name if defender_p.vc else "")
-                bind_target = None
-                if vg_name_sub:
-                    for sc in defender_p.soul:
-                        if vg_name_sub in sc.name or "クロノジェット" in sc.name:
-                            bind_target = ("soul", sc)
-                            break
-                    if not bind_target:
-                        for dc in defender_p.drop:
-                            if vg_name_sub in dc.name or "クロノジェット" in dc.name:
-                                bind_target = ("drop", dc)
-                                break
+                bind_target = self._find_wings_of_bond_bind_target(defender_p)
                 wing_boost = 15000
                 if bind_target:
                     loc, card_to_bind = bind_target
@@ -1261,116 +1345,105 @@ class HeuristicPolicyEngine:
                     self.game.log(f"  [Wings of Bond]: Bound '{card_to_bind.name}' from {loc} -> Power +25000!")
                 defender_p.vc.power_battle += wing_boost
                 cur_def_power += wing_boost
-                needed_shield = max(0, needed_shield - wing_boost)
                 self.game.record_stat(defender_p, wing.name, "played_as_order", 1)
                 self.game.record_stat(defender_p, wing.name, "guarded_with", 1)
                 self.game.record_stat(defender_p, wing.name, "total_shield_value", wing_boost)
                 self.game.log(f"  🛡️ [{defender_p.name} Blitz Order]: Played '{wing.name}' -> VG gets +{wing_boost} Power!")
 
-        oriflammes = [
-            c for c in defender_p.hand
-            if c.name == "G2 Forefront Oriflamme (Sworn Battle Flag)"
-            or "蟲の掟" in c.name or "祭禮" in c.name or "炎麗剣舞" in c.name
-            or "Mystery Creepy Artillery" in c.name or "アーティラリー" in c.name
-            or "I Won What I Wanted!" in c.name
-        ]
-        if (
-            oriflammes
-            and defender_p.orders_played_this_turn < defender_p.order_limit_this_turn
-            and not defender_p.only_persona_shield_order
-            and needed_shield > 0
-            and (defender_p.vg_grade() >= 2 or defender_p.vg_grade() < attacker_p.vg_grade())
-        ):
-            ori = oriflammes[0]
-            defender_p.hand.remove(ori)
-            defender_p.removed_from_fight.append(ori)
-            defender_p.orders_played_this_turn += 1
-            ori_boost = 15000 + (5000 if attacker_p.persona_ride_active else 0)
-            defender_p.vc.power_battle += ori_boost
-            cur_def_power += ori_boost
-            needed_shield = max(0, needed_shield - ori_boost)
-            self.game.record_stat(defender_p, ori.name, "guarded_with", 1)
-            self.game.record_stat(defender_p, ori.name, "total_shield_value", ori_boost)
-            self.game.log(f"  🛡️ [Blitz Order]: Played '{ori.name}' -> VG gets +{ori_boost} Power!")
-            if defender_p.going_second and not defender_p.persona_shield_ticket_added_game:
-                defender_p.persona_shield_ticket_added_game = True
-                defender_p.order_limit_this_turn += 1
-                defender_p.only_persona_shield_order = True
-                ticket = CardInstance(
-                    uid=99999,
-                    name="Ticket: Persona Shield",
-                    base_grade=0,
-                    base_power=0,
-                    base_shield=0,
-                    card_type="Blitz Order Ticket",
-                    clan_nation="Generic",
-                    is_pseudo_ticket=True,
+            elif step.kind == "oriflamme":
+                ori = step.card
+                if (
+                    ori is None
+                    or ori not in defender_p.hand
+                    or defender_p.only_persona_shield_order
+                ):
+                    continue
+                defender_p.hand.remove(ori)
+                defender_p.removed_from_fight.append(ori)
+                defender_p.orders_played_this_turn += 1
+                ori_boost = 15000 + (5000 if attacker_p.persona_ride_active else 0)
+                defender_p.vc.power_battle += ori_boost
+                cur_def_power += ori_boost
+                self.game.record_stat(defender_p, ori.name, "guarded_with", 1)
+                self.game.record_stat(defender_p, ori.name, "total_shield_value", ori_boost)
+                self.game.log(f"  🛡️ [Blitz Order]: Played '{ori.name}' -> VG gets +{ori_boost} Power!")
+                if defender_p.going_second and not defender_p.persona_shield_ticket_added_game:
+                    defender_p.persona_shield_ticket_added_game = True
+                    defender_p.order_limit_this_turn += 1
+                    defender_p.only_persona_shield_order = True
+                    ticket = CardInstance(
+                        uid=99999,
+                        name="Ticket: Persona Shield",
+                        base_grade=0,
+                        base_power=0,
+                        base_shield=0,
+                        card_type="Blitz Order Ticket",
+                        clan_nation="Generic",
+                        is_pseudo_ticket=True,
+                    )
+                    defender_p.hand.append(ticket)
+                    defender_p.drawn_set_this_game.add(ticket.name)
+                    self.game.record_stat(defender_p, ticket.name, "total_drawn", 1)
+                    self.game.record_stat(defender_p, ticket.name, "games_drawn", 1)
+                    self.game.log("    -> Added 'Ticket: Persona Shield' to Hand & +1 Order Limit this turn!")
+
+            elif step.kind == "ticket":
+                tk = (
+                    step.card
+                    if (step.card is not None and step.card in defender_p.hand)
+                    else next((c for c in defender_p.hand if c.name == "Ticket: Persona Shield"), None)
                 )
-                defender_p.hand.append(ticket)
-                defender_p.drawn_set_this_game.add(ticket.name)
-                self.game.record_stat(defender_p, ticket.name, "total_drawn", 1)
-                self.game.record_stat(defender_p, ticket.name, "games_drawn", 1)
-                self.game.log("    -> Added 'Ticket: Persona Shield' to Hand & +1 Order Limit this turn!")
+                if tk is None:
+                    continue
+                defender_p.hand.remove(tk)
+                defender_p.orders_played_this_turn += 1
+                defender_p.order_limit_this_turn = max(defender_p.order_limit_this_turn, 2)
+                opp_other_crests = [cr for cr in attacker_p.crest_zone if cr != "Energy Generator"]
+                tk_boost = 10000 + (5000 if opp_other_crests else 0)
+                defender_p.vc.power_battle += tk_boost
+                cur_def_power += tk_boost
+                self.game.record_stat(defender_p, tk.name, "played_as_order", 1)
+                self.game.record_stat(defender_p, tk.name, "guarded_with", 1)
+                self.game.record_stat(defender_p, tk.name, "total_shield_value", tk_boost)
+                self.game.log(f"  🛡️ [Blitz Order Ticket]: Played 'Ticket: Persona Shield' -> VG gets +{tk_boost} Power!")
 
-        tickets = [c for c in defender_p.hand if c.name == "Ticket: Persona Shield"]
-        if tickets and defender_p.orders_played_this_turn < defender_p.order_limit_this_turn and needed_shield > 0:
-            tk = tickets[0]
-            defender_p.hand.remove(tk)
-            defender_p.orders_played_this_turn += 1
-            defender_p.order_limit_this_turn = max(defender_p.order_limit_this_turn, 2)
-            opp_other_crests = [cr for cr in attacker_p.crest_zone if cr != "Energy Generator"]
-            tk_boost = 10000 + (5000 if opp_other_crests else 0)
-            defender_p.vc.power_battle += tk_boost
-            cur_def_power += tk_boost
-            needed_shield = max(0, needed_shield - tk_boost)
-            self.game.record_stat(defender_p, tk.name, "played_as_order", 1)
-            self.game.record_stat(defender_p, tk.name, "guarded_with", 1)
-            self.game.record_stat(defender_p, tk.name, "total_shield_value", tk_boost)
-            self.game.log(f"  🛡️ [Blitz Order Ticket]: Played 'Ticket: Persona Shield' -> VG gets +{tk_boost} Power!")
+            elif step.kind == "stille_nacht":
+                stille = step.card
+                if (
+                    stille is None
+                    or stille not in defender_p.hand
+                    or defender_p.only_persona_shield_order
+                ):
+                    continue
+                defender_p.hand.remove(stille)
+                defender_p.drop.append(stille)
+                defender_p.orders_played_this_turn += 1
+                if getattr(defender_p, "vg_hit_this_turn", False):
+                    stille_boost = 30000
+                else:
+                    stille_boost = 20000 if attacker_unit.circle != "VC" else 10000
+                defender_p.vc.power_battle += stille_boost
+                cur_def_power += stille_boost
+                self.game.record_stat(defender_p, stille.name, "played_as_order", 1)
+                self.game.record_stat(defender_p, stille.name, "guarded_with", 1)
+                self.game.record_stat(defender_p, stille.name, "total_shield_value", stille_boost)
+                self.game.log(f"  🛡️ [Blitz Order]: Played '{stille.name}' -> VG gets +{stille_boost} Power! (Sent to Drop)")
 
-        stille_in_hand = [c for c in defender_p.hand if "雪舞う夜空" in c.name or "Stille Nacht" in c.name]
-        if (
-            stille_in_hand
-            and defender_p.orders_played_this_turn < defender_p.order_limit_this_turn
-            and not defender_p.only_persona_shield_order
-            and (defender_p.vg_grade() >= 2 or defender_p.vg_grade() < attacker_p.vg_grade())
-            and needed_shield > 0
-        ):
-            stille = stille_in_hand[0]
-            defender_p.hand.remove(stille)
-            defender_p.drop.append(stille)
-            defender_p.orders_played_this_turn += 1
-            if getattr(defender_p, "vg_hit_this_turn", False):
-                stille_boost = 30000
-            else:
-                stille_boost = 20000 if attacker_unit.circle != "VC" else 10000
-            defender_p.vc.power_battle += stille_boost
-            cur_def_power += stille_boost
-            needed_shield = max(0, needed_shield - stille_boost)
-            self.game.record_stat(defender_p, stille.name, "played_as_order", 1)
-            self.game.record_stat(defender_p, stille.name, "guarded_with", 1)
-            self.game.record_stat(defender_p, stille.name, "total_shield_value", stille_boost)
-            self.game.log(f"  🛡️ [Blitz Order]: Played '{stille.name}' -> VG gets +{stille_boost} Power! (Sent to Drop)")
+        return cur_def_power
 
-        return cur_def_power, needed_shield
-
-    def _execute_guard_step_universal(
+    def _collect_guard_step_context(
         self,
         attacker_p: PlayerState,
         defender_p: PlayerState,
         def_pol: BaseDeckPolicy,
         attacker_unit: UnitState,
-        atk_power: int,
-        cur_def_power: int,
-        atk_crit: int,
-        atk_drive: int,
         is_lethal: bool,
         elem_in_hand: List[CardInstance],
         can_play_blitz: bool,
         can_play_el: bool,
         is_free_el: bool,
-    ) -> bool:
-        """Executes Guard Step decisions via BaseDeckPolicy's UniversalGuardSolver."""
+    ) -> Dict[str, Any]:
+        """Collects all legal PG, Intercept, Hand Guard, and Blitz Order options for Guard Step."""
         guard_restrict_g1_plus = (
             attacker_unit.circle == "VC"
             and attacker_p.gb_count >= 2
@@ -1402,40 +1475,44 @@ class HeuristicPolicyEngine:
         avail_intercepts, avail_hand_guards = self._collect_normal_guard_candidates(
             attacker_p, defender_p, def_pol, guard_restrict_g1_plus, is_lethal
         )
-        blitz_sh, blitz_cost = self._estimate_blitz_order_shield(attacker_p, defender_p, attacker_unit)
-
-        plan = def_pol.plan_guard_decision(
-            defender_p,
-            attacker_p,
-            attacker_unit,
-            atk_power,
-            cur_def_power,
-            atk_crit,
-            atk_drive,
-            avail_intercepts,
-            avail_hand_guards,
-            has_free_elem=has_free_elem,
-            has_paid_elem=has_paid_elem,
-            has_unit_pg=has_unit_pg,
-            has_special_pg=False,
-            blitz_shield_avail=blitz_sh,
-            blitz_cost_est=blitz_cost,
+        avail_blitz_orders = self._collect_legal_blitz_candidates(
+            attacker_p, defender_p, attacker_unit
         )
 
-        if self.state_logger is not None:
-            self.state_logger.log_decision(
-                self.game,
-                defender_p,
-                "GUARD",
-                {
-                    "mode": plan.mode,
-                    "needed_shield": plan.needed_shield,
-                    "pass_level": plan.pass_level,
-                    "p_ge_1": round(plan.odds.p_ge_1, 4),
-                    "p_ge_2": round(plan.odds.p_ge_2, 4),
-                    "is_lethal": int(is_lethal),
-                },
-            )
+        return {
+            "guard_restrict_g1_plus": guard_restrict_g1_plus,
+            "elem_in_hand": elem_in_hand,
+            "pg_units": pg_units,
+            "has_free_elem": has_free_elem,
+            "has_paid_elem": has_paid_elem,
+            "has_unit_pg": has_unit_pg,
+            "avail_intercepts": avail_intercepts,
+            "avail_hand_guards": avail_hand_guards,
+            "avail_blitz_orders": avail_blitz_orders,
+        }
+
+    def _apply_guard_plan(
+        self,
+        attacker_p: PlayerState,
+        defender_p: PlayerState,
+        def_pol: BaseDeckPolicy,
+        attacker_unit: UnitState,
+        atk_power: int,
+        cur_def_power: int,
+        is_lethal: bool,
+        plan: GuardPlan,
+        ctx: Dict[str, Any],
+    ) -> bool:
+        """Executes a selected GuardPlan (including planned Blitz-in-DP orders, intercepts, hand, or PG)."""
+        guard_restrict_g1_plus: bool = ctx["guard_restrict_g1_plus"]
+        elem_in_hand: List[CardInstance] = ctx["elem_in_hand"]
+        pg_units: List[CardInstance] = ctx["pg_units"]
+        has_free_elem: bool = ctx["has_free_elem"]
+        has_paid_elem: bool = ctx["has_paid_elem"]
+        has_unit_pg: bool = ctx["has_unit_pg"]
+        avail_intercepts: List[Tuple[str, UnitState, int]] = ctx["avail_intercepts"]
+        avail_hand_guards: List[Tuple[CardInstance, int]] = ctx["avail_hand_guards"]
+        avail_blitz_orders: List[BlitzOrderCandidate] = ctx["avail_blitz_orders"]
 
         if plan.mode == "no_guard":
             if is_lethal and not guard_restrict_g1_plus:
@@ -1513,26 +1590,34 @@ class HeuristicPolicyEngine:
             ):
                 return True
 
-        cur_def_power, needed_shield = self._play_non_sentinel_blitz_orders_for_guard(
-            attacker_p, defender_p, attacker_unit, cur_def_power, needed_shield, is_lethal
-        )
-        if needed_shield <= 0:
-            return False
-
-        avail_intercepts, avail_hand_guards = self._collect_normal_guard_candidates(
-            attacker_p, defender_p, def_pol, guard_restrict_g1_plus, is_lethal
-        )
-        cover = def_pol.solve_normal_guard_cover(
-            defender_p, needed_shield, avail_intercepts, avail_hand_guards, is_lethal
-        )
+        cover = plan.cover
+        if cover is None:
+            cover = def_pol.solve_normal_guard_cover(
+                defender_p,
+                needed_shield,
+                avail_intercepts,
+                avail_hand_guards,
+                is_lethal,
+                avail_blitz_orders=avail_blitz_orders,
+            )
         if cover is None and is_lethal:
             min_to_block = max(0, ((atk_power - cur_def_power) // 5000 + 1) * 5000)
             if 0 < min_to_block < needed_shield:
                 cover = def_pol.solve_normal_guard_cover(
-                    defender_p, min_to_block, avail_intercepts, avail_hand_guards, is_lethal
+                    defender_p,
+                    min_to_block,
+                    avail_intercepts,
+                    avail_hand_guards,
+                    is_lethal,
+                    avail_blitz_orders=avail_blitz_orders,
                 )
         if cover is None:
             return False
+
+        if cover.used_blitz:
+            cur_def_power = self._execute_planned_blitz_orders(
+                attacker_p, defender_p, attacker_unit, cover.used_blitz, cur_def_power
+            )
 
         for s, u, sh in cover.used_intercepts:
             defender_p.rc[s] = None
@@ -1553,6 +1638,105 @@ class HeuristicPolicyEngine:
             self.game.log(f"  🛡️ [Guard from Hand]: '{c.name}' (+{sh} Shield)")
 
         return False
+
+    def _execute_guard_step_universal(
+        self,
+        attacker_p: PlayerState,
+        defender_p: PlayerState,
+        def_pol: BaseDeckPolicy,
+        attacker_unit: UnitState,
+        atk_power: int,
+        cur_def_power: int,
+        atk_crit: int,
+        atk_drive: int,
+        is_lethal: bool,
+        elem_in_hand: List[CardInstance],
+        can_play_blitz: bool,
+        can_play_el: bool,
+        is_free_el: bool,
+    ) -> bool:
+        """Executes Guard Step decisions via BaseDeckPolicy's UniversalGuardSolver (with exact Blitz-in-DP)."""
+        ctx = self._collect_guard_step_context(
+            attacker_p=attacker_p,
+            defender_p=defender_p,
+            def_pol=def_pol,
+            attacker_unit=attacker_unit,
+            is_lethal=is_lethal,
+            elem_in_hand=elem_in_hand,
+            can_play_blitz=can_play_blitz,
+            can_play_el=can_play_el,
+            is_free_el=is_free_el,
+        )
+
+        plan, candidate_plans = def_pol.enumerate_guard_plans(
+            defender_p,
+            attacker_p,
+            attacker_unit,
+            atk_power,
+            cur_def_power,
+            atk_crit,
+            atk_drive,
+            ctx["avail_intercepts"],
+            ctx["avail_hand_guards"],
+            has_free_elem=ctx["has_free_elem"],
+            has_paid_elem=ctx["has_paid_elem"],
+            has_unit_pg=ctx["has_unit_pg"],
+            has_special_pg=False,
+            avail_blitz_orders=ctx["avail_blitz_orders"],
+        )
+
+        use_guard_search = (
+            getattr(def_pol, "use_ismcts_guard_search", False)
+            and not getattr(defender_p, "_in_shallow_search", False)
+            and len(candidate_plans) >= 2
+            and (is_lethal or len(defender_p.damage) >= 4 or atk_crit >= 2)
+        )
+        if use_guard_search:
+            from heuristics.shallow_search import ShallowBattleSearch
+
+            plan = ShallowBattleSearch.choose_best_guard_plan(
+                self.game,
+                self,
+                attacker_p=attacker_p,
+                defender_p=defender_p,
+                attacker_unit=attacker_unit,
+                atk_power=atk_power,
+                cur_def_power=cur_def_power,
+                atk_crit=atk_crit,
+                atk_drive=atk_drive,
+                candidate_plans=candidate_plans,
+                min_iterations=getattr(def_pol, "shallow_search_min_iterations", 8),
+                max_iterations=getattr(def_pol, "shallow_search_max_iterations", 16),
+                exploration_c=getattr(def_pol, "shallow_search_exploration_c", 0.7),
+                lookahead_turns=getattr(def_pol, "shallow_search_lookahead_turns", 0),
+            )
+
+        if self.state_logger is not None:
+            self.state_logger.log_decision(
+                self.game,
+                defender_p,
+                "GUARD",
+                {
+                    "mode": plan.mode,
+                    "needed_shield": plan.needed_shield,
+                    "pass_level": plan.pass_level,
+                    "p_ge_1": round(plan.odds.p_ge_1, 4),
+                    "p_ge_2": round(plan.odds.p_ge_2, 4),
+                    "is_lethal": int(is_lethal),
+                },
+            )
+
+        return self._apply_guard_plan(
+            attacker_p=attacker_p,
+            defender_p=defender_p,
+            def_pol=def_pol,
+            attacker_unit=attacker_unit,
+            atk_power=atk_power,
+            cur_def_power=cur_def_power,
+            is_lethal=is_lethal,
+            plan=plan,
+            ctx=ctx,
+        )
 
 
 
