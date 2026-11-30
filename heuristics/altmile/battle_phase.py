@@ -34,54 +34,32 @@ class BattlePhaseMixin:
         vg_needs_cb = p.vc is not None and not p.vc.rested and p.stridden_this_turn
         return cond_ok and p.face_up_damage_count >= (2 if vg_needs_cb else 1)
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
-        if getattr(p, "battles_this_turn", 0) >= MAX_ATTACKS_PER_TURN:
-            return None
+    MAX_ATTACKS_PER_TURN = MAX_ATTACKS_PER_TURN
 
-        def _standing(u: Optional[UnitState]) -> Optional[UnitState]:
-            return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
+    def get_attack_slot_priority(self, p: PlayerState, slot: str, unit: UnitState) -> Optional[float]:
+        """Before VC attacks, attack with non-RG-callers before Livarot/Twin Sword to open empty RC slots."""
+        if p.vc is not None and not p.vc.rested and not p.vg_restood_this_battle_phase:
+            return -10.0 if self._battle_can_rg_superior_call(p, unit) else 10.0
+        return None
 
-        st_fl, st_fr = _standing(p.rc.get("FL")), _standing(p.rc.get("FR"))
-        st_vc = p.vc if (p.vc is not None and not p.vc.rested) else None
-
-        if st_vc is not None and not p.vg_restood_this_battle_phase:
-            if st_fl is not None and st_fr is not None:
-                fl_call = self._battle_can_rg_superior_call(p, st_fl)
-                fr_call = self._battle_can_rg_superior_call(p, st_fr)
-                return "FR" if (fl_call and not fr_call) else "FL"
-            if st_fl is not None:
-                return "FL"
-            if st_fr is not None:
-                return "FR"
-            return "VC"
-
-        if st_vc is not None:
-            return "VC"
-        return "FL" if st_fl is not None else ("FR" if st_fr is not None else None)
-
-    def should_boost_attack(
+    def get_boost_override(
         self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
-    ) -> bool:
-        if slot == "VC" or back_cand.card.name == "G1 Cerrgaon":
-            return True
-        if "Inflame Lion" in back_cand.card.name and p.energy >= 2:
-            return True
+    ) -> Optional[bool]:
+        """Always boost Turnarr when >= 3 face-down damage so its EOB CC(1) activates."""
         if attacker_unit.card.name == "G2 Magic of Alteration, Turnarr" and p.face_down_damage_count >= 3:
             return True
+        return None
 
-        g = self.game
-        opp = g.opponent_of(p)
-        opp_vg_pwr = g.get_unit_power(opp, opp.vc, is_turn_player=False) if opp.vc is not None else 13000
-        if g.get_unit_power(p, attacker_unit, is_turn_player=True) < opp_vg_pwr:
-            return True
-
-        if p.vc is not None and p.vc.card.name == "G4 Shrouded Divine Knight, Gablade" and not p.vc.rested and p.stridden_this_turn:
+    def should_save_booster_for_vc_call(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> bool:
+        """Save side-column booster for Stride battle-phase calls unless Gablade already has a rested target column."""
+        if p.vc is None or p.vc.rested or not p.stridden_this_turn:
+            return False
+        if p.vc.card.name == "G4 Shrouded Divine Knight, Gablade":
             other_u = p.rc.get("FR" if slot == "FL" else "FL")
             if other_u is not None and other_u.rested:
-                return True
-
-        if p.vc is not None and not p.vc.rested and p.stridden_this_turn:
-            return False
+                return False
         return True
 
     def on_attack_deck(

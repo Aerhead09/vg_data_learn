@@ -8,15 +8,20 @@ Designed to solve combinatorial deck-building and sequential decision-making pro
 
 ## Key Features
 
-- **Deterministic State-Machine Engine (`core/`):** Models full turn sequences (Stand, Draw, Ride/Stride, Main, Battle, Guard, End), zones, triggers, orders, and per-card telemetry (`CardTelemetry`).
-- **Modular Phase-Based Heuristic Policies (`heuristics/`):** Stateless mixin architecture (`mulligan_and_discard`, `ride_and_stride`, `main_phase`, `battle_phase`, `guard_and_defense`) cleanly isolated per archetype.
+- **Deterministic State-Machine Engine (`core/`):** Models full turn sequences (Stand, Draw, Ride/Stride, Main, Battle, Guard, End), zones, triggers, orders, per-card telemetry (`CardTelemetry`), lightweight isolated state cloning (`clone_state()`), a `VanguardStepEnv` (`clone -> get_legal_battle_actions -> step_battle`) search wrapper, zero-cost optional `StateActionLogger` (JSONL), and a declarative `EffectPrimitiveRegistry` (`EffectSpec`).
+- **Universal Decision Solvers & Thin Archetype Mixins (`heuristics/`):**
+  - Stateless phase mixin architecture (`mulligan_and_discard`, `ride_and_stride`, `main_phase`, `battle_phase`, `guard_and_defense`) cleanly isolated per archetype.
+  - Shared mathematical solvers active across all **15 archetypes**: **`UniversalGuardSolver`** (fair public-zone remaining trigger counting + exact hypergeometric drive odds + 0-1 knapsack DP minimal-sacrifice shield cover), **`UniversalBattlePlanner`**, **`UniversalMulliganHelper`**, and an immutable 16-parameter **`PolicyParams` ($\theta$)** vector.
+  - Optional CPU-lightweight **`StateValueModel` (`V(state)`)** (trainable from Phase 0 JSONL telemetry logs) and opt-in **`ShallowBattleSearch`** (fair determinized 1-battle-phase rollouts).
 - **Variance-Reduced Monte Carlo Harness (`runners/`):** Head-to-head evaluation between any two deck profiles with strict 50/50 Going First/Second splits, confidence intervals, card telemetry aggregation, and automated Excel reporting.
 - **Deck-Agnostic Constrained Genetic Algorithm (`ga/`):**
   - Single shared `TwoStageGAEvaluator` (Common Random Numbers + Two-Stage Racing + multiprocessing) and `GenericGAOptimizer` for **any** deck archetype.
+  - Supports both risk-aware **Scalar** selection (`0.80 * Mean WR + 0.20 * Min WR`) and **Multi-Objective NSGA-II** (`--selection-mode nsga2`) Pareto-front optimization across `(mean_wr, min_wr)`.
+  - Optional **Surrogate-Assisted Pre-Screening** (`--surrogate`, warm-startable from `reports/*_history.json` via pure-NumPy Bagged CART + L2 Ridge or `scikit-learn` Random Forest) to filter weak candidates before Stage 1 Monte Carlo.
+  - Built-in **Separable CMA-ES `PolicyThetaTuner`** (`--tune-policy`) to tune universal policy parameters $\theta$ for any deck profile.
   - Plug-and-play **`FlexDeckSpec`** lets you configure a new deck GA in ~25 lines without duplicating optimizer/evaluator boilerplate (or subclass **`BaseDeckSpec`** for custom trigger/sentinel evolution).
-  - Enforces strict CR 4.59 deck legality and optional physical card stock caps (`--max-copies`).
-  - Built-in anti-overfitting controls: population diversity distance, hypermutation on stagnation, equal-weight Meta Gauntlet, rotating CRN seeds, and **Out-of-Gauntlet Holdout Validation**.
-- **Automated Validation Gate (`tests/`):** 240+ automated unit, mechanics, legality, GA framework, and database integrity tests.
+  - Enforces strict CR 4.59 deck legality and optional physical card stock caps (`--max-copies`), plus anti-overfitting controls (L1 diversity, hypermutation, rotating CRN seeds, and **Out-of-Gauntlet Holdout Validation**).
+- **Automated Validation Gate (`tests/`):** **258** automated unit, mechanics, legality, universal solver, GA/NSGA-II/surrogate, search, and database integrity tests.
 
 ---
 
@@ -41,22 +46,38 @@ The simulator currently supports **15 deck archetypes (55 deck profiles)** acros
 
 ```text
 .
-├── core/                 # Deterministic Vanguard game engine, data models & orchestrator
-├── heuristics/           # BaseDeckPolicy & modular phase-mixin policies per archetype
-├── ga/                   # Unified deck-agnostic Genetic Algorithm framework
-│   ├── base.py           # BaseDeckSpec interface & GeneSpec dataclass
-│   ├── evaluator.py      # Shared TwoStageGAEvaluator (CRN + Two-Stage Racing)
-│   ├── optimizer.py      # Shared GenericGAOptimizer & history/profile persistence
-│   ├── registry.py       # Central target registry for `--target <name>`
-│   └── specs/            # Plug-and-play FlexDeckSpec & built-in deck specs
-├── runners/              # Monte Carlo match runner & Excel workbook reporter
-├── data/                 # Modular JSON database (cards/, decks/, deck_tunings/, rulings.json)
-├── scripts/benchmarks/   # Ad-hoc matchup and multi-deck benchmark scripts
-├── strategy/             # Architecture specs (EngineAPI, DatabaseGuide, Harness, GA notes)
-├── tests/                # Automated unit, legality, mechanics, GA & DB integrity tests
-├── config.py             # Central configuration & modular CardDatabaseMap loader
-├── run.py                # Main CLI for arbitrary head-to-head Monte Carlo simulations
-└── run_ga.py             # Unified CLI runner for any registered GA target (`--target`)
+├── core/                      # Deterministic Vanguard game engine, models, orchestrator & search/DSL infra
+│   ├── engine.py              # CR 4.59 state machine + lightweight `clone_state()`
+│   ├── orchestrator.py        # Turn/Battle/Guard orchestrator (`run_full_game` + universal guard & search hooks)
+│   ├── effect_primitives.py   # Declarative `EffectSpec` & `EffectPrimitiveRegistry`
+│   ├── state_env.py           # `VanguardStepEnv` (`clone -> get_legal_battle_actions -> step_battle`)
+│   └── telemetry_logger.py    # Zero-cost optional `StateActionLogger` (JSONL) & public-zone trigger counter
+├── heuristics/                # Universal decision solvers + thin modular phase-mixins per archetype
+│   ├── base_policy.py         # Stateless `BaseDeckPolicy` wiring all universal solvers & hooks
+│   ├── policy_params.py       # Immutable 16-param `PolicyParams` (theta) vector
+│   ├── universal_guard.py     # `UniversalGuardSolver` (hypergeometric odds + minimal-sacrifice DP)
+│   ├── universal_battle.py    # `UniversalBattlePlanner` (attack sequencing & boost evaluation)
+│   ├── universal_mulligan.py  # `UniversalMulliganHelper` (declarative specs + curve fallback)
+│   ├── state_value.py         # Tabular CPU `StateValueModel` (`V(state)` + JSONL logistic fitting)
+│   ├── shallow_search.py      # Opt-in determinized `ShallowBattleSearch`
+│   └── <archetype>/           # Thin deck-specific mixins (all 15 archetypes)
+├── ga/                        # Unified deck-agnostic Genetic Algorithm & Policy Tuning framework
+│   ├── base.py                # `BaseDeckSpec` interface & `GeneSpec` dataclass
+│   ├── evaluator.py           # Shared `TwoStageGAEvaluator` (CRN + Two-Stage Racing)
+│   ├── optimizer.py           # Shared `GenericGAOptimizer` (Scalar / NSGA-II / Surrogate) & persistence
+│   ├── nsga2.py               # Fast non-dominated sorting, crowding distance & Pareto front export
+│   ├── surrogate.py           # `DeckSurrogateModel` (Bagged CART + L2 Ridge / sklearn) & history warm-start
+│   ├── policy_tuner.py        # Separable CMA-ES `PolicyThetaTuner` for universal policy parameters
+│   ├── registry.py            # Central target registry for `--target <name>`
+│   └── specs/                 # Plug-and-play `FlexDeckSpec` & built-in deck specs
+├── runners/                   # Monte Carlo match runner & Excel workbook reporter
+├── data/                      # Modular JSON database (cards/, decks/, deck_tunings/, rulings.json)
+├── scripts/benchmarks/        # Ad-hoc matchup and multi-deck benchmark scripts
+├── strategy/                  # Architecture specs (EngineAPI, DatabaseGuide, Harness, AlgorithmMigrationPlan)
+├── tests/                     # 258 automated unit, legality, mechanics, GA, search & DB integrity tests
+├── config.py                  # Central configuration & modular `CardDatabaseMap` loader
+├── run.py                     # Main CLI for arbitrary head-to-head Monte Carlo simulations
+└── run_ga.py                  # Unified CLI runner for GA (`--target`, `--selection-mode`, `--surrogate`, `--tune-policy`)
 ```
 
 ---
@@ -96,7 +117,20 @@ python run_ga.py \
   --workers 8 \
   --max-copies "<Card Name>=2"
 
-# See all configurable flags (opponents, mutation/hypermutation, holdout validation, etc.)
+# Multi-Objective NSGA-II + Surrogate Pre-Screening (warm-started from reports/)
+python run_ga.py \
+  --target altmile \
+  --selection-mode nsga2 --surrogate \
+  --surrogate-history "reports/altmile_ga_*_history.json" \
+  --pop-size 24 --generations 12 --workers 8
+
+# Tune universal policy weights (theta) via Separable CMA-ES
+python run_ga.py \
+  --tune-policy altmile_tuning_1 \
+  --opponents rezael_veritas varga_tensei \
+  --pop-size 12 --generations 10 --stage1-matches 80 --workers 8
+
+# See all configurable flags (NSGA-II, surrogate, policy tuning, holdout validation, etc.)
 python run_ga.py --help
 ```
 
@@ -129,7 +163,8 @@ flowchart LR
    - **Stage 2 (Deep Validation):** Only the **Top-K** Stage 1 candidates (`--top-k`, default `6`) receive extra simulation matches (`stage2_matches`, default `+220` matches/opponent) on a separate seed offset (`seed_base + 50000`), and Stage 1 + Stage 2 matchup statistics are merged before final ranking.
 4. **Evolutionary Operators & Anti-Overfitting (`ga/optimizer.py`):**
    - **Diversity-Preserving Elitism:** Carries over the top `elitism_count` (`3`) individuals that remain at least `min_elite_distance=4` apart in L1 card distance.
-   - **Selection, Crossover & Mutation:** Parents are chosen via tournament selection ($k=3$), combined with `crossover_rate=0.75` (50/50 blend or uniform gene inheritance + OT/Regalis inheritance), and perturbed via copy-swap mutations (`+1/-1` between flex slots + occasional OT/Regalis flips at `mutation_rate=0.30`).
+   - **Selection, Crossover & Mutation:** Supports both scalar tournament selection ($k=3$) and **Multi-Objective NSGA-II** crowded tournament selection (`--selection-mode nsga2`, exporting the full `(mean_wr, min_wr)` Pareto front). Parents are combined with `crossover_rate=0.75` and perturbed via copy-swap mutations (`mutation_rate=0.30`).
+   - **Optional Surrogate Pre-Screening (`ga/surrogate.py`):** When `--surrogate` is enabled, offspring pools are oversampled (`--surrogate-pool-factor 3`) and screened by a tabular regression ensemble trained on static deck features + historical `reports/*_history.json` runs (preserving an exploration ratio `--surrogate-explore-ratio 0.25`) before entering Stage 1 Monte Carlo.
    - **Immigrants, Seed Rotation & Hypermutation:** Each generation injects `immigrant_rate` (default `12%`, configurable per spec) uniform-explore random decks. Rotating CRN seeds (`--rotate-seeds`, enabled by default in `run_ga.py`) prevent seed memorization. If fitness plateaus for `patience // 2` generations, **hypermutation** activates (`0.55` mutation rate + `25%` fresh immigrants), followed by early stopping at `patience` stagnant generations.
    - **Out-of-Sample Holdout Validation:** At the end of evolution, the top structurally distinct Hall-of-Fame finalists (`--holdout-top-k 4`) are re-evaluated on an unseen holdout seed (`seed + 50_000_000`, default `400` matches/opponent) to log the `generalization_gap` and select the final champion.
 
@@ -227,7 +262,7 @@ The database follows a strict **One Physical Card = One Canonical Entry** govern
    - Add new cards into `data/cards/<nation>/<category>.json` (`normal_units`, `triggers`, `sentinels`, `normal_orders`, `blitz_orders`, `set_orders`, `specials`) using `config.upsert_card(...)` or the 19-field schema.
 3. **Register Deck Profile & Policy (for a new meta archetype):**
    - Add the deck profile to `data/decks/<archetype>.json`.
-   - Implement its modular phase mixins under `heuristics/<archetype>/` following [EngineAPI.md](strategy/EngineAPI.md).
+   - Implement only the archetype-unique card hooks under `heuristics/<archetype>/` following [EngineAPI.md](strategy/EngineAPI.md) (standard Guard Step, Discard, Mulligan via `get_mulligan_spec`, and Battle sequencing/boost are inherited automatically from `BaseDeckPolicy`, and simple card skills can be registered declaratively via `EffectPrimitiveRegistry`).
    - Add a legality & mechanics test suite under `tests/test_<archetype>_legality.py`.
 4. **Run the Enforcement Gate:**
    ```bash
@@ -237,15 +272,18 @@ The database follows a strict **One Physical Card = One Canonical Entry** govern
 
 ---
 
-## Future Roadmap
+## Architecture Evolution & Next Roadmap
 
-The current architecture uses a **deck-agnostic Two-Stage CRN Genetic Algorithm** for 50-card composition and **deterministic heuristics** for in-game actions. Planned algorithmic upgrades—targeted directly at current simulation-cost, scalarization, and fixed-policy bottlenecks while remaining CPU-feasible without heavy GPU deep RL—include:
+The 4-layer migration described in [AlgorithmMigrationPlan.md](strategy/AlgorithmMigrationPlan.md) (Phases 0–3) is implemented across all 15 archetypes:
+- **Phase 0 & 1 (Done):** Zero-cost `StateActionLogger` + universal `UniversalGuardSolver`, `UniversalBattlePlanner`, and `UniversalMulliganHelper` active across all 15 archetypes.
+- **Phase 2 (Done):** `PolicyParams` ($\theta$) + Separable CMA-ES `PolicyThetaTuner`, Multi-Objective **NSGA-II** Pareto ranking, and **Surrogate-Assisted GA** pre-screening.
+- **Phase 3 (Done):** Declarative `EffectPrimitiveRegistry`, lightweight `clone_state()` + `VanguardStepEnv`, tabular `StateValueModel` (`V(state)`), and opt-in `ShallowBattleSearch`.
 
-1. **Surrogate-Assisted GA (Tabular ML):** Train a lightweight **Random Forest / LightGBM** surrogate model on static deck features (grade curves, trigger ratios, role counts) and historical `reports/*_history.json` runs to pre-screen weak candidates before spending Stage 1/Stage 2 Monte Carlo simulations.
-2. **Multi-Objective Evolutionary Optimization (NSGA-II):** Replace fixed scalarized fitness (`0.80 * mean_wr + 0.20 * min_wr`) with Pareto-front optimization across `(mean_wr, min_wr)`—and optionally Going-First/Second balance—to expose the trade-off between average win rate and worst-case matchup resilience.
-3. **Parameterized Heuristic Tuning & Co-Evolution:** Expose hardcoded scoring weights and guard/discard thresholds in `heuristics/` as tunable vectors optimized via **Optuna (TPE)**, **CMA-ES**, or **co-evolution** alongside decklists so deck changes and piloting policy adapt together.
-4. **Shallow Lookahead Search (ISMCTS / Rollouts):** Add 1–2 turn *Information Set Monte Carlo Tree Search* selectively on high-impact phases (**Battle Phase** attack sequencing & **Guard Step**), paired with a lightweight tabular value function `V(state)` trained on per-turn simulation logs.
-5. **Continuous Meta Database Expansion:** Periodically add new competitive archetypes, `FlexDeckSpec` GA targets, and card sets as the format evolves.
+Next planned enhancements:
+1. **Bulk Card DSL Migration:** Progressively convert existing staple and archetype card effects in `data/cards/` into structured JSON `EffectSpec` entries consumed directly by `EffectPrimitiveRegistry`.
+2. **Joint Deck + Policy Co-Evolution:** Evolve 50-card deck chromosomes and `PolicyParams` ($\theta$) simultaneously inside a single `GenericGAOptimizer` loop.
+3. **Full Multi-Turn ISMCTS:** Extend `VanguardStepEnv` and `ShallowBattleSearch` from Battle Phase lookahead to selective 1–2 turn tree search across Main, Battle, and Guard Steps using trained `V(state)` weights.
+4. **Continuous Meta Database Expansion:** Periodically add new competitive archetypes, `FlexDeckSpec` GA targets, and card sets as the format evolves.
 
 ---
 

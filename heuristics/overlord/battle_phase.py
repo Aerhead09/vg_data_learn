@@ -10,34 +10,14 @@ _FRONT_SLOTS = ("FL", "FR")
 class BattlePhaseMixin:
     """Handles Overlord/Vortex attack sequencing, on-attack buffs/column stands, and end-of-battle restands."""
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
-        """Attack sequencing: Overlord VC attacks first (front-row +5k); Vortex waits for RGs to attack first."""
-        if getattr(p, "battles_this_turn", 0) >= MAX_ATTACKS_PER_TURN:
-            return None
-
-        def _standing(u: Optional[UnitState]) -> Optional[UnitState]:
-            return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
-
-        vc = _standing(p.vc)
-        if vc is not None and "オーバーロード" in vc.card.name:
-            return "VC"
-
-        if vc is not None and "ボーテックス" in vc.card.name and getattr(p, "vortex_restand_columns_granted", 0) > 0:
-            for s in _FRONT_SLOTS:
-                if _standing(p.rc.get(s)) is not None:
-                    return s
-            return "VC"
-
-        if vc is not None:
-            return "VC"
-        for s in _FRONT_SLOTS:
-            if _standing(p.rc.get(s)) is not None:
-                return s
-        return None
-
-    def should_boost_attack(
-        self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState
-    ) -> bool:
+    def should_attack_vc_first(self, p: PlayerState) -> bool:
+        """Overlord VG attacks first (front-row +5k); Vortex waits for RGs if restand columns granted."""
+        if p.vc is None:
+            return False
+        if "オーバーロード" in p.vc.card.name:
+            return True
+        if "ボーテックス" in p.vc.card.name and getattr(p, "vortex_restand_columns_granted", 0) > 0:
+            return False
         return True
 
     def on_attack_deck(

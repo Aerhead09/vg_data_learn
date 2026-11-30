@@ -68,24 +68,23 @@ class BattlePhaseMixin:
             return "VC"
         return None
 
-    def should_boost_attack(
-        self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState
-    ) -> bool:
-        if booster.rested or slot not in ("VC", "FL", "FR"):
-            return False
+    def get_boost_override(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> Optional[bool]:
+        """Save booster for Elberina's crit>=2 EB3 restand swing vs G3+ VG."""
         if (
             slot in ("FL", "FR")
-            and "エルベリーナ" in attacker.card.name
-            and getattr(attacker, "called_by_liciafell_turn", -1) == self.game.turn
-            and not attacker.used_1_per_turn.get("elberina_restand", False)
-            and not getattr(attacker, "cannot_stand", False)
+            and "エルベリーナ" in attacker_unit.card.name
+            and getattr(attacker_unit, "called_by_liciafell_turn", -1) == self.game.turn
+            and not attacker_unit.used_1_per_turn.get("elberina_restand", False)
+            and not getattr(attacker_unit, "cannot_stand", False)
             and p.energy >= 3
-            and self.game.get_unit_crit(p, attacker) >= 2
+            and self.game.get_unit_crit(p, attacker_unit) >= 2
         ):
             opp = self.game.opponent_of(p)
             if opp is not None and opp.vg_grade() >= 3:
                 return False
-        return True
+        return None
 
     def on_attack_deck(
         self,
@@ -119,17 +118,13 @@ class BattlePhaseMixin:
                 self.game.log(f"  [Mifa [AUTO](RC)]: Recycled {len(recycled)} -> +{buff} Power!")
 
     def _battle_resolve_liciafell_vc_attack(self, p: PlayerState, attacker: UnitState):
-        available_rgs = [
-            (s, u) for s in ("FL", "FR", "BL", "BC", "BR")
-            if (u := p.rc.get(s)) is not None
-        ]
+        g = self.game
+        available_rgs = [(s, u) for s in ("FL", "FR", "BL", "BC", "BR") if (u := p.rc.get(s)) is not None]
         send_count = 4 if len(available_rgs) >= 4 else (2 if len(available_rgs) >= 2 else 0)
-        if send_count < 2:
-            return
-        if not self.game.pay_cb(p, 1, source_card=attacker.card.name):
+        if send_count < 2 or not g.pay_cb(p, 1, source_card=attacker.card.name):
             return
 
-        p.liciafell_vg_atk_turn = self.game.turn
+        p.liciafell_vg_atk_turn = g.turn
         fl_u, bl_u = p.rc.get("FL"), p.rc.get("BL")
         fr_u, br_u = p.rc.get("FR"), p.rc.get("BR")
         left_open_or_rested = (fl_u is None or fl_u.rested) and (bl_u is None or bl_u.rested)
@@ -154,15 +149,15 @@ class BattlePhaseMixin:
             p.soul.append(u.card)
             if "リヴェサル" in u.card.name:
                 reversal_count += 1
-                self.game.record_stat(p, u.card.name, "skill_activations", 1)
+                g.record_stat(p, u.card.name, "skill_activations", 1)
 
         if reversal_count > 0:
             safe_draw = min(reversal_count, max(0, len(p.deck) - 2))
             if safe_draw > 0:
-                self.game.draw_cards(p, safe_draw, reason="Reversal Soul Trigger", source_card="月華忍鬼 リヴェサル")
+                g.draw_cards(p, safe_draw, reason="Reversal Soul Trigger", source_card="月華忍鬼 リヴェサル")
             if p.vc is not None:
                 p.vc.power_turn += 5000 * reversal_count
-            self.game.log(f"  [Reversal [AUTO]]: {reversal_count} -> Drew {safe_draw}, VG +{5000 * reversal_count}!")
+            g.log(f"  [Reversal [AUTO]]: {reversal_count} -> Drew {safe_draw}, VG +{5000 * reversal_count}!")
 
         can_call_count = min(2, max(0, len(p.deck) - 2))
         called_cards: List[Tuple[CardInstance, str]] = []
@@ -181,14 +176,14 @@ class BattlePhaseMixin:
                         c2 = _battle_pick_by_pref(rem_mf, ("リヴェサル", "ヘニエイトラック", "ヴィレア"))
                         p.deck.remove(c2)
                         called_cards.append((c2, target_col[1]))
-            self.game.rng.shuffle(p.deck)
+            g.rng.shuffle(p.deck)
 
         new_units: List[UnitState] = []
         for c_card, c_slot in called_cards:
-            new_u = self.game.place_unit_on_rc(
+            new_u = g.place_unit_on_rc(
                 p, c_card, c_slot, called_by_ability=True, called_by_vg=True, source_card=attacker.card.name
             )
-            new_u.called_by_liciafell_turn = self.game.turn
+            new_u.called_by_liciafell_turn = g.turn
             new_units.append(new_u)
 
         front_row_buff = 5000 * (send_count // 2)
@@ -197,37 +192,32 @@ class BattlePhaseMixin:
             if u_f is not None:
                 u_f.power_turn += front_row_buff
 
-        self.game.record_stat(p, attacker.card.name, "skill_activations", 1)
-        self.game.log(
+        g.record_stat(p, attacker.card.name, "skill_activations", 1)
+        g.log(
             f"  [Liciafell [AUTO](VC)]: Sent {send_count} RGs -> Front Row +{front_row_buff}, Called {[f'{c.name}->{s}' for c, s in called_cards]}"
         )
         for nu in new_units:
             self.on_place_rc_deck(p, nu, from_hand=False)
 
     def on_end_of_battle_deck(
-        self,
-        p: PlayerState,
-        attacker: UnitState,
-        booster: Optional[UnitState],
-        back_slot: str,
+        self, p: PlayerState, attacker: UnitState, booster: Optional[UnitState], back_slot: str
     ):
+        g = self.game
         if attacker is None or attacker.circle not in ("FL", "FR") or p.rc.get(attacker.circle) != attacker:
             return
-        opp = self.game.opponent_of(p)
-        if opp is None or opp.vg_grade() < 3:
+        opp = g.opponent_of(p)
+        if opp is None or opp.vg_grade() < 3 or "エルベリーナ" not in attacker.card.name:
             return
-        if "エルベリーナ" not in attacker.card.name:
-            return
-        if getattr(attacker, "called_by_liciafell_turn", -1) != self.game.turn:
+        if getattr(attacker, "called_by_liciafell_turn", -1) != g.turn:
             return
         if attacker.used_1_per_turn.get("elberina_restand", False) or getattr(attacker, "cannot_stand", False):
             return
-        if p.energy >= 3 and self.game.pay_eb(p, 3):
+        if p.energy >= 3 and g.pay_eb(p, 3):
             attacker.used_1_per_turn["elberina_restand"] = True
             attacker.rested = False
-            if self.game.get_unit_crit(p, attacker) >= 2:
+            if g.get_unit_crit(p, attacker) >= 2:
                 attacker.power_turn += 10000
                 attacker.crit_turn = 0
                 attacker.crit_battle = 0
-            self.game.record_stat(p, attacker.card.name, "skill_activations", 1)
-            self.game.log(f"  [Elberina [AUTO](RC)]: EB3 -> [Stand] on {attacker.circle}!")
+            g.record_stat(p, attacker.card.name, "skill_activations", 1)
+            g.log(f"  [Elberina [AUTO](RC)]: EB3 -> [Stand] on {attacker.circle}!")

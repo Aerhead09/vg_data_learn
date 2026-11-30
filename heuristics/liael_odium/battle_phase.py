@@ -16,6 +16,8 @@ def _has(name: str, *keys: str) -> bool:
 class BattlePhaseMixin:
     """Handles Start-of-Battle Anachronos calls, attack order, on-attack gauge/retire, and Divine Skill."""
 
+    MAX_ATTACKS_PER_TURN = MAX_ATTACKS_PER_TURN
+
     def _battle_standing(self, u: Optional[UnitState]) -> Optional[UnitState]:
         return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
 
@@ -68,12 +70,16 @@ class BattlePhaseMixin:
             self.resolve_on_place_rc(p, nu, from_hand=False)
             self._ride_resolve_gauge_auto(p, swap_c, by_liael_g3_vg=False)
 
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState) -> bool:
+    def get_boost_override(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> Optional[bool]:
         if slot == "VC":
             return True
         opp = self.game.opponent_of(p)
-        opp_pow = self.game.get_unit_power(opp, opp.vc, is_turn_player=False) if opp.vc else 13000
-        return self.game.get_unit_power(p, attacker, is_turn_player=True) < opp_pow + 10000
+        opp_pow = self.game.get_unit_power(opp, opp.vc, is_turn_player=False) if (opp and opp.vc) else 13000
+        if self.game.get_unit_power(p, attacker_unit, is_turn_player=True) >= opp_pow + 10000:
+            return False
+        return None
 
     def _battle_select_vc_gauge_source(self, p: PlayerState, booster: Optional[UnitState]):
         for key_fn in (

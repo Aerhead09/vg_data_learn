@@ -26,7 +26,7 @@ class VargaPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Varga Dragres \"Tensei\" combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

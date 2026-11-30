@@ -9,13 +9,14 @@ Implements:
 - Section 11.6 & 13: Check Timing & Rule Actions.
 """
 
+import copy
 import json
 import os
 import random
 from typing import Dict, List, Optional, Tuple, Any
 
 import config
-from core.models import CardInstance, UnitState, CardTelemetry, PlayerState
+from core.models import CardInstance, UnitState, CardTelemetry, PlayerState, _RearGuardDict
 
 
 def load_card_db() -> Dict[str, Any]:
@@ -149,6 +150,108 @@ class VanguardGameEngine:
     def opponent_of(self, p: PlayerState) -> PlayerState:
 
         return self.p2 if p.key == "p1" else self.p1
+
+    def clone_state(self, rng_seed: Optional[int] = None) -> "VanguardGameEngine":
+        """
+        Creates a fast, isolated deep snapshot of the live game state for shallow
+        lookahead search / rollouts. Shares read-only `db`/`cards_db` references,
+        disables verbose logging and telemetry, and isolates RNG and all mutable zones.
+        """
+        cloned = object.__new__(VanguardGameEngine)
+        cloned.db = self.db
+        cloned.cards_db = self.cards_db
+        cloned.verbose = False
+        cloned.logs = []
+        cloned.telemetry = None
+        cloned.uid_counter = list(self.uid_counter)
+        cloned.turn = self.turn
+        cloned.turn_player_key = self.turn_player_key
+        cloned.phase = self.phase
+        cloned.winner = self.winner
+        cloned.win_reason = self.win_reason
+
+        if rng_seed is not None:
+            cloned.rng = random.Random(rng_seed)
+        elif isinstance(self.rng, random.Random):
+            new_rng = random.Random()
+            new_rng.setstate(self.rng.getstate())
+            cloned.rng = new_rng
+        else:
+            cloned.rng = random.Random(0)
+
+        card_memo: Dict[int, CardInstance] = {}
+        unit_memo: Dict[int, UnitState] = {}
+
+        def _clone_card(c: Optional[CardInstance]) -> Optional[CardInstance]:
+            if c is None:
+                return None
+            oid = id(c)
+            if oid not in card_memo:
+                card_memo[oid] = copy.copy(c)
+            return card_memo[oid]
+
+        def _clone_unit(u: Optional[UnitState]) -> Optional[UnitState]:
+            if u is None:
+                return None
+            oid = id(u)
+            if oid in unit_memo:
+                return unit_memo[oid]
+            nu = copy.copy(u)
+            nu.card = _clone_card(u.card)
+            nu.used_1_per_turn = dict(u.used_1_per_turn)
+            if hasattr(u, "original_dress") and isinstance(u.original_dress, list):
+                nu.original_dress = [_clone_card(x) for x in u.original_dress]
+            unit_memo[oid] = nu
+            return nu
+
+        def _clone_player(orig_p: PlayerState) -> PlayerState:
+            cp = copy.copy(orig_p)
+            cp.vc = _clone_unit(orig_p.vc)
+            cp.legion_mate = _clone_unit(orig_p.legion_mate)
+            cp.rc = _RearGuardDict(
+                cp,
+                {slot: _clone_unit(u) for slot, u in orig_p.rc.items()},
+            )
+            cp.hearts = [_clone_card(c) for c in orig_p.hearts]
+            cp.ride_deck = [_clone_card(c) for c in orig_p.ride_deck]
+            cp.g_zone = [_clone_card(c) for c in orig_p.g_zone]
+            cp.deck = [_clone_card(c) for c in orig_p.deck]
+            cp.hand = [_clone_card(c) for c in orig_p.hand]
+            cp.gc = [_clone_card(c) for c in orig_p.gc]
+            cp.trigger_zone = [_clone_card(c) for c in orig_p.trigger_zone]
+            cp.soul = [_clone_card(c) for c in orig_p.soul]
+            cp.drop = [_clone_card(c) for c in orig_p.drop]
+            cp.bind = [_clone_card(c) for c in orig_p.bind]
+            cp.removed_from_fight = [_clone_card(c) for c in orig_p.removed_from_fight]
+            cp.order_area = [_clone_card(c) for c in orig_p.order_area]
+            cp.prison_cards = [_clone_card(c) for c in orig_p.prison_cards]
+            cp.damage = [
+                {"card": _clone_card(d["card"]), "face_up": bool(d["face_up"])}
+                for d in orig_p.damage
+            ]
+            cp.order_zone = list(orig_p.order_zone)
+            cp.crest_zone = list(orig_p.crest_zone)
+            cp.crimson_moon_markers = set(orig_p.crimson_moon_markers)
+            cp.drawn_set_this_game = set(orig_p.drawn_set_this_game)
+            cp.armed_left = _clone_card(orig_p.armed_left)
+            cp.armed_right = _clone_card(orig_p.armed_right)
+            if hasattr(orig_p, "regress_gauges") and isinstance(orig_p.regress_gauges, list):
+                cp.regress_gauges = [_clone_card(c) for c in orig_p.regress_gauges]
+            if getattr(orig_p, "protected_bounce_target", None) is not None:
+                pbt = orig_p.protected_bounce_target
+                cp.protected_bounce_target = (
+                    _clone_unit(pbt) if isinstance(pbt, UnitState) else pbt
+                )
+            if isinstance(getattr(orig_p, "policy_params", None), dict):
+                cp.policy_params = dict(orig_p.policy_params)
+            return cp
+
+        cloned.p1 = _clone_player(self.p1)
+        cloned.p2 = _clone_player(self.p2)
+        cloned.players = {"p1": cloned.p1, "p2": cloned.p2}
+        cloned.current_battle_attacker = _clone_unit(self.current_battle_attacker)
+        cloned.current_battle_defender = _clone_unit(self.current_battle_defender)
+        return cloned
 
 
 

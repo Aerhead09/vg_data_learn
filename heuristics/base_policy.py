@@ -28,21 +28,38 @@ Handles:
 
 
 
-from typing import List, Optional, Tuple, Dict
+from typing import Any, List, Optional, Tuple, Dict
 from core.models import (
     PlayerState,
     CardInstance,
     UnitState,
 )
+from core.effect_primitives import EffectPrimitiveRegistry, GLOBAL_EFFECT_REGISTRY
 from heuristics.prison_counter_policy import PrisonCounterPolicyMixin
+from heuristics.policy_params import DEFAULT_POLICY_PARAMS, PolicyParams
+from heuristics.universal_guard import (
+    GuardCoverSolution,
+    GuardPlan,
+    UniversalGuardSolver,
+    solve_minimal_sacrifice_cover,
+)
+from heuristics.universal_battle import UniversalBattlePlanner
+from heuristics.universal_mulligan import UniversalMulliganHelper
 
 
 class BaseDeckPolicy(PrisonCounterPolicyMixin):
     """Abstract/base policy class for a single deck archetype."""
 
+    # Class-level universal policy knobs (kept off self.__dict__ to preserve stateless invariant)
+    MAX_ATTACKS_PER_TURN: int = 6
+    use_universal_guard_solver: bool = True
+    guard_aggression: float = 0.5
+    policy_params: PolicyParams = DEFAULT_POLICY_PARAMS
+    effect_registry: EffectPrimitiveRegistry = GLOBAL_EFFECT_REGISTRY
+    use_shallow_battle_search: bool = False
+    shallow_search_rollouts: int = 2
 
-
-    def __init__(self, game: VanguardGameEngine):
+    def __init__(self, game: "VanguardGameEngine"):
 
         self.game = game
 
@@ -54,25 +71,15 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
     # =========================================================================
 
+    def get_mulligan_spec(self, p: PlayerState) -> Optional[Dict[str, Any]]:
+        """Override in subclass to provide a declarative spec for UniversalMulliganHelper."""
+        return None
+
     def select_mulligan_keeps(self, p: PlayerState) -> Tuple[List[CardInstance], List[CardInstance]]:
 
-        """Override in subclass to specify which opening hand cards to keep vs put back."""
+        """Uses UniversalMulliganHelper (with optional subclass `get_mulligan_spec`)."""
 
-        keep: List[CardInstance] = []
-
-        put_back: List[CardInstance] = []
-
-        for c in p.hand:
-
-            if c.is_trigger:
-
-                put_back.append(c)
-
-            else:
-
-                keep.append(c)
-
-        return keep, put_back
+        return UniversalMulliganHelper.select_mulligan_keeps(self, p)
 
 
 
@@ -142,7 +149,7 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
         """
 
-        is_opponent_turn = (self.game.turn_player_key != p.key)
+        is_opponent_turn = (self.game is not None and self.game.turn_player_key != p.key)
 
         if is_guard_step and is_opponent_turn:
 
@@ -150,7 +157,10 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
         else:
 
-            candidates = [c for c in p.hand if not c.is_pseudo_ticket]
+            candidates = [
+                c for c in p.hand
+                if not c.is_pseudo_ticket and "Persona Shield" not in c.name
+            ]
 
 
 
@@ -162,7 +172,7 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
         def discard_score(c: CardInstance) -> int:
 
-            if c.is_pseudo_ticket:
+            if c.is_pseudo_ticket or "Persona Shield" in c.name:
 
                 return 98  # Top priority discard fodder during opponent turn to preserve real cards & shields!
 
@@ -194,7 +204,7 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
             if c.is_trigger:
 
-                if "OverTrigger" in c.name:
+                if "OverTrigger" in c.name or c.base_shield >= 50000:
 
                     return -90
 
@@ -208,7 +218,10 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
 
 
-        return max(candidates, key=discard_score)
+        return min(
+            candidates,
+            key=lambda c: (-discard_score(c), -c.base_power, -c.base_grade, c.name, str(c.uid)),
+        )
 
 
 
@@ -802,7 +815,11 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
             self.on_place_rc_deck(p, unit, from_hand=from_hand)
 
-
+        if self.effect_registry._by_timing.get("on_place_rc"):
+            self.effect_registry.resolve_for_card(
+                self.game, self, p, self.game.opponent_of(p), "on_place_rc",
+                unit=unit, from_hand=from_hand,
+            )
 
         self._resolve_same_column_back_row_triggers(p, unit)
 
@@ -988,47 +1005,33 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
     # =========================================================================
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
+    def should_attack_vc_first(self, p: PlayerState) -> bool:
+        """Override in subclass if VC must attack before standing front-row RGs."""
+        return False
 
-        """Default attack order: Front-row RGs first (FL -> FR), then VC, then any restood units."""
-
-        standing_fl = p.rc["FL"] if (p.rc["FL"] is not None and not p.rc["FL"].rested and not getattr(p.rc["FL"], "cannot_attack", False)) else None
-
-        standing_fr = p.rc["FR"] if (p.rc["FR"] is not None and not p.rc["FR"].rested and not getattr(p.rc["FR"], "cannot_attack", False)) else None
-
-        standing_vc = p.vc if (p.vc is not None and not p.vc.rested) else None
-
-
-
-        if standing_vc is not None and not p.vg_restood_this_battle_phase:
-
-            if standing_fl is not None:
-
-                return "FL"
-
-            if standing_fr is not None:
-
-                return "FR"
-
-            return "VC"
-
-
-
-        if standing_vc is not None:
-
-            return "VC"
-
-        if standing_fl is not None:
-
-            return "FL"
-
-        if standing_fr is not None:
-
-            return "FR"
-
+    def get_attack_slot_priority(self, p: PlayerState, slot: str, unit: UnitState) -> Optional[float]:
+        """Override in subclass to assign explicit attack ordering priority between FL and FR (higher attacks first)."""
         return None
 
+    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
 
+        """Universal attack sequencing via UniversalBattlePlanner (supports per-deck hooks)."""
+
+        return UniversalBattlePlanner.pick_next_attacker_slot(self, p)
+
+
+
+    def get_boost_override(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> Optional[bool]:
+        """Override in subclass to force True/False boost for deck-specific card rules."""
+        return None
+
+    def should_save_booster_for_vc_call(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> bool:
+        """Override in subclass if booster should be saved for a post-VC battle-phase call."""
+        return False
 
     def should_boost_attack(
 
@@ -1036,9 +1039,9 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
     ) -> bool:
 
-        """Override in subclass if certain units cannot/should not be boosted."""
+        """Universal boost evaluation via UniversalBattlePlanner (supports per-deck overrides)."""
 
-        return True
+        return UniversalBattlePlanner.should_boost_attack(self, p, slot, attacker_unit, back_cand)
 
 
 
@@ -1089,6 +1092,12 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
 
         self.on_attack_deck(p, opp, attacker, booster=booster)
+
+        if self.effect_registry._by_timing.get("on_attack"):
+            self.effect_registry.resolve_for_card(
+                self.game, self, p, opp, "on_attack",
+                unit=attacker, booster=booster,
+            )
 
 
 
@@ -1145,6 +1154,12 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
         # 2. Deck-specific end of battle triggers
 
         self.on_end_of_battle_deck(p, attacker, booster, back_slot)
+
+        if self.effect_registry._by_timing.get("on_end_of_battle"):
+            self.effect_registry.resolve_for_card(
+                self.game, self, p, self.game.opponent_of(p), "on_end_of_battle",
+                unit=attacker, booster=booster,
+            )
 
 
 
@@ -1227,6 +1242,79 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
     # 7. GUARD STEP HOOKS (CR 10.5)
 
     # =========================================================================
+
+    def get_policy_params(self, p: PlayerState) -> PolicyParams:
+        """Resolves effective PolicyParams (theta): per-player override > class attribute."""
+        override = getattr(p, "policy_params", None)
+        if isinstance(override, PolicyParams):
+            return override
+        if isinstance(override, dict):
+            return PolicyParams.from_dict(override)
+        base = self.policy_params
+        if self.guard_aggression != base.guard_aggression:
+            return base.with_updates(guard_aggression=self.guard_aggression)
+        return base
+
+    def plan_guard_decision(
+        self,
+        defender_p: PlayerState,
+        attacker_p: PlayerState,
+        attacker_unit: UnitState,
+        atk_power: int,
+        cur_def_power: int,
+        atk_crit: int,
+        atk_drive: int,
+        avail_intercepts: List[Tuple[str, UnitState, int]],
+        avail_hand_guards: List[Tuple[CardInstance, int]],
+        *,
+        has_free_elem: bool,
+        has_paid_elem: bool,
+        has_unit_pg: bool,
+        has_special_pg: bool = False,
+        blitz_shield_avail: int = 0,
+        blitz_cost_est: float = 0.85,
+    ) -> GuardPlan:
+        """Computes the optimal guard plan via UniversalGuardSolver."""
+        params = self.get_policy_params(defender_p)
+        return UniversalGuardSolver.plan_guard(
+            self.game,
+            defender_p,
+            attacker_p,
+            attacker_unit,
+            atk_power,
+            cur_def_power,
+            atk_crit,
+            atk_drive,
+            avail_intercepts,
+            avail_hand_guards,
+            has_free_elem=has_free_elem,
+            has_paid_elem=has_paid_elem,
+            has_unit_pg=has_unit_pg,
+            has_special_pg=has_special_pg,
+            blitz_shield_avail=blitz_shield_avail,
+            blitz_cost_est=blitz_cost_est,
+            guard_aggression=params.guard_aggression,
+            params=params,
+        )
+
+    def solve_normal_guard_cover(
+        self,
+        defender_p: PlayerState,
+        needed_shield: int,
+        avail_intercepts: List[Tuple[str, UnitState, int]],
+        avail_hand_guards: List[Tuple[CardInstance, int]],
+        is_lethal: bool,
+    ) -> Optional[GuardCoverSolution]:
+        """Selects the minimum-sacrifice intercept + hand guard subset achieving `needed_shield`."""
+        params = self.get_policy_params(defender_p)
+        return solve_minimal_sacrifice_cover(
+            defender_p,
+            needed_shield,
+            avail_intercepts,
+            avail_hand_guards,
+            is_lethal,
+            params=params,
+        )
 
     def on_when_vg_attacked_auto(
 

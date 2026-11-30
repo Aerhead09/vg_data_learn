@@ -5,8 +5,20 @@ Implements opening hand selection and cost discard prioritization strictly
 following EngineAPI.md and CRCheatsheet.md specifications.
 """
 
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from core.models import CardInstance, PlayerState
+
+_SERAPH_MULLIGAN_SPEC: Dict[str, Any] = {
+    "sort_hand": False,
+    "max_pg": 1,
+    "keep_one_groups": (
+        ("アップグレーダー", "Upgrader"),
+        ("ピュアライト", "Purelight"),
+        ("メルティング・ハート", "Melting Heart"),
+        ("フロウレス・ライラ", "コーナー・シトラス", "ヴェイルメール", "ヴァルトロッサ"),
+        ("リーフル・ロイヤー", "ミューナ"),
+    ),
+}
 
 
 class MulliganDiscardMixin:
@@ -14,51 +26,15 @@ class MulliganDiscardMixin:
 
     mulligan_mixin_called_count: int = 0
 
+    def get_mulligan_spec(self, p: PlayerState) -> Optional[Dict[str, Any]]:
+        return _SERAPH_MULLIGAN_SPEC
+
     def select_mulligan_keeps(
         self, p: PlayerState
     ) -> Tuple[List[CardInstance], List[CardInstance]]:
-        """Keep 1 each of Sentinel, Upgrader, Purelight, G2 beater, and G1 booster / Blitz Order."""
+        """Delegates opening-hand selection to BaseDeckPolicy's UniversalMulliganHelper."""
         MulliganDiscardMixin.mulligan_mixin_called_count += 1
-        keep: List[CardInstance] = []
-        put_back: List[CardInstance] = []
-
-        has_pg = False
-        has_upgrader = False
-        has_g4 = False
-        has_blitz = False
-        has_beater = False
-        has_booster = False
-
-        for c in p.hand:
-            if c.is_trigger:
-                put_back.append(c)
-            elif c.is_sentinel and not has_pg:
-                keep.append(c)
-                has_pg = True
-            elif ("アップグレーダー" in c.name or "Upgrader" in c.name) and not has_upgrader:
-                keep.append(c)
-                has_upgrader = True
-            elif ("ピュアライト" in c.name or "Purelight" in c.name) and not has_g4:
-                keep.append(c)
-                has_g4 = True
-            elif ("メルティング・ハート" in c.name or "Melting Heart" in c.name) and not has_blitz:
-                keep.append(c)
-                has_blitz = True
-            elif (
-                "フロウレス・ライラ" in c.name
-                or "コーナー・シトラス" in c.name
-                or "ヴェイルメール" in c.name
-                or "ヴァルトロッサ" in c.name
-            ) and not has_beater:
-                keep.append(c)
-                has_beater = True
-            elif ("リーフル・ロイヤー" in c.name or "ミューナ" in c.name) and not has_booster:
-                keep.append(c)
-                has_booster = True
-            else:
-                put_back.append(c)
-
-        return keep, put_back
+        return super().select_mulligan_keeps(p)
 
     def deck_specific_discard_score(
         self, p: PlayerState, c: CardInstance, for_stride: bool = False
@@ -101,35 +77,3 @@ class MulliganDiscardMixin:
             return 20
 
         return None
-
-    def choose_discard_card(
-        self, p: PlayerState, for_stride: bool = False, is_guard_step: bool = False
-    ) -> Optional[CardInstance]:
-        """Selects discard fodder while enforcing Ticket: Persona Shield CR 15.5 protection."""
-        is_opponent_turn = (self.game.turn_player_key != p.key)
-        if is_guard_step and is_opponent_turn:
-            candidates = list(p.hand)
-        else:
-            candidates = [
-                c for c in p.hand
-                if not c.is_pseudo_ticket and "Persona Shield" not in c.name
-            ]
-        if not candidates:
-            return None
-
-        def _score_key(c: CardInstance):
-            if c.is_pseudo_ticket:
-                score = 98
-            else:
-                custom = self.deck_specific_discard_score(p, c, for_stride=for_stride)
-                if custom is not None:
-                    score = custom
-                elif c.is_sentinel:
-                    score = -80
-                elif c.is_trigger:
-                    score = 30 if ("Heal" in c.name or "Front" in c.name) else 40
-                else:
-                    score = 50
-            return (-score, -c.base_power, -c.base_grade, c.name, c.uid)
-
-        return min(candidates, key=_score_key)

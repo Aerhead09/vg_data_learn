@@ -21,7 +21,7 @@ class ChronojetPolicy(
     BaseDeckPolicy,
 ):
     """Modularized heuristic policy for Chronojet Dragon (DZ-SS16 Chrono Icon)."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

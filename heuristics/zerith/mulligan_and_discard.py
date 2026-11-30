@@ -1,6 +1,6 @@
 """Zerith Mirazh: Mulligan & Cost Discard Priority Mixin."""
 
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from core.models import CardInstance, PlayerState
 
 _MAGICK_ORDERS = (
@@ -8,6 +8,19 @@ _MAGICK_ORDERS = (
     "促進魔法 ヴォクストール",
     "強化魔法 スタルキング",
 )
+
+_ZERITH_MULLIGAN_SPEC: Dict[str, Any] = {
+    "sort_hand": False,
+    "reject_patterns": _MAGICK_ORDERS,
+    "max_pg": 1,
+    "keep_orders": ("レインダルト",),
+    "max_orders": 1,
+    "card_caps": {
+        "ゼーリス “幻創”": 1,
+        "エィネルク": 1,
+        "フォンタイン": 1,
+    },
+}
 
 
 def _is_mirage(name: str) -> bool:
@@ -21,52 +34,21 @@ class MulliganDiscardMixin:
 
     mulligan_mixin_called_count: int = 0
 
+    def get_mulligan_spec(self, p: PlayerState) -> Optional[Dict[str, Any]]:
+        return _ZERITH_MULLIGAN_SPEC
+
     def select_mulligan_keeps(
         self, p: PlayerState
     ) -> Tuple[List[CardInstance], List[CardInstance]]:
-        """Keep PG, Persona Ride, Einelk, Raindalt, G2 beater; return Triggers, G3 Mirages & 1-of Set Orders."""
+        """Delegates opening-hand selection to BaseDeckPolicy's UniversalMulliganHelper."""
         MulliganDiscardMixin.mulligan_mixin_called_count += 1
-        keep: List[CardInstance] = []
-        put_back: List[CardInstance] = []
-
-        kept_pg = False
-        kept_einelk = False
-        kept_raindalt = False
-        kept_persona = False
-        kept_g2_beater = False
-
-        for c in p.hand:
-            if c.is_trigger:
-                put_back.append(c)
-            elif c.name in _MAGICK_ORDERS:
-                put_back.append(c)
-            elif c.is_sentinel and not kept_pg:
-                keep.append(c)
-                kept_pg = True
-            elif "ゼーリス “幻創”" in c.name and not kept_persona:
-                keep.append(c)
-                kept_persona = True
-            elif "エィネルク" in c.name and not kept_einelk:
-                keep.append(c)
-                kept_einelk = True
-            elif "レインダルト" in c.name and not kept_raindalt:
-                keep.append(c)
-                kept_raindalt = True
-            elif ("フォンタイン" in c.name or "エィネルク" in c.name) and not kept_g2_beater:
-                keep.append(c)
-                kept_g2_beater = True
-            elif c.base_grade >= 3 and _is_mirage(c.name):
-                put_back.append(c)
-            else:
-                put_back.append(c)
-
-        return keep, put_back
+        return super().select_mulligan_keeps(p)
 
     def deck_specific_discard_score(
         self, p: PlayerState, c: CardInstance, for_stride: bool = False
     ) -> Optional[int]:
         """Higher score = discarded first."""
-        is_opponent_turn = (self.game.turn_player_key != p.key)
+        is_opponent_turn = (self.game is not None and self.game.turn_player_key != p.key)
         if is_opponent_turn:
             if "レインダルト" in c.name:
                 return 98
@@ -102,35 +84,3 @@ class MulliganDiscardMixin:
         if c.is_trigger:
             return 30
         return None
-
-    def choose_discard_card(
-        self, p: PlayerState, for_stride: bool = False, is_guard_step: bool = False
-    ) -> Optional[CardInstance]:
-        """Selects discard fodder while enforcing Ticket: Persona Shield CR 15.5 protection."""
-        is_opponent_turn = (self.game.turn_player_key != p.key)
-        if is_guard_step and is_opponent_turn:
-            candidates = list(p.hand)
-        else:
-            candidates = [
-                c for c in p.hand
-                if not c.is_pseudo_ticket and "Persona Shield" not in c.name
-            ]
-        if not candidates:
-            return None
-
-        def _score_key(c: CardInstance):
-            if c.is_pseudo_ticket:
-                score = 98
-            else:
-                custom = self.deck_specific_discard_score(p, c, for_stride=for_stride)
-                if custom is not None:
-                    score = custom
-                elif c.is_sentinel:
-                    score = -80
-                elif c.is_trigger:
-                    score = 30 if ("Heal" in c.name or "Front" in c.name) else 40
-                else:
-                    score = 50
-            return (-score, -c.base_power, -c.base_grade, c.name, c.uid)
-
-        return min(candidates, key=_score_key)

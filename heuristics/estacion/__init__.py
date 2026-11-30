@@ -26,7 +26,7 @@ class EstacionPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Estacion "Kachidoki" combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

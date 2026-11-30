@@ -17,6 +17,8 @@ Usage examples:
 """
 
 import argparse
+import glob
+import json
 import os
 import sys
 import time
@@ -31,6 +33,7 @@ import config
 from ga import (
     EvaluationResult,
     GenericGAOptimizer,
+    PolicyThetaTuner,
     get_spec,
     list_specs,
     save_generic_champion_and_history,
@@ -247,8 +250,96 @@ def main(argv: Optional[Sequence[str]] = None):
         default=None,
         help="Output JSON filename under reports/ for evolution history",
     )
+    parser.add_argument(
+        "--selection-mode",
+        type=str,
+        choices=["scalar", "nsga2"],
+        default="scalar",
+        help="Selection strategy: 'scalar' (weighted Mean+Min WR) or 'nsga2' (Pareto front) (default: scalar)",
+    )
+    parser.add_argument(
+        "--surrogate",
+        action="store_true",
+        help="Enable Surrogate-Assisted GA pre-screening before Stage 1 Monte Carlo",
+    )
+    parser.add_argument(
+        "--surrogate-pool-factor",
+        type=int,
+        default=3,
+        help="Oversampling multiplier for surrogate pre-screening pool (default: 3)",
+    )
+    parser.add_argument(
+        "--surrogate-explore-ratio",
+        type=float,
+        default=0.25,
+        help="Random exploration fraction kept during surrogate pre-screening (default: 0.25)",
+    )
+    parser.add_argument(
+        "--surrogate-history",
+        nargs="*",
+        default=[],
+        help="Optional history JSON file(s) or glob patterns under reports/ to warm-start surrogate model",
+    )
+    parser.add_argument(
+        "--tune-policy",
+        type=str,
+        default=None,
+        help="Run PolicyThetaTuner (Phase 2A) for the given deck profile key instead of decklist GA",
+    )
 
     args = parser.parse_args(argv)
+
+    if args.tune_policy:
+        spec = get_spec(args.target)
+        opponents = (
+            list(spec.full_meta_opponents)
+            if args.full_meta
+            else (list(args.opponents) if args.opponents else list(spec.default_opponents))
+        )
+        m_per_opp = spec.default_stage1_matches if args.stage1_matches is None else args.stage1_matches
+        print("=" * 92)
+        print(f"   UNIVERSAL POLICY THETA TUNER (Phase 2A) | PROFILE: {args.tune_policy}")
+        print(f"   Iterations: {args.generations} | Pop: {args.pop_size} | Matches/Opp: {m_per_opp} | Workers: {args.workers}")
+        print(f"   Opponents: {', '.join(opponents)}")
+        print("=" * 92)
+        tuner = PolicyThetaTuner(
+            deck_profile_key=args.tune_policy,
+            opponents=opponents,
+            matches_per_opp=m_per_opp,
+            iterations=args.generations,
+            pop_size=args.pop_size,
+            min_wr_weight=args.min_wr_weight,
+            seed=args.seed,
+            workers=args.workers,
+            rotate_seeds=args.rotate_seeds,
+        )
+        base_res, best_res = tuner.optimize(
+            iter_cb=lambda it, r, sig: print(
+                f"  [Iter {it:02d}] Fit={r.fitness*100:.2f}% | Mean={r.mean_wr*100:.2f}% | "
+                f"Min={r.min_wr*100:.2f}% | sigma={sig:.3f}"
+            )
+        )
+        print("-" * 92)
+        print(f"Baseline Theta Fit: {base_res.fitness*100:.2f}% (Mean={base_res.mean_wr*100:.2f}%, Min={base_res.min_wr*100:.2f}%)")
+        print(f"Best     Theta Fit: {best_res.fitness*100:.2f}% (Mean={best_res.mean_wr*100:.2f}%, Min={best_res.min_wr*100:.2f}%)")
+        out_name = args.history_filename or f"theta_tuning_{args.tune_policy}.json"
+        out_path = config.REPORTS_DIR / out_name
+        out_path.write_text(
+            json.dumps(
+                {
+                    "deck_profile_key": args.tune_policy,
+                    "opponents": opponents,
+                    "baseline_fitness": round(base_res.fitness, 4),
+                    "best_fitness": round(best_res.fitness, 4),
+                    "best_params": best_res.params.to_dict(),
+                    "iterations": tuner.history,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        print(f"Saved Theta Tuning Report: {out_path}")
+        return
 
     if args.list_targets:
         print("Registered GA Targets:")
@@ -282,6 +373,11 @@ def main(argv: Optional[Sequence[str]] = None):
     profile_key = args.profile_key or spec.default_profile_key
     history_filename = args.history_filename or spec.default_history_filename
 
+    surrogate_paths: List[str] = []
+    for pat in args.surrogate_history:
+        expanded = sorted(glob.glob(pat))
+        surrogate_paths.extend(expanded if expanded else [pat])
+
     print("=" * 92)
     print(f"   GENETIC ALGORITHM DECK OPTIMIZER | TARGET: {spec.display_name.upper()} ({spec.name})")
     print("=" * 92)
@@ -293,7 +389,7 @@ def main(argv: Optional[Sequence[str]] = None):
     print(
         f"Stage 1: {stage1_matches} matches/opp | Stage 2: +{stage2_matches} matches/opp | "
         f"Mutation: {args.mutation_rate*100:.0f}% (Hyper: {args.hypermutation_rate*100:.0f}%) | "
-        f"Fitness: {(1.0-args.min_wr_weight)*100:.0f}% Mean WR + {args.min_wr_weight*100:.0f}% Min WR"
+        f"Selection: {args.selection_mode.upper()} | Surrogate: {'ON' if args.surrogate else 'OFF'}"
     )
     print(
         f"Anti-Overfit     : RotateSeeds={args.rotate_seeds} | SeedCap={max_seed_ratio*100:.0f}% (minL1={args.min_seed_distance}) | "
@@ -331,6 +427,11 @@ def main(argv: Optional[Sequence[str]] = None):
         holdout_matches=args.holdout_matches,
         holdout_top_k=args.holdout_top_k,
         holdout_opponents=holdout_opponents,
+        selection_mode=args.selection_mode,
+        use_surrogate=args.surrogate,
+        surrogate_pool_factor=args.surrogate_pool_factor,
+        surrogate_explore_ratio=args.surrogate_explore_ratio,
+        surrogate_history_paths=surrogate_paths or None,
     )
 
     def _gen_callback(gen: int, ranked: List[EvaluationResult], elapsed: float):
@@ -392,6 +493,16 @@ def main(argv: Optional[Sequence[str]] = None):
     for card_name, count in champion.chromosome.to_main_deck().items():
         print(f"  {count}x {card_name}")
 
+    if optimizer.pareto_front and args.selection_mode == "nsga2":
+        print("\n" + "-" * 92)
+        print(f"PARETO FRONT (NSGA-II: {len(optimizer.pareto_front)} non-dominated builds)")
+        for idx, pf in enumerate(optimizer.pareto_front, start=1):
+            print(
+                f"  Pareto #{idx}: Mean={pf.mean_wr*100:5.2f}% | Min={pf.min_wr*100:5.2f}% | "
+                f"Fit={pf.fitness*100:5.2f}% | {pf.chromosome.short_summary()}"
+            )
+        print("-" * 92)
+
     saved = save_generic_champion_and_history(
         spec=spec,
         champion=champion,
@@ -402,6 +513,8 @@ def main(argv: Optional[Sequence[str]] = None):
         history_filename=history_filename,
         max_copy_overrides=max_copy_overrides,
         holdout_summary=optimizer.holdout_summary,
+        pareto_front=optimizer.pareto_front,
+        selection_mode=args.selection_mode,
     )
     print(f"\nSaved Evolution History JSON : {saved['history_json']}")
     if "deck_json" in saved:

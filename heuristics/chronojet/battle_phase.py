@@ -32,24 +32,20 @@ class BattlePhaseMixin:
                     u.effective_grade = 0
                     break
 
-        def _st(u: Optional[UnitState]) -> Optional[UnitState]:
-            return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
-
+        st = lambda u: u is not None and not u.rested and not getattr(u, "cannot_attack", False)
         for s in _FRONT:
-            if (u := _st(p.rc.get(s))) is not None and "アップストリーム" in u.card.name:
+            if st(p.rc.get(s)) and "アップストリーム" in p.rc[s].card.name:
                 return s
-        if _st(p.vc) is not None:
-            return "VC"
-        return next((s for s in _FRONT if _st(p.rc.get(s)) is not None), None)
+        return "VC" if st(p.vc) else next((s for s in _FRONT if st(p.rc.get(s))), None)
 
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState) -> bool:
-        if slot == "VC" or ("ジジ" in booster.card.name and p.stridden_this_turn):
+    def get_boost_override(self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState) -> Optional[bool]:
+        if "ジジ" in booster.card.name and p.stridden_this_turn:
             return True
-        if "アップストリーム" in attacker.card.name:
+        if slot != "VC" and "アップストリーム" in attacker.card.name and self.game is not None:
             opp = self.game.opponent_of(p)
             def_p = self.game.get_unit_power(opp, opp.vc, is_turn_player=False) if (opp and opp.vc) else 13000
             return self.game.get_unit_power(p, attacker, True) < def_p
-        return True
+        return None
 
     def _battle_faterider(self, p: PlayerState, attacker: UnitState, booster: Optional[UnitState]):
         g, c = self.game, attacker.card

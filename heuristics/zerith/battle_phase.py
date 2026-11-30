@@ -16,45 +16,25 @@ def _is_mirage(name: str) -> bool:
 class BattlePhaseMixin:
     """Handles 5-attack restand sequencing, booster conservation, Fontaine AUTO & Zerith restand."""
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
-        """Attack order: restandable FL/FR first -> VC -> remaining FL/FR."""
-        if getattr(p, "battles_this_turn", 0) >= MAX_ATTACKS_PER_TURN:
-            return None
+    MAX_ATTACKS_PER_TURN = MAX_ATTACKS_PER_TURN
 
-        def _standing(u: Optional[UnitState]) -> Optional[UnitState]:
-            return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
+    def should_attack_vc_first(self, p: PlayerState) -> bool:
+        return not (p.vg_has_name("ゼーリス “幻創”") and p.face_up_damage_count >= 1)
 
-        can_restand = p.vg_has_name("ゼーリス “幻創”") and p.face_up_damage_count >= 1
-        if _standing(p.vc) is not None and can_restand:
-            for s in ("FL", "FR"):
-                u = _standing(p.rc.get(s))
-                if u is not None and s in p.crimson_moon_markers and u.card.base_grade == 3 and _is_mirage(u.card.name):
-                    return s
-            for s in ("FL", "FR"):
-                if _standing(p.rc.get(s)) is not None:
-                    return s
-            return "VC"
+    def get_attack_slot_priority(self, p: PlayerState, slot: str, unit: UnitState) -> Optional[float]:
+        if slot in p.crimson_moon_markers and unit.card.base_grade == 3 and _is_mirage(unit.card.name):
+            return 100.0
+        return 10.0
 
-        if _standing(p.vc) is not None:
-            return "VC"
-
-        for s in ("FL", "FR"):
-            if _standing(p.rc.get(s)) is not None:
-                return s
-
-        return None
-
-    def should_boost_attack(
-        self, p: PlayerState, slot: str, attacker_u: UnitState, booster_u: UnitState
-    ) -> bool:
-        if booster_u.rested:
-            return False
+    def get_boost_override(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> Optional[bool]:
         if slot == "VC":
             return True
         if (
             slot in p.crimson_moon_markers
-            and attacker_u.card.base_grade == 3
-            and _is_mirage(attacker_u.card.name)
+            and attacker_unit.card.base_grade == 3
+            and _is_mirage(attacker_unit.card.name)
             and p.vc is not None
             and not p.vc.rested
             and p.vg_has_name("ゼーリス “幻創”")
@@ -63,12 +43,12 @@ class BattlePhaseMixin:
             b_slot = "BL" if slot == "FL" else "BR"
             if (
                 b_slot in p.crimson_moon_markers
-                and booster_u.card.base_grade == 3
-                and _is_mirage(booster_u.card.name)
+                and back_cand.card.base_grade == 3
+                and _is_mirage(back_cand.card.name)
             ):
                 return True
             return False
-        return True
+        return None
 
     def on_attack_deck(
         self, p: PlayerState, opp: PlayerState, attacker: UnitState, booster: Optional[UnitState] = None

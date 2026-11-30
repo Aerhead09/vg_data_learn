@@ -415,6 +415,9 @@ class PlayerState:
         self.rg_drive_check_performed_this_turn: bool = False
         self.amartinoa_ot_active_turn: bool = False
 
+        # Optional per-player policy parameter vector (Phase 2A theta tuning / co-evolution)
+        self.policy_params: Optional[Any] = profile_data.get("policy_params")
+
         # Telemetry per card name for this game
 
         self.drawn_set_this_game: set = set()

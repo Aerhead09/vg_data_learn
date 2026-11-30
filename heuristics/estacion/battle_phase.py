@@ -80,9 +80,9 @@ class BattlePhaseMixin:
             return "FR"
         return "FL" if fl_u is not None else None
 
-    def should_boost_attack(
+    def get_boost_override(
         self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
-    ) -> bool:
+    ) -> Optional[bool]:
         """Save BL booster for the 4th attack when VC will superior-call a new attacker to FL."""
         if (
             slot == "FL" and p.vc is not None and not p.vc.rested
@@ -90,7 +90,7 @@ class BattlePhaseMixin:
             and self._battle_has_blast_token(p) and self._battle_has_blast_target(p)
         ):
             return False
-        return True
+        return None
 
     def on_attack_deck(
         self, p: PlayerState, opp: PlayerState, attacker: UnitState, booster: Optional[UnitState] = None

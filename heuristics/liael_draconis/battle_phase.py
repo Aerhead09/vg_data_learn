@@ -17,40 +17,26 @@ MAX_ATTACKS_PER_TURN = 6
 class BattlePhaseMixin:
     """Multi-attack sequencing, Draconis/Amorta VG bind-call, Gabwelius drive, and Divine Skill."""
 
-    def _battle_standing(self, u: Optional[UnitState]) -> Optional[UnitState]:
-        return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
+    MAX_ATTACKS_PER_TURN = MAX_ATTACKS_PER_TURN
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
-        """Attack order: Almov column -> Gabwelius RG drive -> Kikil -> Urte -> other RGs -> VC."""
-        if getattr(p, "battles_this_turn", 0) >= MAX_ATTACKS_PER_TURN:
-            return None
+    def get_attack_slot_priority(self, p: PlayerState, slot: str, unit: UnitState) -> Optional[float]:
+        """Attack order: Almov column -> Gabwelius RG drive -> Kikil -> Urte -> other RGs."""
+        back_slot = {"FL": "BL", "FR": "BR"}.get(slot)
+        back = p.rc.get(back_slot) if back_slot else None
+        if back is not None and not back.rested and has_any(back.card.name, ALMOV):
+            return 100.0
+        if has_any(unit.card.name, GAB) and unit.called_by_vg_ability and not getattr(p, "rg_drive_check_performed_this_turn", False):
+            return 80.0
+        if has_any(unit.card.name, KIKIL):
+            return 60.0
+        if has_any(unit.card.name, URTE):
+            return 40.0
+        return 20.0
 
-        rgs = []
-        for s in FRONT_SLOTS:
-            u = self._battle_standing(p.rc.get(s))
-            if u is None:
-                continue
-            back = p.rc.get("BL" if s == "FL" else "BR")
-            if back is not None and not back.rested and has_any(back.card.name, ALMOV):
-                pri = 0
-            elif has_any(u.card.name, GAB) and u.called_by_vg_ability and not getattr(p, "rg_drive_check_performed_this_turn", False):
-                pri = 1
-            elif has_any(u.card.name, KIKIL):
-                pri = 2
-            elif has_any(u.card.name, URTE):
-                pri = 3
-            else:
-                pri = 4
-            rgs.append((pri, s))
-
-        if rgs:
-            rgs.sort()
-            return rgs[0][1]
-        return "VC" if self._battle_standing(p.vc) is not None else None
-
-    def should_boost_attack(
+    def get_boost_override(
         self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
-    ) -> bool:
+    ) -> Optional[bool]:
+        """Always boost VC and Almov; hold Guragaon boost before Divine VG call if damage face-down."""
         if slot == "VC" or has_any(back_cand.card.name, ALMOV):
             return True
         if (
@@ -59,7 +45,7 @@ class BattlePhaseMixin:
             and p.vc is not None and not p.vc.rested and p.face_down_damage_count > 0
         ):
             return False
-        return True
+        return None
 
     def _battle_divine_candidate(self, p: PlayerState, opp: Optional[PlayerState]):
         return pick_divine_candidate(self.game, p, opp)

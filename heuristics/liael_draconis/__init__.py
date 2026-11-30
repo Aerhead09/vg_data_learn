@@ -26,7 +26,7 @@ class LiaelDraconisPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Fated One of Sacred Time, Liael=Draconis combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

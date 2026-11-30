@@ -5,8 +5,20 @@ Implements opening hand selection and cost discard prioritization strictly
 following EngineAPI.md and CRCheatsheet.md specifications.
 """
 
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from core.models import CardInstance, PlayerState
+
+_VARGA_MULLIGAN_SPEC: Dict[str, Any] = {
+    "sort_hand": False,
+    "reject_patterns": ("煌結晶", "Fire Regalis"),
+    "max_pg": 1,
+    "card_caps": {
+        "ヴァルガ": 1,
+        "シュウラ": 1,
+        "ベリジェアクロ": 1,
+        "ゴジョー": 1,
+    },
+}
 
 
 class MulliganDiscardMixin:
@@ -14,41 +26,15 @@ class MulliganDiscardMixin:
 
     mulligan_mixin_called_count: int = 0
 
+    def get_mulligan_spec(self, p: PlayerState) -> Optional[Dict[str, Any]]:
+        return _VARGA_MULLIGAN_SPEC
+
     def select_mulligan_keeps(
         self, p: PlayerState
     ) -> Tuple[List[CardInstance], List[CardInstance]]:
-        """Opening hand mulligan: reject triggers & orders; keep 1 Varga, PG, Shuura, Belligeacro, Gojo."""
+        """Delegates opening-hand selection to BaseDeckPolicy's UniversalMulliganHelper."""
         MulliganDiscardMixin.mulligan_mixin_called_count += 1
-        keep: List[CardInstance] = []
-        put_back: List[CardInstance] = []
-        has_g3_varga = False
-        has_pg = False
-        has_shura = False
-        has_belli = False
-        has_gojo = False
-
-        for c in p.hand:
-            if c.is_trigger or "煌結晶" in c.name or "Fire Regalis" in c.name:
-                put_back.append(c)
-            elif "ヴァルガ" in c.name and not has_g3_varga:
-                has_g3_varga = True
-                keep.append(c)
-            elif c.is_sentinel and not has_pg:
-                has_pg = True
-                keep.append(c)
-            elif "シュウラ" in c.name and not has_shura:
-                has_shura = True
-                keep.append(c)
-            elif "ベリジェアクロ" in c.name and not has_belli:
-                has_belli = True
-                keep.append(c)
-            elif "ゴジョー" in c.name and not has_gojo:
-                has_gojo = True
-                keep.append(c)
-            else:
-                put_back.append(c)
-
-        return keep, put_back
+        return super().select_mulligan_keeps(p)
 
     def deck_specific_discard_score(
         self, p: PlayerState, c: CardInstance, for_stride: bool = False
@@ -100,35 +86,3 @@ class MulliganDiscardMixin:
         if "ヴァルガ" in c.name and sum(1 for x in p.hand if "ヴァルガ" in x.name) > 1:
             return 85
         return None
-
-    def choose_discard_card(
-        self, p: PlayerState, for_stride: bool = False, is_guard_step: bool = False
-    ) -> Optional[CardInstance]:
-        """Selects discard fodder while enforcing Ticket: Persona Shield CR 15.5 protection on own turn."""
-        is_opponent_turn = (self.game.turn_player_key != p.key)
-        if is_guard_step and is_opponent_turn:
-            candidates = list(p.hand)
-        else:
-            candidates = [
-                c for c in p.hand
-                if not c.is_pseudo_ticket and "Persona Shield" not in c.name
-            ]
-        if not candidates:
-            return None
-
-        def _score_key(c: CardInstance):
-            if c.is_pseudo_ticket or "Persona Shield" in c.name:
-                score = 98
-            else:
-                custom = self.deck_specific_discard_score(p, c, for_stride=for_stride)
-                if custom is not None:
-                    score = custom
-                elif c.is_sentinel:
-                    score = -80
-                elif c.is_trigger:
-                    score = 30 if ("Heal" in c.name or "Front" in c.name) else 40
-                else:
-                    score = 50
-            return (-score, -c.base_power, -c.base_grade, c.name, c.uid)
-
-        return min(candidates, key=_score_key)

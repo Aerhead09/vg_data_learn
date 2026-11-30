@@ -66,19 +66,26 @@ class BattlePhaseMixin:
             return ready[0][0]
         return None
 
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState) -> bool:
-        if booster is None or booster.rested or not self.game.can_unit_boost(p, booster):
-            return False
-        if slot == "VC" or getattr(attacker, "stood_by_ability_this_turn", False):
+    def get_boost_override(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> Optional[bool]:
+        if slot == "VC" or getattr(attacker_unit, "stood_by_ability_this_turn", False):
             return True
-        will_restand = p.vc is not None and not p.vc.rested and _NIRV in p.vc.card.name and self.game.can_pay_cb(p, 1) and self.game.is_x_overdress_active(attacker)
-        booster_restands = any(k in booster.card.name for k in _TAL_PD) and any((u := p.rc.get(fs)) is not None and _STRA in u.card.name and self.game.is_x_overdress_active(u) for fs in _FR) and self.game.can_pay_cb(p, 2) and self.game.opponent_of(p).vg_grade() >= 3
+        will_restand = (
+            p.vc is not None and not p.vc.rested and _NIRV in p.vc.card.name
+            and self.game.can_pay_cb(p, 1) and self.game.is_x_overdress_active(attacker_unit)
+        )
+        booster_restands = (
+            any(k in back_cand.card.name for k in _TAL_PD)
+            and any((u := p.rc.get(fs)) is not None and _STRA in u.card.name and self.game.is_x_overdress_active(u) for fs in _FR)
+            and self.game.can_pay_cb(p, 2) and self.game.opponent_of(p).vg_grade() >= 3
+        )
         if will_restand and not booster_restands:
             opp = self.game.opponent_of(p)
             opp_pow = self.game.get_unit_power(opp, opp.vc, is_turn_player=False) if opp.vc else 10000
-            if self._battle_est_power(p, attacker) >= opp_pow:
+            if self._battle_est_power(p, attacker_unit) >= opp_pow:
                 return False
-        return True
+        return None
 
     def _battle_stra_stand(self, p: PlayerState, opp: PlayerState, stra: UnitState, already_planned=()) -> None:
         if opp.vg_grade() < 3 or not self.game.can_pay_cb(p, 1):
