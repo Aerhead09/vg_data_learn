@@ -21,7 +21,7 @@ class AltmilePolicy(
     BaseDeckPolicy,
 ):
     """Modularized heuristic policy for Blue Sky Knight, Altmile (DZ-SS20)."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

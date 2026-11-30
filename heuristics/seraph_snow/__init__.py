@@ -26,7 +26,7 @@ class SeraphSnowPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Aurora Battle Princess (Seraph Purelight) combining 5 phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

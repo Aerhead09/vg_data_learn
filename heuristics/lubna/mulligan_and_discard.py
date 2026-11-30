@@ -86,35 +86,3 @@ class MulliganDiscardMixin:
         if c.is_trigger:
             return 20
         return None
-
-    def choose_discard_card(
-        self, p: PlayerState, for_stride: bool = False, is_guard_step: bool = False
-    ) -> Optional[CardInstance]:
-        """Selects discard fodder while enforcing Ticket: Persona Shield CR 3.10.2 protection on own turn."""
-        is_opponent_turn = (self.game.turn_player_key != p.key)
-        if is_guard_step and is_opponent_turn:
-            candidates = list(p.hand)
-        else:
-            candidates = [
-                c for c in p.hand
-                if not c.is_pseudo_ticket and "Persona Shield" not in c.name
-            ]
-        if not candidates:
-            return None
-
-        def _score_key(c: CardInstance):
-            if c.is_pseudo_ticket:
-                score = 98
-            else:
-                custom = self.deck_specific_discard_score(p, c, for_stride=for_stride)
-                if custom is not None:
-                    score = custom
-                elif c.is_sentinel:
-                    score = -80
-                elif c.is_trigger:
-                    score = 30 if ("Heal" in c.name or "Front" in c.name) else 40
-                else:
-                    score = 50
-            return (-score, -c.base_power, -c.base_grade, c.name, c.uid)
-
-        return min(candidates, key=_score_key)

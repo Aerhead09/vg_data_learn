@@ -26,7 +26,7 @@ class ZerithPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Arch-Mage of Crimson Moon, Zerith 'Mirazh' combining 5 phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

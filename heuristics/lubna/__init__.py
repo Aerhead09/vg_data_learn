@@ -26,7 +26,7 @@ class LubnaPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Lubna & Santhi combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

@@ -26,7 +26,7 @@ class BavsargraPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Bavsargra Aksayya (1B1KJY + Bonds Beyond Despair, Trickmoon)."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

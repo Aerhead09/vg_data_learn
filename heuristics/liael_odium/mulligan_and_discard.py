@@ -1,9 +1,20 @@
 """Liael=Odium: Mulligan, Discard Scoring & Laela Discard-Call Mixin."""
 
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from core.models import CardInstance, PlayerState
 
 _BACK_SLOTS = ("BL", "BC", "BR")
+
+_ODIUM_MULLIGAN_SPEC: Dict[str, Any] = {
+    "sort_hand": False,
+    "max_pg": 1,
+    "keep_orders": ("断罪", "Distorted"),
+    "max_orders": 1,
+    "keep_one_groups": (
+        ("アニムス", "Animus"),
+        ("アナクロノス", "ウルト", "アヴァリス"),
+    ),
+}
 
 
 class MulliganDiscardMixin:
@@ -45,38 +56,15 @@ class MulliganDiscardMixin:
             return True
         return False
 
+    def get_mulligan_spec(self, p: PlayerState) -> Optional[Dict[str, Any]]:
+        return _ODIUM_MULLIGAN_SPEC
+
     def select_mulligan_keeps(
         self, p: PlayerState
     ) -> Tuple[List[CardInstance], List[CardInstance]]:
-        """Opening hand mulligan: reject triggers; keep 1 PG, 1 Distorted Bane, 1 Animus, 1 beater."""
+        """Delegates opening-hand selection to BaseDeckPolicy's UniversalMulliganHelper."""
         MulliganDiscardMixin.mulligan_mixin_called_count += 1
-        keep: List[CardInstance] = []
-        put_back: List[CardInstance] = []
-
-        has_pg = False
-        has_order = False
-        has_animus = False
-        has_beater = False
-
-        for c in p.hand:
-            if c.is_trigger:
-                put_back.append(c)
-            elif c.is_sentinel and not has_pg:
-                keep.append(c)
-                has_pg = True
-            elif ("断罪" in c.name or "Distorted" in c.name) and not has_order:
-                keep.append(c)
-                has_order = True
-            elif ("アニムス" in c.name or "Animus" in c.name) and not has_animus:
-                keep.append(c)
-                has_animus = True
-            elif ("アナクロノス" in c.name or "ウルト" in c.name or "アヴァリス" in c.name) and not has_beater:
-                keep.append(c)
-                has_beater = True
-            else:
-                put_back.append(c)
-
-        return keep, put_back
+        return super().select_mulligan_keeps(p)
 
     def deck_specific_discard_score(
         self, p: PlayerState, c: CardInstance, for_stride: bool = False
@@ -89,7 +77,7 @@ class MulliganDiscardMixin:
         if c.is_trigger:
             return -50
 
-        is_opponent_turn = (self.game.turn_player_key != p.key)
+        is_opponent_turn = (self.game is not None and self.game.turn_player_key != p.key)
         liael_copies = sum(
             1 for hc in p.hand if ("アニムス" in hc.name or "オディウム" in hc.name)
         )
@@ -127,29 +115,3 @@ class MulliganDiscardMixin:
                 return 60 if liael_copies >= 2 else 15
             return 65
         return None
-
-    def choose_discard_card(
-        self, p: PlayerState, for_stride: bool = False, is_guard_step: bool = False
-    ) -> Optional[CardInstance]:
-        """Selects discard fodder while enforcing Ticket: Persona Shield CR 15.5 protection on own turn."""
-        is_opponent_turn = (self.game.turn_player_key != p.key)
-        candidates = list(p.hand) if (is_guard_step and is_opponent_turn) else self._mulligan_discardable_hand(p)
-        if not candidates:
-            return None
-
-        def _score_key(c: CardInstance):
-            if self._mulligan_is_ticket(c):
-                score = 98
-            else:
-                custom = self.deck_specific_discard_score(p, c, for_stride=for_stride)
-                if custom is not None:
-                    score = custom
-                elif c.is_sentinel:
-                    score = -80
-                elif c.is_trigger:
-                    score = -50
-                else:
-                    score = 50
-            return (-score, -c.base_power, -c.base_grade, c.name, c.uid)
-
-        return min(candidates, key=_score_key)

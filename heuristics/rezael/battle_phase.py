@@ -58,11 +58,11 @@ class BattlePhaseMixin:
             return "FL" if fl else ("FR" if fr else "VC")
         return "VC" if vc else ("FR" if swap else ("FL" if fl else ("FR" if fr else None)))
 
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState) -> bool:
+    def get_boost_override(self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState) -> Optional[bool]:
         """Hold Dissection for VC CC1; hold Flower Rain for Refistol."""
         vc, bn, an = p.vc, back_cand.card.name, attacker_unit.card.name
         if not vc or vc.rested:
-            return True
+            return None
         if slot != "VC" and bn == _DIS and not p.dissection_cc_used_turn and len(p.soul) >= 2:
             if p.face_down_damage_count > 0 or (vc.card.name == _VER and p.face_up_damage_count >= 1):
                 return False
@@ -70,7 +70,7 @@ class BattlePhaseMixin:
             opp = self.game.opponent_of(p)
             if opp.vc and self.game.get_unit_power(p, attacker_unit, True) >= self.game.get_unit_power(opp, opp.vc, False):
                 return False
-        return True
+        return None
 
     def _battle_g3_call(self, p: PlayerState, c: CardInstance):
         g, lim = self.game, len(p.damage)

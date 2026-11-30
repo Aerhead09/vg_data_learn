@@ -26,7 +26,7 @@ class AichiPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Aichi Icon (maxtune_aichi) combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

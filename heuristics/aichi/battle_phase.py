@@ -35,19 +35,15 @@ def _add_hand_stat(g, p: PlayerState, card: CardInstance, src: str):
 class BattlePhaseMixin:
     """Stateless Mixin handling Battle Phase sequencing, On-Attack, and EOB."""
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
-        """Attack order: FL -> FR -> VC -> restood FL/FR, capped at MAX_ATTACKS_PER_TURN."""
-        if getattr(p, "battles_this_turn", 0) >= MAX_ATTACKS_PER_TURN:
-            return None
-        r = lambda u: u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
-        fl, fr, vc = r(p.rc.get("FL")), r(p.rc.get("FR")), r(p.vc)
-        if vc is not None and not getattr(p, "vg_restood_this_battle_phase", False):
-            return "FL" if fl else ("FR" if fr else "VC")
-        return "VC" if vc else ("FL" if fl else ("FR" if fr else None))
+    MAX_ATTACKS_PER_TURN = MAX_ATTACKS_PER_TURN
 
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState) -> bool:
+    def get_boost_override(
+        self, p: PlayerState, slot: str, attacker_unit: UnitState, back_cand: UnitState
+    ) -> Optional[bool]:
         """Alfred [CONT](VC): This unit cannot be boosted."""
-        return not (slot == "VC" and attacker_unit.card.name == _ALF)
+        if slot == "VC" and attacker_unit.card.name == _ALF:
+            return False
+        return None
 
     def _battle_best_ssd_column(self, p: PlayerState, predict_all: bool = False) -> Tuple[str, str]:
         best_col, best_key = ("FL", "BL"), (-1, -1)

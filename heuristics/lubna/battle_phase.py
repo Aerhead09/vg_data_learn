@@ -39,9 +39,6 @@ class BattlePhaseMixin:
             return "VC"
         return next((s for s in ("FL", "FR") if _ok(p.rc.get(s))), None)
 
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState) -> bool:
-        return True
-
     def on_attack_deck(
         self, p: PlayerState, opp: PlayerState, attacker: UnitState, booster: Optional[UnitState] = None
     ):

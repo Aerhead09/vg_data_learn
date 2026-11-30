@@ -1,6 +1,6 @@
 """Nirvana Bagarvan (266KX6) - Mulligan, Discard Scoring & On-Discard AUTOs."""
 
-from typing import List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 from core.models import PlayerState, CardInstance
 
 _NIRV = "ニルヴァーナ"
@@ -45,34 +45,27 @@ def _pds(zone: List[CardInstance], arg_first: bool = False) -> List[CardInstance
     return _srt([c for c in zone if _is_pd(c) and not c.is_sentinel], lambda c: (0 if _ARG in c.name else 1) if arg_first else (0 if _APA in c.name else 1))
 
 
+_NIRVANA_MULLIGAN_SPEC: Dict[str, Any] = {
+    "sort_hand": False,
+    "max_pg": 1,
+    "max_orders": 0,
+    "card_caps": {
+        _ARS: 2,
+        _BLESS: 1,
+        _APA: 1,
+        _CINDI: 1,
+        _NIRV: 1,
+        _STRA: 1,
+        _ARG: 1,
+    },
+}
+
+
 class MulliganDiscardMixin:
     """Mulligan keeps, discard priority scoring (HIGHER = discard first), and on-discard AUTOs."""
 
-    def select_mulligan_keeps(self, p: PlayerState) -> Tuple[List[CardInstance], List[CardInstance]]:
-        keep: List[CardInstance] = []
-        put_back: List[CardInstance] = []
-        cnt = {}
-        limits = [
-            (_ARS, 2), (_BLESS, 1), (_APA, 1), (_CINDI, 1),
-            (_NIRV, 1), (_STRA, 1), (_ARG, 1),
-        ]
-        for c in p.hand:
-            if c.is_trigger or c.is_order:
-                put_back.append(c)
-            elif c.is_sentinel and cnt.get("pg", 0) < 1:
-                keep.append(c)
-                cnt["pg"] = 1
-            else:
-                matched = False
-                for key, lim in limits:
-                    if key in c.name and cnt.get(key, 0) < lim:
-                        keep.append(c)
-                        cnt[key] = cnt.get(key, 0) + 1
-                        matched = True
-                        break
-                if not matched:
-                    put_back.append(c)
-        return keep, put_back
+    def get_mulligan_spec(self, p: PlayerState) -> Optional[Dict[str, Any]]:
+        return _NIRVANA_MULLIGAN_SPEC
 
     def deck_specific_discard_score(
         self, p: PlayerState, c: CardInstance, for_stride: bool = False, is_guard_step: bool = False

@@ -26,7 +26,7 @@ class LiciafellPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Moonflower Stealth Princess, Lisciafael 'Fantome'."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

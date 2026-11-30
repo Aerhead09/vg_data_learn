@@ -26,7 +26,7 @@ class NirvanaPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Chakrabarthi Deity Dragon, Nirvana Bagarvan (266KX6)."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

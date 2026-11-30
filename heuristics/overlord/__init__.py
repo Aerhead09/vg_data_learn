@@ -26,7 +26,7 @@ class OverlordPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Dragonic Overlord / Vortex Dragon combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [

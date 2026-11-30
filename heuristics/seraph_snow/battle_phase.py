@@ -9,33 +9,26 @@ MAX_ATTACKS_PER_TURN = 6
 class BattlePhaseMixin:
     """Handles attack ordering, Prison CONT/AUTO combat buffs, and Clearlight EOB soul move."""
 
-    def pick_next_attacker_slot(self, p: PlayerState) -> Optional[str]:
-        """Attack order: Clearlight on RC (extra drive first) -> FL -> VC -> remaining FR/FL."""
-        if getattr(p, "battles_this_turn", 0) >= MAX_ATTACKS_PER_TURN:
-            return None
+    MAX_ATTACKS_PER_TURN = MAX_ATTACKS_PER_TURN
 
-        def _standing(u: Optional[UnitState]) -> Optional[UnitState]:
-            return u if (u is not None and not u.rested and not getattr(u, "cannot_attack", False)) else None
+    def should_attack_vc_first(self, p: PlayerState) -> bool:
+        """Attack with VC before non-Clearlight FR when FL has no standing attacker."""
+        fl, fr = p.rc.get("FL"), p.rc.get("FR")
+        if fl is not None and not fl.rested and not getattr(fl, "cannot_attack", False):
+            return False
+        if fr is not None and not fr.rested and not getattr(fr, "cannot_attack", False):
+            if "セラス・クリアライト" in fr.card.name or "Seraph Clearlight" in fr.card.name:
+                return False
+        return True
 
-        for slot in ("FL", "FR"):
-            u = _standing(p.rc.get(slot))
-            if u is not None and ("セラス・クリアライト" in u.card.name or "Seraph Clearlight" in u.card.name):
-                return slot
-
-        if _standing(p.rc.get("FL")) is not None and _standing(p.vc) is not None:
-            return "FL"
-
-        if _standing(p.vc) is not None:
-            return "VC"
-
-        for slot in ("FR", "FL"):
-            if _standing(p.rc.get(slot)) is not None:
-                return slot
-
-        return None
-
-    def should_boost_attack(self, p: PlayerState, slot: str, attacker: UnitState, booster: UnitState) -> bool:
-        return not booster.rested
+    def get_attack_slot_priority(self, p: PlayerState, slot: str, unit: UnitState) -> Optional[float]:
+        """Priority: Clearlight on RC -> FL (if VC standing) -> FR (after VC)."""
+        if "セラス・クリアライト" in unit.card.name or "Seraph Clearlight" in unit.card.name:
+            return 100.0 if slot == "FL" else 90.0
+        vc_standing = p.vc is not None and not p.vc.rested and not getattr(p.vc, "cannot_attack", False)
+        if vc_standing:
+            return 10.0 if slot == "FL" else 0.0
+        return 10.0 if slot == "FR" else 0.0
 
     def on_attack_deck(
         self, p: PlayerState, opp: PlayerState, attacker: UnitState, booster: Optional[UnitState] = None

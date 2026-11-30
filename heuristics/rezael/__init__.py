@@ -26,7 +26,7 @@ class RezaelPolicy(
     BaseDeckPolicy,
 ):
     """Facade policy for Miracle of the Moon, Rezael Veritas combining 5 modular phase mixins."""
-    pass
+    use_universal_guard_solver: bool = True
 
 
 __all__ = [
