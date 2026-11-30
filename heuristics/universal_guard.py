@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from core.models import CardInstance, PlayerState, UnitState
 from core.telemetry_logger import count_public_seen_triggers, is_overtrigger_card
@@ -42,11 +42,32 @@ class TriggerOdds:
 
 
 @dataclass(frozen=True)
+class BlitzOrderCandidate:
+    """Legal non-Sentinel Blitz Order candidate evaluated directly inside the Guard DP."""
+
+    kind: str  # "twincast", "wings_of_bond", "oriflamme", "ticket", "stille_nacht", "legacy_blitz"
+    card: Optional[CardInstance]
+    shield: int
+    cost: float
+    uses_regalis: bool = False
+    spawns_ticket_shield: int = 0
+    spawns_ticket_cost: float = 0.45
+    sets_only_persona_shield_order: bool = False
+    raises_order_limit_to_two: bool = False
+
+    def tie_key(self) -> Tuple[Any, ...]:
+        name = self.card.name if self.card is not None else f"__virtual_{self.kind}"
+        uid = str(self.card.uid) if self.card is not None else ""
+        return (self.kind, name, uid, self.shield)
+
+
+@dataclass(frozen=True)
 class GuardCoverSolution:
     used_intercepts: Tuple[Tuple[str, UnitState, int], ...]
     used_hand: Tuple[Tuple[CardInstance, int], ...]
     sacrifice_cost: float
     total_shield: int
+    used_blitz: Tuple[BlitzOrderCandidate, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -190,6 +211,118 @@ def _card_sacrifice_cost(
     return base + extra_res_penalty
 
 
+def enumerate_legal_blitz_bundles(
+    defender_p: PlayerState,
+    avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]],
+) -> List[Tuple[BlitzOrderCandidate, ...]]:
+    """
+    Enumerates all CR-legal non-Sentinel Blitz Order sequences (including the empty
+    bundle `()`) respecting `orders_played_this_turn`, `order_limit_this_turn`,
+    `only_persona_shield_order`, `regalis_piece_used_game`, and chains such as
+    `Oriflamme -> spawned Ticket: Persona Shield` or `Ticket -> non-ticket Blitz`.
+    """
+    bundles: List[Tuple[BlitzOrderCandidate, ...]] = [()]
+    if not avail_blitz_orders:
+        return bundles
+
+    # Fast-path for synthetic legacy single-blitz callers
+    if len(avail_blitz_orders) == 1 and avail_blitz_orders[0].kind == "legacy_blitz":
+        if avail_blitz_orders[0].shield > 0:
+            bundles.append((avail_blitz_orders[0],))
+        return bundles
+
+    played0 = int(getattr(defender_p, "orders_played_this_turn", 0))
+    limit0 = int(getattr(defender_p, "order_limit_this_turn", 1))
+    only_tk0 = bool(getattr(defender_p, "only_persona_shield_order", False))
+    reg0 = bool(getattr(defender_p, "regalis_piece_used_game", False))
+    tk_added0 = bool(getattr(defender_p, "persona_shield_ticket_added_game", False))
+
+    if played0 >= limit0:
+        return bundles
+
+    pool0 = sorted(
+        (b for b in avail_blitz_orders if b.shield > 0),
+        key=lambda b: b.tie_key(),
+    )
+    if not pool0:
+        return bundles
+
+    seen_bundles = {()}
+
+    def _dfs(
+        seq: Tuple[BlitzOrderCandidate, ...],
+        pool: List[BlitzOrderCandidate],
+        played: int,
+        limit: int,
+        only_tk: bool,
+        reg_used: bool,
+        tk_added: bool,
+    ) -> None:
+        if played >= limit or len(seq) >= 3:
+            return
+        tried_at_level = set()
+        for idx, cand in enumerate(pool):
+            if only_tk and cand.kind != "ticket":
+                continue
+            if cand.uses_regalis and reg_used:
+                continue
+            sig = (
+                cand.kind,
+                cand.shield,
+                round(cand.cost, 6),
+                cand.uses_regalis,
+                cand.spawns_ticket_shield if not tk_added else 0,
+                cand.card is None,
+            )
+            if sig in tried_at_level:
+                continue
+            tried_at_level.add(sig)
+
+            next_seq = seq + (cand,)
+            seq_key = tuple(x.tie_key() for x in next_seq)
+            if seq_key not in seen_bundles:
+                seen_bundles.add(seq_key)
+                bundles.append(next_seq)
+
+            next_pool = pool[:idx] + pool[idx + 1:]
+            next_played = played + 1
+            next_limit = limit
+            next_only_tk = only_tk
+            next_reg = reg_used or cand.uses_regalis
+            next_tk_added = tk_added
+
+            if cand.kind == "oriflamme" and cand.spawns_ticket_shield > 0 and not tk_added:
+                next_tk_added = True
+                next_limit = limit + 1
+                next_only_tk = True
+                next_pool.append(
+                    BlitzOrderCandidate(
+                        kind="ticket",
+                        card=None,
+                        shield=cand.spawns_ticket_shield,
+                        cost=cand.spawns_ticket_cost,
+                        uses_regalis=False,
+                        raises_order_limit_to_two=True,
+                    )
+                )
+            elif cand.kind == "ticket" and cand.raises_order_limit_to_two:
+                next_limit = max(limit, 2)
+
+            if next_played < next_limit and next_pool:
+                _dfs(
+                    next_seq,
+                    next_pool,
+                    next_played,
+                    next_limit,
+                    next_only_tk,
+                    next_reg,
+                    next_tk_added,
+                )
+
+    _dfs((), pool0, played0, limit0, only_tk0, reg0, tk_added0)
+    return bundles
+
+
 def solve_minimal_sacrifice_cover(
     defender_p: PlayerState,
     needed_shield: int,
@@ -197,16 +330,25 @@ def solve_minimal_sacrifice_cover(
     avail_hand_guards: List[Tuple[CardInstance, int]],
     is_lethal: bool,
     params: Optional[PolicyParams] = None,
+    avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]] = None,
 ) -> Optional[GuardCoverSolution]:
     """
-    Exact 0-1 knapsack DP over 5,000-shield increments to find the minimum-sacrifice
-    subset of intercepts + hand guards providing >= `needed_shield`.
+    Exact 0-1 knapsack DP over 5,000-shield increments combined jointly with all
+    CR-legal Blitz Order bundles (including chains such as Oriflamme -> Ticket)
+    to find the global minimum-sacrifice guard subset providing >= `needed_shield`.
     Completely deterministic (canonical tie-breaking by card name, uid, slot).
     """
     if needed_shield <= 0:
-        return GuardCoverSolution((), (), 0.0, 0)
+        return GuardCoverSolution((), (), 0.0, 0, ())
 
-    total_avail = sum(x[2] for x in avail_intercepts) + sum(x[1] for x in avail_hand_guards)
+    blitz_bundles = enumerate_legal_blitz_bundles(defender_p, avail_blitz_orders)
+    max_blitz_shield = max((sum(b.shield for b in bdl) for bdl in blitz_bundles), default=0)
+
+    total_avail = (
+        sum(x[2] for x in avail_intercepts)
+        + sum(x[1] for x in avail_hand_guards)
+        + max_blitz_shield
+    )
     if total_avail < needed_shield:
         return None
 
@@ -287,11 +429,39 @@ def solve_minimal_sacrifice_cover(
             if prev is None or (cand[0], cand[3], cand[2], cand[4]) < (prev[0], prev[3], prev[2], prev[4]):
                 dp[nxt_u] = cand
 
-    best = dp[target_u]
-    if best is None or best[0] >= inf:
+    # Jointly optimize over (normal DP state u) x (CR-legal Blitz Order bundle)
+    best_rank: Optional[Tuple[Any, ...]] = None
+    best_result: Optional[Tuple[float, int, Tuple[int, ...], Tuple[BlitzOrderCandidate, ...]]] = None
+
+    for bundle in blitz_bundles:
+        b_sh = sum(b.shield for b in bundle)
+        b_cost = sum(b.cost for b in bundle)
+        b_cnt = len(bundle)
+        b_tie = tuple(b.tie_key() for b in bundle)
+
+        for u in range(target_u + 1):
+            cur = dp[u]
+            if cur is None:
+                continue
+            _cur_obj, cur_raw, cur_sh, cur_cnt, cur_chosen = cur
+            tot_sh = cur_sh + b_sh
+            if tot_sh < needed_shield:
+                continue
+            tot_raw = cur_raw + b_cost
+            excess_units = max(0, (tot_sh - needed_shield) // 5000)
+            tot_obj = tot_raw + cfg.overshield_penalty * excess_units
+            if tot_obj >= inf:
+                continue
+            tot_cnt = cur_cnt + b_cnt
+            rank = (round(tot_obj, 6), tot_cnt, tot_sh, b_cnt, b_tie, cur_chosen)
+            if best_rank is None or rank < best_rank:
+                best_rank = rank
+                best_result = (tot_raw, tot_sh, cur_chosen, bundle)
+
+    if best_result is None:
         return None
 
-    _best_obj, best_raw, best_sh, _best_cnt, chosen_indices = best
+    best_raw, best_sh, chosen_indices, chosen_blitz = best_result
     used_int: List[Tuple[str, UnitState, int]] = []
     used_hand: List[Tuple[CardInstance, int]] = []
     for item_i in chosen_indices:
@@ -306,6 +476,7 @@ def solve_minimal_sacrifice_cover(
         used_hand=tuple(used_hand),
         sacrifice_cost=best_raw,
         total_shield=best_sh,
+        used_blitz=chosen_blitz,
     )
 
 
@@ -362,7 +533,7 @@ class UniversalGuardSolver:
     """Stateless universal Guard Step planner invoked by BaseDeckPolicy."""
 
     @staticmethod
-    def plan_guard(
+    def enumerate_candidate_plans(
         game: Any,
         defender_p: PlayerState,
         attacker_p: PlayerState,
@@ -380,12 +551,16 @@ class UniversalGuardSolver:
         has_special_pg: bool = False,
         blitz_shield_avail: int = 0,
         blitz_cost_est: float = 0.85,
+        avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]] = None,
         guard_aggression: Optional[float] = None,
         params: Optional[PolicyParams] = None,
-    ) -> GuardPlan:
+    ) -> Tuple[GuardPlan, List[GuardPlan]]:
         """
-        Evaluates No-Guard vs 1-to-pass vs 2-to-pass vs 3-to-pass vs PG using exact
-        remaining trigger probabilities and minimal-sacrifice cover cost.
+        Evaluates all legal macro Guard Step plans (No-Guard, 1-to-pass, 2-to-pass,
+        3-to-pass, PG) using exact remaining trigger odds and joint Blitz-in-DP
+        minimal-sacrifice shield cover.
+
+        Returns `(best_plan, ranked_candidate_plans)`.
         """
         cfg = params if params is not None else DEFAULT_POLICY_PARAMS
         eff_aggr = cfg.guard_aggression if guard_aggression is None else guard_aggression
@@ -398,54 +573,49 @@ class UniversalGuardSolver:
         # Already defending above attack power with 0 drives -> guaranteed no-hit
         need_1 = _shield_needed_for_margin(atk_power, cur_def_power, 0)
         if need_1 == 0 and atk_drive == 0:
-            return GuardPlan(mode="no_guard", needed_shield=0, pass_level=0, odds=odds)
+            ng = GuardPlan(mode="no_guard", needed_shield=0, pass_level=0, odds=odds)
+            return ng, [ng]
 
         # Clamp aggression to [0.0, 1.0]: higher aggression => more willing to take non-lethal damage / risk 1-to-pass
         aggr = max(0.0, min(1.0, float(eff_aggr)))
 
-        def _best_cover_with_optional_blitz(req_sh: int) -> Optional[GuardCoverSolution]:
-            if req_sh <= 0:
-                return GuardCoverSolution((), (), 0.0, 0)
-            direct = solve_minimal_sacrifice_cover(
-                defender_p, req_sh, avail_intercepts, avail_hand_guards, is_lethal, params=cfg
+        eff_blitz: Optional[Sequence[BlitzOrderCandidate]] = avail_blitz_orders
+        if eff_blitz is None and blitz_shield_avail > 0:
+            eff_blitz = (
+                BlitzOrderCandidate(
+                    kind="legacy_blitz",
+                    card=None,
+                    shield=int(blitz_shield_avail),
+                    cost=float(blitz_cost_est),
+                ),
             )
-            if blitz_shield_avail <= 0:
-                return direct
-            rem_after_blitz = max(0, req_sh - blitz_shield_avail)
-            if rem_after_blitz == 0:
-                blitz_sol = GuardCoverSolution((), (), blitz_cost_est, blitz_shield_avail)
-            else:
-                sub = solve_minimal_sacrifice_cover(
-                    defender_p, rem_after_blitz, avail_intercepts, avail_hand_guards, is_lethal, params=cfg
-                )
-                if sub is None:
-                    blitz_sol = None
-                else:
-                    blitz_sol = GuardCoverSolution(
-                        sub.used_intercepts,
-                        sub.used_hand,
-                        sub.sacrifice_cost + blitz_cost_est,
-                        sub.total_shield + blitz_shield_avail,
-                    )
-            if direct is None:
-                return blitz_sol
-            if blitz_sol is None:
-                return direct
-            return blitz_sol if blitz_sol.sacrifice_cost < direct.sacrifice_cost else direct
 
-        # Compute minimal-sacrifice covers for 1-to-pass, 2-to-pass, and (rarely) 3-to-pass
-        cover_1 = _best_cover_with_optional_blitz(need_1)
+        def _exact_cover(req_sh: int) -> Optional[GuardCoverSolution]:
+            if req_sh <= 0:
+                return GuardCoverSolution((), (), 0.0, 0, ())
+            return solve_minimal_sacrifice_cover(
+                defender_p,
+                req_sh,
+                avail_intercepts,
+                avail_hand_guards,
+                is_lethal,
+                params=cfg,
+                avail_blitz_orders=eff_blitz,
+            )
+
+        # Compute exact minimal-sacrifice covers (jointly over intercepts, hand, and Blitz bundles)
+        cover_1 = _exact_cover(need_1)
 
         need_2 = _shield_needed_for_margin(atk_power, cur_def_power, 10000) if atk_drive >= 1 else need_1
         cover_2 = (
-            _best_cover_with_optional_blitz(need_2)
+            _exact_cover(need_2)
             if (atk_drive >= 1 and need_2 > need_1)
             else None
         )
 
         need_3 = _shield_needed_for_margin(atk_power, cur_def_power, 20000) if (atk_drive >= 3 and is_lethal) else 0
         cover_3 = (
-            _best_cover_with_optional_blitz(need_3)
+            _exact_cover(need_3)
             if (need_3 > need_2 and odds.p_ge_2 >= 0.12)
             else None
         )
@@ -523,25 +693,78 @@ class UniversalGuardSolver:
                 pg_cost += 1.50
             options.append((pg_cost, "pg", need_2 if atk_drive >= 2 else need_1, 0, None))
 
-        # Pick minimum expected cost option deterministically
-        best_score, best_mode, best_need, best_pass, best_cover = min(
-            options,
-            key=lambda x: (round(x[0], 6), 0 if x[1] == "normal" else (1 if x[1] == "pg" else 2), x[2]),
-        )
+        def _opt_key(x: Tuple[float, str, int, int, Optional[GuardCoverSolution]]) -> Tuple[float, int, int]:
+            return (round(x[0], 6), 0 if x[1] == "normal" else (1 if x[1] == "pg" else 2), x[2])
 
-        # Safety: if lethal and we chose no_guard despite having any legal defense, force best defense
-        if is_lethal and best_mode == "no_guard":
-            defenses = [o for o in options if o[1] != "no_guard"]
-            if defenses:
-                best_score, best_mode, best_need, best_pass, best_cover = min(
-                    defenses,
-                    key=lambda x: (round(x[0], 6), 0 if x[1] == "pg" else 1, x[2]),
-                )
+        # Sort options deterministically by expected cost
+        ranked_opts = sorted(options, key=_opt_key)
 
-        return GuardPlan(
-            mode=best_mode,
-            needed_shield=best_need,
-            pass_level=best_pass,
-            odds=odds,
-            cover=best_cover,
+        # Safety: if lethal and any legal defense exists, never pick no_guard
+        defenses = [o for o in ranked_opts if o[1] != "no_guard"]
+        if is_lethal and defenses:
+            ranked_opts = sorted(
+                defenses,
+                key=lambda x: (round(x[0], 6), 0 if x[1] == "pg" else 1, x[2]),
+            )
+
+        plans = [
+            GuardPlan(
+                mode=o[1],
+                needed_shield=o[2],
+                pass_level=o[3],
+                odds=odds,
+                cover=o[4],
+            )
+            for o in ranked_opts
+        ]
+        return plans[0], plans
+
+    @staticmethod
+    def plan_guard(
+        game: Any,
+        defender_p: PlayerState,
+        attacker_p: PlayerState,
+        attacker_unit: UnitState,
+        atk_power: int,
+        cur_def_power: int,
+        atk_crit: int,
+        atk_drive: int,
+        avail_intercepts: List[Tuple[str, UnitState, int]],
+        avail_hand_guards: List[Tuple[CardInstance, int]],
+        *,
+        has_free_elem: bool,
+        has_paid_elem: bool,
+        has_unit_pg: bool,
+        has_special_pg: bool = False,
+        blitz_shield_avail: int = 0,
+        blitz_cost_est: float = 0.85,
+        avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]] = None,
+        guard_aggression: Optional[float] = None,
+        params: Optional[PolicyParams] = None,
+    ) -> GuardPlan:
+        """
+        Evaluates No-Guard vs 1-to-pass vs 2-to-pass vs 3-to-pass vs PG using exact
+        remaining trigger probabilities and joint Blitz-in-DP minimal-sacrifice cover.
+        """
+        best, _all = UniversalGuardSolver.enumerate_candidate_plans(
+            game,
+            defender_p,
+            attacker_p,
+            attacker_unit,
+            atk_power,
+            cur_def_power,
+            atk_crit,
+            atk_drive,
+            avail_intercepts,
+            avail_hand_guards,
+            has_free_elem=has_free_elem,
+            has_paid_elem=has_paid_elem,
+            has_unit_pg=has_unit_pg,
+            has_special_pg=has_special_pg,
+            blitz_shield_avail=blitz_shield_avail,
+            blitz_cost_est=blitz_cost_est,
+            avail_blitz_orders=avail_blitz_orders,
+            guard_aggression=guard_aggression,
+            params=params,
         )
+        return best

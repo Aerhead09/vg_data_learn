@@ -28,7 +28,7 @@ Handles:
 
 
 
-from typing import Any, List, Optional, Tuple, Dict
+from typing import Any, List, Optional, Sequence, Tuple, Dict
 from core.models import (
     PlayerState,
     CardInstance,
@@ -38,6 +38,7 @@ from core.effect_primitives import EffectPrimitiveRegistry, GLOBAL_EFFECT_REGIST
 from heuristics.prison_counter_policy import PrisonCounterPolicyMixin
 from heuristics.policy_params import DEFAULT_POLICY_PARAMS, PolicyParams
 from heuristics.universal_guard import (
+    BlitzOrderCandidate,
     GuardCoverSolution,
     GuardPlan,
     UniversalGuardSolver,
@@ -58,6 +59,11 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
     effect_registry: EffectPrimitiveRegistry = GLOBAL_EFFECT_REGISTRY
     use_shallow_battle_search: bool = False
     shallow_search_rollouts: int = 2
+    shallow_search_min_iterations: int = 8
+    shallow_search_max_iterations: int = 16
+    shallow_search_exploration_c: float = 0.7
+    shallow_search_lookahead_turns: int = 0
+    use_ismcts_guard_search: bool = False
 
     def __init__(self, game: "VanguardGameEngine"):
 
@@ -1273,6 +1279,7 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
         has_special_pg: bool = False,
         blitz_shield_avail: int = 0,
         blitz_cost_est: float = 0.85,
+        avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]] = None,
     ) -> GuardPlan:
         """Computes the optimal guard plan via UniversalGuardSolver."""
         params = self.get_policy_params(defender_p)
@@ -1293,6 +1300,47 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
             has_special_pg=has_special_pg,
             blitz_shield_avail=blitz_shield_avail,
             blitz_cost_est=blitz_cost_est,
+            avail_blitz_orders=avail_blitz_orders,
+            guard_aggression=params.guard_aggression,
+            params=params,
+        )
+
+    def enumerate_guard_plans(
+        self,
+        defender_p: PlayerState,
+        attacker_p: PlayerState,
+        attacker_unit: UnitState,
+        atk_power: int,
+        cur_def_power: int,
+        atk_crit: int,
+        atk_drive: int,
+        avail_intercepts: List[Tuple[str, UnitState, int]],
+        avail_hand_guards: List[Tuple[CardInstance, int]],
+        *,
+        has_free_elem: bool,
+        has_paid_elem: bool,
+        has_unit_pg: bool,
+        has_special_pg: bool = False,
+        avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]] = None,
+    ) -> Tuple[GuardPlan, List[GuardPlan]]:
+        """Enumerates all legal macro guard plans ranked by UniversalGuardSolver."""
+        params = self.get_policy_params(defender_p)
+        return UniversalGuardSolver.enumerate_candidate_plans(
+            self.game,
+            defender_p,
+            attacker_p,
+            attacker_unit,
+            atk_power,
+            cur_def_power,
+            atk_crit,
+            atk_drive,
+            avail_intercepts,
+            avail_hand_guards,
+            has_free_elem=has_free_elem,
+            has_paid_elem=has_paid_elem,
+            has_unit_pg=has_unit_pg,
+            has_special_pg=has_special_pg,
+            avail_blitz_orders=avail_blitz_orders,
             guard_aggression=params.guard_aggression,
             params=params,
         )
@@ -1304,8 +1352,9 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
         avail_intercepts: List[Tuple[str, UnitState, int]],
         avail_hand_guards: List[Tuple[CardInstance, int]],
         is_lethal: bool,
+        avail_blitz_orders: Optional[Sequence[BlitzOrderCandidate]] = None,
     ) -> Optional[GuardCoverSolution]:
-        """Selects the minimum-sacrifice intercept + hand guard subset achieving `needed_shield`."""
+        """Selects the minimum-sacrifice Blitz + intercept + hand guard subset achieving `needed_shield`."""
         params = self.get_policy_params(defender_p)
         return solve_minimal_sacrifice_cover(
             defender_p,
@@ -1314,6 +1363,7 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
             avail_hand_guards,
             is_lethal,
             params=params,
+            avail_blitz_orders=avail_blitz_orders,
         )
 
     def on_when_vg_attacked_auto(
