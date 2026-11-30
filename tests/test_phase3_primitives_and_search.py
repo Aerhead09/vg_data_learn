@@ -25,11 +25,17 @@ from core.engine import VanguardGameEngine
 from core.models import CardInstance, UnitState
 from core.orchestrator import HeuristicPolicyEngine
 from core.state_env import BattleAction, VanguardStepEnv
-from core.telemetry_logger import StateActionLogger
+from core.telemetry_logger import StateActionLogger, extract_state_features
 from heuristics.aichi import AichiPolicy
 from heuristics.base_policy import BaseDeckPolicy
 from heuristics.shallow_search import ShallowBattleSearch
-from heuristics.state_value import StateValueModel
+from heuristics.state_value import (
+    DEFAULT_TRAINED_WEIGHTS_PATH,
+    StateValueModel,
+    extract_value_vector,
+    load_default_state_value_model,
+    record_to_value_vector,
+)
 
 
 def _card(
@@ -193,7 +199,13 @@ class TestPhase3PrimitivesAndSearch(unittest.TestCase):
         self.assertEqual(model.evaluate_state(g_adv, g_adv.p1), 1.0)
         self.assertEqual(model.evaluate_state(g_adv, g_adv.p2), 0.0)
 
-        # Fit from Phase 0 StateActionLogger JSONL records
+        # Train-serving feature parity: live extract_value_vector == record_to_value_vector(extract_state_features)
+        feats = extract_state_features(g_adv, g_adv.p1)
+        vec_live = extract_value_vector(g_adv, g_adv.p1)
+        vec_rec = record_to_value_vector(feats)
+        self.assertEqual(vec_live.tolist(), vec_rec.tolist())
+
+        # Fit from Phase 0 StateActionLogger JSONL records + save/load roundtrip + metrics
         with tempfile.TemporaryDirectory() as tmp:
             log_path = os.path.join(tmp, "phase0.jsonl")
             logger = StateActionLogger(output_path=log_path, record_decisions=False)
@@ -202,9 +214,26 @@ class TestPhase3PrimitivesAndSearch(unittest.TestCase):
                 HeuristicPolicyEngine(g, state_logger=logger).run_full_game()
 
             trained = StateValueModel()
-            loss = trained.fit_from_jsonl([log_path], steps=80)
+            loss = trained.fit_from_jsonl([log_path], l2_reg=2.0)
             self.assertGreater(loss, 0.0)
             self.assertLess(loss, 1.0)
+
+            metrics = trained.evaluate_metrics(logger.records)
+            self.assertGreater(metrics["count"], 0)
+            self.assertGreaterEqual(metrics["accuracy"], 0.0)
+
+            w_path = os.path.join(tmp, "weights.json")
+            trained.save_weights(w_path, metadata={"source": "unit_test"})
+            reloaded = StateValueModel.load_weights(w_path)
+            for a, b in zip(trained.weights, reloaded.weights):
+                self.assertAlmostEqual(a, b, places=5)
+            self.assertAlmostEqual(trained.bias, reloaded.bias, places=5)
+
+            # Verify default loader loads trained artifact when present
+            default_m = load_default_state_value_model()
+            self.assertEqual(len(default_m.weights), len(trained.weights))
+            if DEFAULT_TRAINED_WEIGHTS_PATH.is_file():
+                self.assertIn("total_matches", default_m.metadata)
 
     def test_04_shallow_battle_search_deterministic_and_full_game_smoke(self):
         """ShallowBattleSearch runs cleanly on full games, preserves determinism, and never mutates live RNG."""

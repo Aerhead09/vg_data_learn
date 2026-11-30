@@ -286,6 +286,17 @@ def main(argv: Optional[Sequence[str]] = None):
         default=None,
         help="Run PolicyThetaTuner (Phase 2A) for the given deck profile key instead of decklist GA",
     )
+    parser.add_argument(
+        "--co-evolve-policy",
+        action="store_true",
+        help="Jointly co-evolve 50-card deck composition AND universal PolicyParams (theta) together",
+    )
+    parser.add_argument(
+        "--theta-sigma",
+        type=float,
+        default=0.12,
+        help="Mutation step size (normalized [0,1]) for PolicyParams during co-evolution (default: 0.12)",
+    )
 
     args = parser.parse_args(argv)
 
@@ -389,7 +400,8 @@ def main(argv: Optional[Sequence[str]] = None):
     print(
         f"Stage 1: {stage1_matches} matches/opp | Stage 2: +{stage2_matches} matches/opp | "
         f"Mutation: {args.mutation_rate*100:.0f}% (Hyper: {args.hypermutation_rate*100:.0f}%) | "
-        f"Selection: {args.selection_mode.upper()} | Surrogate: {'ON' if args.surrogate else 'OFF'}"
+        f"Selection: {args.selection_mode.upper()} | Surrogate: {'ON' if args.surrogate else 'OFF'} | "
+        f"CoEv-Theta: {'ON' if args.co_evolve_policy else 'OFF'}"
     )
     print(
         f"Anti-Overfit     : RotateSeeds={args.rotate_seeds} | SeedCap={max_seed_ratio*100:.0f}% (minL1={args.min_seed_distance}) | "
@@ -432,6 +444,8 @@ def main(argv: Optional[Sequence[str]] = None):
         surrogate_pool_factor=args.surrogate_pool_factor,
         surrogate_explore_ratio=args.surrogate_explore_ratio,
         surrogate_history_paths=surrogate_paths or None,
+        co_evolve_policy=args.co_evolve_policy,
+        theta_sigma=args.theta_sigma,
     )
 
     def _gen_callback(gen: int, ranked: List[EvaluationResult], elapsed: float):
@@ -466,7 +480,8 @@ def main(argv: Optional[Sequence[str]] = None):
         print(
             f"  Champion Holdout Fit: {hs['champion_holdout_fitness']*100:.2f}% | "
             f"In-Sample Fit: {hs['champion_in_sample_fitness']*100:.2f}% | "
-            f"Generalization Gap: {hs['generalization_gap']*100:+.2f}%"
+            f"Generalization Gap: {hs['generalization_gap']*100:+.2f}% | "
+            f"Holdout HV: {hs.get('holdout_hypervolume', 0.0):.4f}"
         )
         for idx, fin in enumerate(hs["finalists"], start=1):
             print(
@@ -504,7 +519,7 @@ def main(argv: Optional[Sequence[str]] = None):
         print("-" * 92)
 
     saved = save_generic_champion_and_history(
-        spec=spec,
+        spec=optimizer.spec,
         champion=champion,
         history=optimizer.history,
         profile_key=profile_key,
@@ -513,7 +528,7 @@ def main(argv: Optional[Sequence[str]] = None):
         history_filename=history_filename,
         max_copy_overrides=max_copy_overrides,
         holdout_summary=optimizer.holdout_summary,
-        pareto_front=optimizer.pareto_front,
+        pareto_front=optimizer.holdout_pareto_front if optimizer.holdout_pareto_front else optimizer.pareto_front,
         selection_mode=args.selection_mode,
     )
     print(f"\nSaved Evolution History JSON : {saved['history_json']}")

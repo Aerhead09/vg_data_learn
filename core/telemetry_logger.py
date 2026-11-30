@@ -118,12 +118,27 @@ def extract_state_features(game: Any, p: PlayerState) -> Dict[str, Any]:
         elif c.is_unit:
             hand_shield += game.get_card_shield_value(p, opp, c, from_hand=True)
 
+    opp_hand_shield = 0
+    opp_pg_count = 0
+    for c in opp.hand:
+        if c.is_sentinel:
+            opp_pg_count += 1
+        elif c.is_unit:
+            opp_hand_shield += game.get_card_shield_value(opp, p, c, from_hand=True)
+
     board_power = 0
     if p.vc is not None:
         board_power += game.get_unit_power(p, p.vc, is_turn_player=is_tp)
     for u in p.rc.values():
         if u is not None:
             board_power += game.get_unit_power(p, u, is_turn_player=is_tp)
+
+    opp_board_power = 0
+    if opp.vc is not None:
+        opp_board_power += game.get_unit_power(opp, opp.vc, is_turn_player=not is_tp)
+    for u in opp.rc.values():
+        if u is not None:
+            opp_board_power += game.get_unit_power(opp, u, is_turn_player=not is_tp)
 
     self_seen = count_public_seen_triggers(p)
     opp_seen = count_public_seen_triggers(opp)
@@ -147,7 +162,13 @@ def extract_state_features(game: Any, p: PlayerState) -> Dict[str, Any]:
         "pg_count": pg_count,
         "board_rg_count": p.rg_count,
         "board_power": board_power,
+        "opp_hand_count": len(opp.hand),
+        "opp_hand_shield": opp_hand_shield,
+        "opp_pg_count": opp_pg_count,
+        "opp_board_rg_count": opp.rg_count,
+        "opp_board_power": opp_board_power,
         "cb_avail": p.face_up_damage_count,
+        "opp_cb_avail": opp.face_up_damage_count,
         "sb_avail": len(p.soul),
         "energy": p.energy,
         "deck_left": len(p.deck),
