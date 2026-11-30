@@ -16,9 +16,11 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import config
 from ga.base import BaseDeckSpec
+from ga.coevolution import CoEvolvedDeckSpec
 from ga.evaluator import EvaluationResult, TwoStageGAEvaluator
 from ga.nsga2 import (
     DEFAULT_NSGA2_OBJECTIVES,
+    compute_hypervolume_2d,
     extract_pareto_front,
     nsga2_tournament_select,
     rank_population_nsga2,
@@ -79,7 +81,12 @@ class GenericGAOptimizer:
         surrogate_pool_factor: int = 3,
         surrogate_explore_ratio: float = 0.25,
         surrogate_history_paths: Optional[Sequence[str]] = None,
+        co_evolve_policy: bool = False,
+        theta_sigma: float = 0.12,
     ):
+        self.co_evolve_policy = bool(co_evolve_policy) or isinstance(spec, CoEvolvedDeckSpec)
+        if self.co_evolve_policy and not isinstance(spec, CoEvolvedDeckSpec):
+            spec = CoEvolvedDeckSpec(spec, theta_sigma=theta_sigma)
         self.spec = spec
         self.pop_size = max(4, pop_size)
         self.generations = max(1, generations)
@@ -124,6 +131,8 @@ class GenericGAOptimizer:
         self.holdout_results: List[EvaluationResult] = []
         self.holdout_summary: Optional[Dict[str, Any]] = None
         self.pareto_front: List[EvaluationResult] = []
+        self.holdout_pareto_front: List[EvaluationResult] = []
+        self.best_hypervolume: float = 0.0
 
         if selection_mode not in ("scalar", "nsga2"):
             raise ValueError(f"Unsupported selection_mode '{selection_mode}'. Expected 'scalar' or 'nsga2'.")
@@ -135,8 +144,9 @@ class GenericGAOptimizer:
         self.surrogate: Optional[DeckSurrogateModel] = None
         if self.use_surrogate:
             self.surrogate = DeckSurrogateModel(
-                flex_card_names=spec.flex_card_names,
+                flex_card_names=self.spec.flex_card_names,
                 seed=seed,
+                include_policy_params=self.co_evolve_policy,
             )
             if surrogate_history_paths:
                 self.surrogate.warm_start_from_history(surrogate_history_paths)
@@ -315,6 +325,8 @@ class GenericGAOptimizer:
         self.stop_reason = "max_generations_reached"
         self.holdout_results = []
         self.holdout_summary = None
+        self.holdout_pareto_front = []
+        self.best_hypervolume = 0.0
 
         half_patience = max(1, (self.patience // 2)) if self.patience is not None else None
 
@@ -344,9 +356,28 @@ class GenericGAOptimizer:
                         hall_of_fame[sig] = res
 
             gen_best = ranked[0]
+            gen_hv = (
+                compute_hypervolume_2d(ranked, objectives=self.nsga2_objectives)
+                if self.selection_mode == "nsga2"
+                else 0.0
+            )
             if best_overall is None:
                 best_overall = gen_best
+                self.best_hypervolume = gen_hv
                 self.stagnant_generations = 0
+            elif self.selection_mode == "nsga2":
+                # Track overall scalar reference too, while driving stagnation via Pareto Hypervolume
+                best_scalar_gen = max(ranked, key=lambda r: (r.fitness, r.mean_wr, r.min_wr))
+                if (best_scalar_gen.fitness, best_scalar_gen.mean_wr) > (
+                    best_overall.fitness,
+                    best_overall.mean_wr,
+                ):
+                    best_overall = best_scalar_gen
+                if gen_hv > (self.best_hypervolume + self.min_delta):
+                    self.best_hypervolume = gen_hv
+                    self.stagnant_generations = 0
+                else:
+                    self.stagnant_generations += 1
             elif gen_best.fitness > (best_overall.fitness + self.min_delta) or (
                 abs(gen_best.fitness - best_overall.fitness) <= self.min_delta
                 and gen_best.mean_wr > (best_overall.mean_wr + self.min_delta)
@@ -384,6 +415,7 @@ class GenericGAOptimizer:
                     },
                     "best_main_deck": gen_best.chromosome.to_main_deck(),
                     "pareto_front_size": sum(1 for r in ranked if r.pareto_rank == 0) if self.selection_mode == "nsga2" else 0,
+                    "pareto_hypervolume": round(gen_hv, 5) if self.selection_mode == "nsga2" else 0.0,
                     "surrogate_samples": self.surrogate.sample_count if self.surrogate is not None else 0,
                 }
             )
@@ -415,11 +447,17 @@ class GenericGAOptimizer:
 
         # Out-of-Sample Holdout Validation on unseen seed
         if self.holdout_matches > 0 and hall_of_fame:
-            hof_sorted = sorted(
-                hall_of_fame.values(),
-                key=lambda r: (r.fitness, r.mean_wr, r.min_wr),
-                reverse=True,
-            )
+            if self.selection_mode == "nsga2":
+                hof_sorted = rank_population_nsga2(
+                    list(hall_of_fame.values()),
+                    objectives=self.nsga2_objectives,
+                )
+            else:
+                hof_sorted = sorted(
+                    hall_of_fame.values(),
+                    key=lambda r: (r.fitness, r.mean_wr, r.min_wr),
+                    reverse=True,
+                )
             finalists: List[EvaluationResult] = []
             for pass_min_dist in (self.min_elite_distance, 0):
                 for res in hof_sorted:
@@ -447,7 +485,34 @@ class GenericGAOptimizer:
                 population=[f.chromosome for f in finalists],
                 seed_base=holdout_seed,
             )
-            holdout_champ = self.holdout_results[0]
+            if self.selection_mode == "nsga2":
+                self.holdout_results = rank_population_nsga2(
+                    self.holdout_results,
+                    objectives=self.nsga2_objectives,
+                )
+                self.holdout_pareto_front = extract_pareto_front(
+                    self.holdout_results,
+                    objectives=self.nsga2_objectives,
+                )
+                holdout_hv = compute_hypervolume_2d(
+                    self.holdout_pareto_front,
+                    objectives=self.nsga2_objectives,
+                )
+                holdout_champ = max(
+                    self.holdout_pareto_front,
+                    key=lambda r: (r.fitness, r.mean_wr, r.min_wr),
+                )
+            else:
+                self.holdout_pareto_front = extract_pareto_front(
+                    self.holdout_results,
+                    objectives=self.nsga2_objectives,
+                )
+                holdout_hv = compute_hypervolume_2d(
+                    self.holdout_pareto_front,
+                    objectives=self.nsga2_objectives,
+                )
+                holdout_champ = self.holdout_results[0]
+
             in_sample_ref = in_sample_by_sig.get(holdout_champ.chromosome.signature(), best_overall)
             self.holdout_summary = {
                 "holdout_seed": holdout_seed,
@@ -457,6 +522,8 @@ class GenericGAOptimizer:
                 "champion_in_sample_fitness": round(in_sample_ref.fitness, 4),
                 "champion_holdout_fitness": round(holdout_champ.fitness, 4),
                 "generalization_gap": round(in_sample_ref.fitness - holdout_champ.fitness, 4),
+                "holdout_hypervolume": round(holdout_hv, 5),
+                "holdout_pareto_front": serialize_pareto_front(self.holdout_pareto_front),
                 "finalists": [
                     {
                         "summary": hr.chromosome.short_summary(),
@@ -464,6 +531,7 @@ class GenericGAOptimizer:
                         "holdout_fitness": round(hr.fitness, 4),
                         "holdout_mean_wr": round(hr.mean_wr, 4),
                         "holdout_min_wr": round(hr.min_wr, 4),
+                        "pareto_rank": int(hr.pareto_rank),
                     }
                     for hr in self.holdout_results
                 ],

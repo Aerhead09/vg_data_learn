@@ -24,10 +24,13 @@ if str(ROOT_DIR) not in sys.path:
 import config
 from core.engine import VanguardGameEngine
 from ga import (
+    CoEvolvedChromosome,
+    CoEvolvedDeckSpec,
     DeckSurrogateModel,
     EvaluationResult,
     GenericGAOptimizer,
     PolicyThetaTuner,
+    compute_hypervolume_2d,
     extract_deck_static_features,
     extract_pareto_front,
     fast_non_dominated_sort,
@@ -220,6 +223,91 @@ class TestPhase2GAAndParams(unittest.TestCase):
         )
         ok, errs = spec.validate_legality(champ_a.chromosome)
         self.assertTrue(ok, f"Champion invalid: {errs}")
+
+    def test_06_nsga2_hypervolume_and_holdout_pareto_front(self):
+        # Exact 2D hypervolume: 0.70*0.40 + 0.60*0.10 + 0.50*0.10 = 0.28 + 0.06 + 0.05 = 0.39
+        front_pts = [
+            EvaluationResult(chromosome=_DummyChrom("A"), mean_wr=0.70, min_wr=0.40, fitness=0.64),
+            EvaluationResult(chromosome=_DummyChrom("B"), mean_wr=0.60, min_wr=0.50, fitness=0.58),
+            EvaluationResult(chromosome=_DummyChrom("C"), mean_wr=0.50, min_wr=0.60, fitness=0.52),
+        ]
+        hv_clean = compute_hypervolume_2d(front_pts)
+        self.assertAlmostEqual(hv_clean, 0.39, places=6)
+
+        # Adding dominated point D(0.55, 0.45) must not change hypervolume
+        with_dom = front_pts + [
+            EvaluationResult(chromosome=_DummyChrom("D"), mean_wr=0.55, min_wr=0.45, fitness=0.53)
+        ]
+        self.assertAlmostEqual(compute_hypervolume_2d(with_dom), 0.39, places=6)
+
+        # Holdout Pareto front & hypervolume recorded during NSGA-II run
+        spec = get_spec("altmile")
+        opt = GenericGAOptimizer(
+            spec=spec,
+            pop_size=6,
+            generations=2,
+            elitism_count=2,
+            stage1_matches=2,
+            stage2_matches=2,
+            top_k=3,
+            opponents=("varga_tensei", "rezael_veritas"),
+            seed=303,
+            workers=1,
+            selection_mode="nsga2",
+            holdout_matches=4,
+            holdout_top_k=3,
+        )
+        champ = opt.run()
+        self.assertIsNotNone(opt.holdout_summary)
+        self.assertIn("pareto_hypervolume", opt.history[-1])
+        self.assertGreaterEqual(opt.history[-1]["pareto_hypervolume"], 0.0)
+        self.assertGreaterEqual(len(opt.holdout_pareto_front), 1)
+        self.assertIn("holdout_hypervolume", opt.holdout_summary)
+        self.assertIn("holdout_pareto_front", opt.holdout_summary)
+        self.assertIsNotNone(champ)
+
+    def test_07_joint_coevolution_nsga2_surrogate_deterministic(self):
+        spec = get_spec("altmile")
+        hist_file = config.REPORTS_DIR / "altmile_ga_diverse_v3_history.json"
+        hist_paths = [str(hist_file)] if hist_file.is_file() else None
+
+        kwargs = dict(
+            spec=spec,
+            pop_size=6,
+            generations=2,
+            elitism_count=2,
+            stage1_matches=2,
+            stage2_matches=2,
+            top_k=2,
+            opponents=("varga_tensei", "rezael_veritas"),
+            seed=404,
+            workers=1,
+            selection_mode="nsga2",
+            use_surrogate=True,
+            surrogate_pool_factor=2,
+            surrogate_history_paths=hist_paths,
+            co_evolve_policy=True,
+            theta_sigma=0.14,
+            holdout_matches=4,
+            holdout_top_k=2,
+        )
+        opt_a = GenericGAOptimizer(**kwargs)
+        champ_a = opt_a.run()
+
+        opt_b = GenericGAOptimizer(**kwargs)
+        champ_b = opt_b.run()
+
+        self.assertIsInstance(champ_a.chromosome, CoEvolvedChromosome)
+        self.assertIsInstance(opt_a.spec, CoEvolvedDeckSpec)
+        self.assertEqual(champ_a.chromosome.signature(), champ_b.chromosome.signature())
+        self.assertEqual(champ_a.fitness, champ_b.fitness)
+
+        prof = opt_a.spec.to_profile_dict(champ_a.chromosome, name="CoEv Test")
+        self.assertIn("policy_params", prof)
+        self.assertEqual(len(prof["policy_params"]), len(PARAM_SPECS))
+
+        ok, errs = opt_a.spec.validate_legality(champ_a.chromosome)
+        self.assertTrue(ok, f"Co-evolved champion invalid: {errs}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,104 @@
+{
+  "feature_names": [
+    "damage_diff",
+    "damage_opp",
+    "damage_self",
+    "hand_diff",
+    "hand_shield_diff",
+    "pg_diff",
+    "board_rg_diff",
+    "board_power_diff",
+    "cb_avail",
+    "energy",
+    "deck_safety",
+    "trigger_density_diff"
+  ],
+  "weights": [
+    1.08691,
+    0.54967,
+    -0.53724,
+    0.357108,
+    0.079979,
+    0.188613,
+    0.385629,
+    -0.165169,
+    0.534944,
+    -0.236665,
+    3.472467,
+    -0.376885
+  ],
+  "weights_by_feature": {
+    "damage_diff": 1.08691,
+    "damage_opp": 0.54967,
+    "damage_self": -0.53724,
+    "hand_diff": 0.357108,
+    "hand_shield_diff": 0.079979,
+    "pg_diff": 0.188613,
+    "board_rg_diff": 0.385629,
+    "board_power_diff": -0.165169,
+    "cb_avail": 0.534944,
+    "energy": -0.236665,
+    "deck_safety": 3.472467,
+    "trigger_density_diff": -0.376885
+  },
+  "bias": -0.019775,
+  "metadata": {
+    "archetypes": [
+      "altmile_tuning_1",
+      "bavsargra_1b1kjy",
+      "chronojet_1bmmf2",
+      "estacion",
+      "liael_draconis_4gd9x",
+      "liael_odium_utlsu",
+      "liciafell_1zqj8c",
+      "lubna_santhi_2f596g",
+      "maxtune_aichi",
+      "nirvana_266kx6",
+      "overlord_172rec",
+      "rezael_veritas",
+      "seraph_snow_wet16",
+      "varga_tensei",
+      "zerith_mirazh"
+    ],
+    "total_matches": 4200,
+    "total_snapshots": 78801,
+    "seed": 42,
+    "best_l2_reg": 10.0,
+    "train_metrics": {
+      "count": 62968,
+      "log_loss": 0.6587,
+      "brier_score": 0.23411,
+      "accuracy": 0.57891,
+      "early_acc_t1_4": 0.50459,
+      "mid_acc_t5_8": 0.58599,
+      "late_acc_t9_plus": 0.68671
+    },
+    "prior_val_metrics": {
+      "count": 15833,
+      "log_loss": 0.75593,
+      "brier_score": 0.27074,
+      "accuracy": 0.54266,
+      "early_acc_t1_4": 0.51684,
+      "mid_acc_t5_8": 0.55385,
+      "late_acc_t9_plus": 0.56479
+    },
+    "trained_val_metrics": {
+      "count": 15833,
+      "log_loss": 0.66075,
+      "brier_score": 0.23516,
+      "accuracy": 0.58005,
+      "early_acc_t1_4": 0.51786,
+      "mid_acc_t5_8": 0.58313,
+      "late_acc_t9_plus": 0.6736
+    },
+    "trained_val_battle_end": {
+      "count": 7079,
+      "log_loss": 0.65786,
+      "brier_score": 0.23383,
+      "accuracy": 0.58779,
+      "early_acc_t1_4": 0.53095,
+      "mid_acc_t5_8": 0.5865,
+      "late_acc_t9_plus": 0.68359
+    }
+  }
+}

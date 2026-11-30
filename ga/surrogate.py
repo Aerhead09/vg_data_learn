@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 import config
+from heuristics.policy_params import DEFAULT_POLICY_PARAMS, PolicyParams
 
 
 def extract_deck_static_features(
@@ -257,6 +258,7 @@ class DeckSurrogateModel:
         max_depth: int = 4,
         ridge_alpha: float = 2.0,
         seed: int = 42,
+        include_policy_params: bool = False,
     ):
         self.cards_db = cards_db if cards_db is not None else config.load_card_database()["cards"]
         self.flex_card_names = tuple(flex_card_names)
@@ -265,8 +267,9 @@ class DeckSurrogateModel:
         self.max_depth = max(2, max_depth)
         self.ridge_alpha = max(1e-4, ridge_alpha)
         self.seed = seed
+        self.include_policy_params = bool(include_policy_params)
 
-        self._samples_by_sig: Dict[Tuple[Tuple[str, int], ...], Tuple[np.ndarray, float]] = {}
+        self._samples_by_sig: Dict[Any, Tuple[np.ndarray, float]] = {}
         self._is_fitted: bool = False
         self._backend: str = "unfitted"
         self._sk_model: Any = None
@@ -284,23 +287,46 @@ class DeckSurrogateModel:
     def is_ready(self) -> bool:
         return self._is_fitted and self.sample_count >= self.min_samples
 
-    def add_main_deck_sample(self, main_deck: Dict[str, int], fitness: float) -> None:
-        key = tuple(sorted((k, int(v)) for k, v in main_deck.items() if int(v) > 0))
-        feat = extract_deck_static_features(main_deck, self.cards_db, self.flex_card_names)
+    def _featurize_deck_and_theta(
+        self,
+        main_deck: Dict[str, int],
+        policy_params: Optional[PolicyParams] = None,
+    ) -> np.ndarray:
+        deck_feat = extract_deck_static_features(main_deck, self.cards_db, self.flex_card_names)
+        if not self.include_policy_params:
+            return deck_feat
+        pp = policy_params if isinstance(policy_params, PolicyParams) else DEFAULT_POLICY_PARAMS
+        theta_feat = np.asarray(pp.to_normalized_vector(), dtype=np.float64)
+        return np.concatenate([deck_feat, theta_feat])
+
+    def add_main_deck_sample(
+        self,
+        main_deck: Dict[str, int],
+        fitness: float,
+        policy_params: Optional[PolicyParams] = None,
+    ) -> None:
+        deck_key = tuple(sorted((k, int(v)) for k, v in main_deck.items() if int(v) > 0))
+        if self.include_policy_params:
+            pp = policy_params if isinstance(policy_params, PolicyParams) else DEFAULT_POLICY_PARAMS
+            theta_key = tuple(round(v, 3) for v in pp.to_vector())
+            key: Any = (deck_key, theta_key)
+        else:
+            key = deck_key
+        feat = self._featurize_deck_and_theta(main_deck, policy_params=policy_params)
         prev = self._samples_by_sig.get(key)
         if prev is None:
             self._samples_by_sig[key] = (feat, float(fitness))
         else:
-            # Exponential recency blend when the same deck is re-evaluated on a newer seed
             self._samples_by_sig[key] = (feat, 0.5 * prev[1] + 0.5 * float(fitness))
 
     def warm_start_from_history(self, history_paths: Sequence[str | Path]) -> int:
         xs, ys = load_history_training_samples(history_paths, self.cards_db, self.flex_card_names)
+        default_theta = np.asarray(DEFAULT_POLICY_PARAMS.to_normalized_vector(), dtype=np.float64)
         added = 0
         for idx, (x, y) in enumerate(zip(xs, ys)):
-            # Store under synthetic deterministic key if not already present
-            syn_key = (("__hist__", idx),)
-            self._samples_by_sig[syn_key] = (x, float(y))
+            feat = np.concatenate([x, default_theta]) if self.include_policy_params else x
+            syn_key: Any = ((("__hist__", idx),), ()) if self.include_policy_params else (("__hist__", idx),)
+            self._samples_by_sig[syn_key] = (feat, float(y))
             added += 1
         if self.sample_count >= self.min_samples:
             self.fit()
@@ -308,7 +334,12 @@ class DeckSurrogateModel:
 
     def update_from_results(self, results: Sequence[Any]) -> None:
         for res in results:
-            self.add_main_deck_sample(res.chromosome.to_main_deck(), float(res.fitness))
+            pp = getattr(res.chromosome, "policy_params", None)
+            self.add_main_deck_sample(
+                res.chromosome.to_main_deck(),
+                float(res.fitness),
+                policy_params=pp,
+            )
         if self.sample_count >= self.min_samples:
             self.fit()
 
@@ -317,7 +348,7 @@ class DeckSurrogateModel:
             self._is_fitted = False
             return False
 
-        ordered_items = [self._samples_by_sig[k] for k in sorted(self._samples_by_sig.keys())]
+        ordered_items = [self._samples_by_sig[k] for k in sorted(self._samples_by_sig.keys(), key=repr)]
         X = np.vstack([it[0] for it in ordered_items])
         y = np.asarray([it[1] for it in ordered_items], dtype=np.float64)
 
@@ -385,7 +416,10 @@ class DeckSurrogateModel:
 
         X = np.vstack(
             [
-                extract_deck_static_features(c.to_main_deck(), self.cards_db, self.flex_card_names)
+                self._featurize_deck_and_theta(
+                    c.to_main_deck(),
+                    policy_params=getattr(c, "policy_params", None),
+                )
                 for c in chromosomes
             ]
         )

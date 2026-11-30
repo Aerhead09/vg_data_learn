@@ -1869,6 +1869,9 @@ class HeuristicPolicyEngine:
 
                 break
 
+            if self.state_logger is not None and self.game.turn >= 2:
+                self.state_logger.log_decision(self.game, tp, "BATTLE_END")
+
 
 
             # 9.11. End Phase

@@ -44,8 +44,10 @@ from ga.optimizer import (
     save_generic_champion_and_history,
     tournament_select_generic,
 )
+from ga.coevolution import CoEvolvedChromosome, CoEvolvedDeckSpec
 from ga.nsga2 import (
     DEFAULT_NSGA2_OBJECTIVES,
+    compute_hypervolume_2d,
     extract_pareto_front,
     fast_non_dominated_sort,
     nsga2_tournament_select,
@@ -88,11 +90,14 @@ __all__ = [
     "MatchupMetrics",
     "TwoStageGAEvaluator",
     "compute_aggregate_fitness",
-    # Phase 2: NSGA-II, Surrogate-Assisted GA, Policy Theta Tuner
+    # Phase 2: NSGA-II, Surrogate-Assisted GA, Policy Theta Tuner & Co-Evolution
+    "CoEvolvedChromosome",
+    "CoEvolvedDeckSpec",
     "DEFAULT_NSGA2_OBJECTIVES",
     "DeckSurrogateModel",
     "PolicyThetaTuner",
     "ThetaEvalResult",
+    "compute_hypervolume_2d",
     "extract_deck_static_features",
     "extract_pareto_front",
     "fast_non_dominated_sort",

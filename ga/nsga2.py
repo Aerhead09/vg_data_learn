@@ -203,25 +203,63 @@ def nsga2_tournament_select(
     return contenders[0].chromosome
 
 
+def compute_hypervolume_2d(
+    results: Sequence[EvaluationResult],
+    objectives: Sequence[str] = DEFAULT_NSGA2_OBJECTIVES,
+    ref_point: Tuple[float, float] = (0.0, 0.0),
+) -> float:
+    """
+    Computes exact 2D Pareto hypervolume dominated by `results` above `ref_point`
+    on the first two objectives (default: `(mean_wr, min_wr)`).
+    Invariant to dominated points and duplicate solutions.
+    """
+    if not results or len(objectives) < 2:
+        return 0.0
+
+    obj_x, obj_y = objectives[0], objectives[1]
+    rx, ry = float(ref_point[0]), float(ref_point[1])
+
+    pts: List[Tuple[float, float]] = []
+    for r in results:
+        x = float(getattr(r, obj_x))
+        y = float(getattr(r, obj_y))
+        if x > rx and y > ry:
+            pts.append((x, y))
+    if not pts:
+        return 0.0
+
+    # Sort descending by x (tie-break descending by y); sweep frontier
+    pts.sort(key=lambda p: (p[0], p[1]), reverse=True)
+    hv = 0.0
+    max_y_so_far = ry
+    for x, y in pts:
+        if y > max_y_so_far:
+            hv += (x - rx) * (y - max_y_so_far)
+            max_y_so_far = y
+    return float(hv)
+
+
 def serialize_pareto_front(front: Sequence[EvaluationResult]) -> List[Dict[str, Any]]:
     """Serializes Pareto front solutions into JSON-ready dictionaries."""
     out: List[Dict[str, Any]] = []
     for res in front:
         cd = None if math.isinf(res.crowding_distance) else round(res.crowding_distance, 4)
-        out.append(
-            {
-                "pareto_rank": int(res.pareto_rank),
-                "crowding_distance": cd,
-                "fitness": round(res.fitness, 4),
-                "mean_wr": round(res.mean_wr, 4),
-                "min_wr": round(res.min_wr, 4),
-                "first_wr": round(res.first_wr, 4),
-                "second_wr": round(res.second_wr, 4),
-                "stage_reached": int(res.stage_reached),
-                "origin": res.chromosome.origin_label,
-                "summary": res.chromosome.short_summary(),
-                "matchups": {k: round(m.overall_wr, 4) for k, m in res.matchups.items()},
-                "main_deck": res.chromosome.to_main_deck(),
-            }
-        )
+        entry: Dict[str, Any] = {
+            "pareto_rank": int(res.pareto_rank),
+            "crowding_distance": cd,
+            "fitness": round(res.fitness, 4),
+            "mean_wr": round(res.mean_wr, 4),
+            "min_wr": round(res.min_wr, 4),
+            "first_wr": round(res.first_wr, 4),
+            "second_wr": round(res.second_wr, 4),
+            "stage_reached": int(res.stage_reached),
+            "origin": res.chromosome.origin_label,
+            "summary": res.chromosome.short_summary(),
+            "matchups": {k: round(m.overall_wr, 4) for k, m in res.matchups.items()},
+            "main_deck": res.chromosome.to_main_deck(),
+        }
+        pp = getattr(res.chromosome, "policy_params", None)
+        if pp is not None and hasattr(pp, "to_dict"):
+            entry["policy_params"] = pp.to_dict()
+        out.append(entry)
     return out
