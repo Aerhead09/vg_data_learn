@@ -108,14 +108,14 @@ The optimizer in `ga/` solves constrained 50-card deck optimization under noisy 
 
 ```mermaid
 flowchart LR
-    Init["Gen 0 Init<br/>(Diverse Warm-Start + Random)"] --> S1["Stage 1 Screening<br/>(Full Pop, CRN, 50/50 1st/2nd)"]
-    S1 --> S2["Stage 2 Deep Validation<br/>(Top-K Candidates, +Matches)"]
-    S2 --> Fit["Fitness Ranking<br/>(0.80 Mean WR + 0.20 Min WR)"]
-    Fit --> Check{"Patience / Max Gens<br/>Reached?"}
-    Check -- "No" --> Breed["Elitism (L1 >= 4) +<br/>Tournament + CX/Mut + Immigrants"]
-    Breed --> Repair["Deterministic CR 4.59 Repair<br/>(+ Stock Caps & Grade Floors)"]
+    Init["Gen 0 Initialization"] --> S1["Stage 1 Screening (Full Pop, CRN)"]
+    S1 --> S2["Stage 2 Validation (Top-K)"]
+    S2 --> Fit["Fitness Ranking"]
+    Fit --> Check{"Stop Condition?"}
+    Check -->|No| Breed["Elitism, Selection, CX, Mutation, Immigrants"]
+    Breed --> Repair["CR 4.59 Legality Repair"]
     Repair --> S1
-    Check -- "Yes" --> Holdout["Out-of-Sample Holdout<br/>(Top-K Hall of Fame, Unseen Seed)"]
+    Check -->|Yes| Holdout["Out-of-Sample Holdout Validation"]
 ```
 
 1. **Chromosome Representation & Deterministic Repair (`ga/base.py`, `ga/specs/`):**
