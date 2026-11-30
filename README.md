@@ -8,11 +8,11 @@ Designed to solve combinatorial deck-building and sequential decision-making pro
 
 ## Key Features
 
-- **Deterministic State-Machine Engine (`core/`):** Models full turn sequences (Stand, Draw, Ride/Stride, Main, Battle, Guard, End), zones, triggers, orders, per-card telemetry (`CardTelemetry`), lightweight isolated state cloning (`clone_state()`), a `VanguardStepEnv` (`clone -> get_legal_battle_actions -> step_battle`) search wrapper, zero-cost optional `StateActionLogger` (JSONL), and a declarative `EffectPrimitiveRegistry` (`EffectSpec`).
+- **Deterministic State-Machine Engine (`core/`):** Models full turn sequences (Stand, Draw, Ride/Stride, Main, Battle, Guard, End), zones, triggers, orders, per-card telemetry (`CardTelemetry`), lightweight isolated state cloning (`clone_state()`), a `VanguardStepEnv` (`clone -> get_legal_battle_actions -> step_battle / step_guard_and_rollout / rollout_to_horizon`) search wrapper, zero-cost optional `StateActionLogger` (JSONL), and a declarative `EffectPrimitiveRegistry` (`EffectSpec`).
 - **Universal Decision Solvers & Thin Archetype Mixins (`heuristics/`):**
   - Stateless phase mixin architecture (`mulligan_and_discard`, `ride_and_stride`, `main_phase`, `battle_phase`, `guard_and_defense`) cleanly isolated per archetype.
-  - Shared mathematical solvers active across all **15 archetypes**: **`UniversalGuardSolver`** (fair public-zone remaining trigger counting + exact hypergeometric drive odds + 0-1 knapsack DP minimal-sacrifice shield cover), **`UniversalBattlePlanner`**, **`UniversalMulliganHelper`**, and an immutable 16-parameter **`PolicyParams` ($\theta$)** vector.
-  - CPU-lightweight **`StateValueModel` (`V(state)`)** trained via exact Newton-Raphson L2 logistic regression on 4,200 cross-archetype matches (`data/models/state_value_weights.json`, 68.4% late-game `BATTLE_END` holdout accuracy) plus opt-in **`ShallowBattleSearch`** (fair determinized 1-battle-phase rollouts).
+  - Shared mathematical solvers active across all **15 archetypes**: **`UniversalGuardSolver`** (fair public-zone remaining trigger counting + exact hypergeometric drive odds + exact **Blitz-in-DP** 0-1 knapsack minimal-sacrifice shield cover folding legal Blitz Orders & CR order-limit chains such as `Oriflamme -> Ticket: Persona Shield`, `Twincast`, `Wings of Bond`, and `Stille Nacht`), **`UniversalBattlePlanner`**, **`UniversalMulliganHelper`**, and an immutable 16-parameter **`PolicyParams` ($\theta$)** vector.
+  - CPU-lightweight **`StateValueModel` (`V(state)`)** trained via exact Newton-Raphson L2 logistic regression on 4,200 cross-archetype matches (`data/models/state_value_weights.json`, 68.4% late-game `BATTLE_END` holdout accuracy) plus opt-in **`ShallowBattleSearch` (`UCB1ISMCTS`)** (fair CRN-paired availability-aware UCB1 SO-ISMCTS with adaptive 8–16 iteration budget, optional Guard Step search, and 1-turn lookahead; disabled by default so Monte Carlo & GA stay fast).
 - **Variance-Reduced Monte Carlo Harness (`runners/`):** Head-to-head evaluation between any two deck profiles with strict 50/50 Going First/Second splits, confidence intervals, card telemetry aggregation, and automated Excel reporting.
 - **Deck-Agnostic Constrained Genetic Algorithm (`ga/`):**
   - Single shared `TwoStageGAEvaluator` (Common Random Numbers + Two-Stage Racing + multiprocessing) and `GenericGAOptimizer` for **any** deck archetype.
@@ -21,7 +21,7 @@ Designed to solve combinatorial deck-building and sequential decision-making pro
   - **Joint Deck + Policy Co-Evolution** (`--co-evolve-policy`, `ga/coevolution.py`) to simultaneously evolve 50-card deck lists and 16-parameter `PolicyParams` ($\theta$), plus standalone **Separable CMA-ES `PolicyThetaTuner`** (`--tune-policy`).
   - Plug-and-play **`FlexDeckSpec`** lets you configure a new deck GA in ~25 lines without duplicating optimizer/evaluator boilerplate (or subclass **`BaseDeckSpec`** for custom trigger/sentinel evolution).
   - Enforces strict CR 4.59 deck legality and optional physical card stock caps (`--max-copies`), plus anti-overfitting controls (L1 diversity, hypermutation, rotating CRN seeds, and **Out-of-Gauntlet Holdout Validation**).
-- **Automated Validation Gate (`tests/`):** **260** automated unit, mechanics, legality, universal solver, GA/NSGA-II/surrogate/co-evolution, search, and database integrity tests.
+- **Automated Validation Gate (`tests/`):** **268** automated unit, mechanics, legality, universal solver, Blitz-in-DP guard, GA/NSGA-II/surrogate/co-evolution, UCB1 ISMCTS, and database integrity tests.
 
 ---
 
@@ -50,16 +50,16 @@ The simulator currently supports **15 deck archetypes (55 deck profiles)** acros
 │   ├── engine.py              # CR 4.59 state machine + lightweight `clone_state()`
 │   ├── orchestrator.py        # Turn/Battle/Guard orchestrator (`run_full_game` + universal guard & search hooks)
 │   ├── effect_primitives.py   # Declarative `EffectSpec` & `EffectPrimitiveRegistry`
-│   ├── state_env.py           # `VanguardStepEnv` (`clone -> get_legal_battle_actions -> step_battle`)
+│   ├── state_env.py           # `VanguardStepEnv` (Battle/Guard step, fair deck determinization & multi-turn rollout)
 │   └── telemetry_logger.py    # Zero-cost optional `StateActionLogger` (JSONL) & public-zone trigger counter
 ├── heuristics/                # Universal decision solvers + thin modular phase-mixins per archetype
 │   ├── base_policy.py         # Stateless `BaseDeckPolicy` wiring all universal solvers & hooks
 │   ├── policy_params.py       # Immutable 16-param `PolicyParams` (theta) vector
-│   ├── universal_guard.py     # `UniversalGuardSolver` (hypergeometric odds + minimal-sacrifice DP)
+│   ├── universal_guard.py     # `UniversalGuardSolver` (hypergeometric odds + exact Blitz-in-DP cover)
 │   ├── universal_battle.py    # `UniversalBattlePlanner` (attack sequencing & boost evaluation)
 │   ├── universal_mulligan.py  # `UniversalMulliganHelper` (declarative specs + curve fallback)
 │   ├── state_value.py         # Tabular CPU `StateValueModel` (`V(state)` + JSONL logistic fitting)
-│   ├── shallow_search.py      # Opt-in determinized `ShallowBattleSearch`
+│   ├── shallow_search.py      # Opt-in fair CRN-paired UCB1 SO-ISMCTS (`ShallowBattleSearch` / `UCB1ISMCTS`)
 │   └── <archetype>/           # Thin deck-specific mixins (all 15 archetypes)
 ├── ga/                        # Unified deck-agnostic Genetic Algorithm & Policy Tuning framework
 │   ├── base.py                # `BaseDeckSpec` interface & `GeneSpec` dataclass
@@ -75,7 +75,7 @@ The simulator currently supports **15 deck archetypes (55 deck profiles)** acros
 ├── data/                      # Modular JSON database (cards/, decks/, models/state_value_weights.json, rulings.json)
 ├── scripts/                   # Trainers (`train_state_value.py`) and benchmark scripts (`benchmarks/`)
 ├── strategy/                  # Architecture specs (EngineAPI, DatabaseGuide, Harness, AlgorithmMigrationPlan)
-├── tests/                     # 260 automated unit, legality, mechanics, GA, search & DB integrity tests
+├── tests/                     # 268 automated unit, legality, mechanics, GA, search & DB integrity tests
 ├── config.py                  # Central configuration & modular `CardDatabaseMap` loader
 ├── run.py                     # Main CLI for arbitrary head-to-head Monte Carlo simulations
 └── run_ga.py                  # Unified CLI runner (`--target`, `--selection-mode`, `--surrogate`, `--co-evolve-policy`, `--tune-policy`)
@@ -281,11 +281,11 @@ The database follows a strict **One Physical Card = One Canonical Entry** govern
 The 4-layer migration described in [AlgorithmMigrationPlan.md](strategy/AlgorithmMigrationPlan.md) (Phases 0–3) is implemented across all 15 archetypes:
 - **Phase 0 & 1 (Done):** Zero-cost `StateActionLogger` + universal `UniversalGuardSolver`, `UniversalBattlePlanner`, and `UniversalMulliganHelper` active across all 15 archetypes.
 - **Phase 2 (Done):** `PolicyParams` ($\theta$) + Separable CMA-ES `PolicyThetaTuner`, **Joint Deck + Policy Co-Evolution** (`CoEvolvedDeckSpec`), Multi-Objective **NSGA-II** with 2D Pareto Hypervolume & Holdout Pareto Front, and **Surrogate-Assisted GA** pre-screening.
-- **Phase 3 (Done):** Declarative `EffectPrimitiveRegistry`, lightweight `clone_state()` + `VanguardStepEnv`, cross-archetype trained `StateValueModel` (`V(state)` in `data/models/state_value_weights.json`), and opt-in `ShallowBattleSearch`.
+- **Phase 3 (Done):** Declarative `EffectPrimitiveRegistry`, lightweight `clone_state()` + `VanguardStepEnv`, cross-archetype trained `StateValueModel` (`V(state)` in `data/models/state_value_weights.json`), **Exact Blitz-in-DP Guard** (with CR order-limit chains), and opt-in **Selective UCB1 SO-ISMCTS** (`ShallowBattleSearch` / `UCB1ISMCTS` for Battle Phase, Guard Step, and 1-turn lookahead).
 
-Next planned enhancements:
+Optional future enhancements:
 1. **Bulk Card DSL Migration:** Progressively convert existing staple and archetype card effects in `data/cards/` into structured JSON `EffectSpec` entries consumed directly by `EffectPrimitiveRegistry`.
-2. **Exact Blitz-in-DP Guard & Multi-Turn ISMCTS:** Fold Blitz Orders directly into the Guard Step knapsack DP and extend `VanguardStepEnv` / search to selective multi-turn UCB1 ISMCTS across Main, Battle, and Guard Steps.
+2. **Richer `V(state)` & Main Phase Search:** Explore lightweight non-linear value models and selective Main Phase action search on top of `VanguardStepEnv`.
 3. **Continuous Meta Database Expansion:** Periodically add new competitive archetypes, `FlexDeckSpec` GA targets, and card sets as the format evolves.
 
 ---
