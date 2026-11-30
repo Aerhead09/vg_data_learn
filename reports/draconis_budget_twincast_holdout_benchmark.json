@@ -1,0 +1,522 @@
+{
+  "holdout_seed": 9999,
+  "matches_per_opponent": 200,
+  "duration_sec": 55.64,
+  "results": {
+    "v1_3urte_twincast": {
+      "label": "Baseline (3x Urte) + Protection Twincast",
+      "train_mean_wr": 0.3493,
+      "train_min_wr": 0.245,
+      "unseen_mean_wr": 0.6017,
+      "unseen_min_wr": 0.455,
+      "all13_mean_wr": 0.4658,
+      "all13_min_wr": 0.245,
+      "all13_fitness": 0.4216,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.335,
+          "first_wr": 0.31,
+          "second_wr": 0.36,
+          "wins": 67,
+          "matches": 200
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.245,
+          "first_wr": 0.3,
+          "second_wr": 0.19,
+          "wins": 49,
+          "matches": 200
+        },
+        "varga_tensei": {
+          "overall_wr": 0.285,
+          "first_wr": 0.35,
+          "second_wr": 0.22,
+          "wins": 57,
+          "matches": 200
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.305,
+          "first_wr": 0.37,
+          "second_wr": 0.24,
+          "wins": 61,
+          "matches": 200
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.425,
+          "first_wr": 0.43,
+          "second_wr": 0.42,
+          "wins": 85,
+          "matches": 200
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.305,
+          "first_wr": 0.37,
+          "second_wr": 0.24,
+          "wins": 61,
+          "matches": 200
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.545,
+          "first_wr": 0.61,
+          "second_wr": 0.48,
+          "wins": 109,
+          "matches": 200
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.475,
+          "first_wr": 0.52,
+          "second_wr": 0.43,
+          "wins": 95,
+          "matches": 200
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.71,
+          "first_wr": 0.8,
+          "second_wr": 0.62,
+          "wins": 142,
+          "matches": 200
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.69,
+          "first_wr": 0.58,
+          "second_wr": 0.8,
+          "wins": 138,
+          "matches": 200
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.54,
+          "first_wr": 0.59,
+          "second_wr": 0.49,
+          "wins": 108,
+          "matches": 200
+        },
+        "estacion": {
+          "overall_wr": 0.455,
+          "first_wr": 0.47,
+          "second_wr": 0.44,
+          "wins": 91,
+          "matches": 200
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.74,
+          "first_wr": 0.78,
+          "second_wr": 0.7,
+          "wins": 148,
+          "matches": 200
+        }
+      }
+    },
+    "v2_2urte_4kikil_twincast": {
+      "label": "Varian 2 (2x Urte, 4x Kikil) + Protection Twincast",
+      "train_mean_wr": 0.3643,
+      "train_min_wr": 0.275,
+      "unseen_mean_wr": 0.6083,
+      "unseen_min_wr": 0.48,
+      "all13_mean_wr": 0.4769,
+      "all13_min_wr": 0.275,
+      "all13_fitness": 0.4365,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.345,
+          "first_wr": 0.29,
+          "second_wr": 0.4,
+          "wins": 69,
+          "matches": 200
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.275,
+          "first_wr": 0.32,
+          "second_wr": 0.23,
+          "wins": 55,
+          "matches": 200
+        },
+        "varga_tensei": {
+          "overall_wr": 0.315,
+          "first_wr": 0.37,
+          "second_wr": 0.26,
+          "wins": 63,
+          "matches": 200
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.33,
+          "first_wr": 0.4,
+          "second_wr": 0.26,
+          "wins": 66,
+          "matches": 200
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.45,
+          "first_wr": 0.51,
+          "second_wr": 0.39,
+          "wins": 90,
+          "matches": 200
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.335,
+          "first_wr": 0.43,
+          "second_wr": 0.24,
+          "wins": 67,
+          "matches": 200
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.5,
+          "first_wr": 0.59,
+          "second_wr": 0.41,
+          "wins": 100,
+          "matches": 200
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.535,
+          "first_wr": 0.55,
+          "second_wr": 0.52,
+          "wins": 107,
+          "matches": 200
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.685,
+          "first_wr": 0.78,
+          "second_wr": 0.59,
+          "wins": 137,
+          "matches": 200
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.71,
+          "first_wr": 0.66,
+          "second_wr": 0.76,
+          "wins": 142,
+          "matches": 200
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.495,
+          "first_wr": 0.56,
+          "second_wr": 0.43,
+          "wins": 99,
+          "matches": 200
+        },
+        "estacion": {
+          "overall_wr": 0.48,
+          "first_wr": 0.48,
+          "second_wr": 0.48,
+          "wins": 96,
+          "matches": 200
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.745,
+          "first_wr": 0.79,
+          "second_wr": 0.7,
+          "wins": 149,
+          "matches": 200
+        }
+      }
+    },
+    "v5_0urte_4kikil_4almov_2pg_twincast": {
+      "label": "Varian 5 (0x Urte, 4x Kikil, 4x Almov, 2x PG) + Protection Twincast",
+      "train_mean_wr": 0.35,
+      "train_min_wr": 0.26,
+      "unseen_mean_wr": 0.5883,
+      "unseen_min_wr": 0.44,
+      "all13_mean_wr": 0.46,
+      "all13_min_wr": 0.26,
+      "all13_fitness": 0.42,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.4,
+          "first_wr": 0.45,
+          "second_wr": 0.35,
+          "wins": 80,
+          "matches": 200
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.28,
+          "first_wr": 0.35,
+          "second_wr": 0.21,
+          "wins": 56,
+          "matches": 200
+        },
+        "varga_tensei": {
+          "overall_wr": 0.26,
+          "first_wr": 0.31,
+          "second_wr": 0.21,
+          "wins": 52,
+          "matches": 200
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.375,
+          "first_wr": 0.43,
+          "second_wr": 0.32,
+          "wins": 75,
+          "matches": 200
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.425,
+          "first_wr": 0.48,
+          "second_wr": 0.37,
+          "wins": 85,
+          "matches": 200
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.27,
+          "first_wr": 0.39,
+          "second_wr": 0.15,
+          "wins": 54,
+          "matches": 200
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.44,
+          "first_wr": 0.47,
+          "second_wr": 0.41,
+          "wins": 88,
+          "matches": 200
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.44,
+          "first_wr": 0.52,
+          "second_wr": 0.36,
+          "wins": 88,
+          "matches": 200
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.66,
+          "first_wr": 0.73,
+          "second_wr": 0.59,
+          "wins": 132,
+          "matches": 200
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.745,
+          "first_wr": 0.71,
+          "second_wr": 0.78,
+          "wins": 149,
+          "matches": 200
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.47,
+          "first_wr": 0.48,
+          "second_wr": 0.46,
+          "wins": 94,
+          "matches": 200
+        },
+        "estacion": {
+          "overall_wr": 0.495,
+          "first_wr": 0.49,
+          "second_wr": 0.5,
+          "wins": 99,
+          "matches": 200
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.72,
+          "first_wr": 0.71,
+          "second_wr": 0.73,
+          "wins": 144,
+          "matches": 200
+        }
+      }
+    },
+    "v2_2urte_4kikil_grail": {
+      "label": "Varian 2 (2x Urte, 4x Kikil) + Gratias Gradale",
+      "train_mean_wr": 0.3464,
+      "train_min_wr": 0.285,
+      "unseen_mean_wr": 0.5883,
+      "unseen_min_wr": 0.46,
+      "all13_mean_wr": 0.4581,
+      "all13_min_wr": 0.285,
+      "all13_fitness": 0.4235,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.315,
+          "first_wr": 0.31,
+          "second_wr": 0.32,
+          "wins": 63,
+          "matches": 200
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.29,
+          "first_wr": 0.34,
+          "second_wr": 0.24,
+          "wins": 58,
+          "matches": 200
+        },
+        "varga_tensei": {
+          "overall_wr": 0.305,
+          "first_wr": 0.34,
+          "second_wr": 0.27,
+          "wins": 61,
+          "matches": 200
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.285,
+          "first_wr": 0.34,
+          "second_wr": 0.23,
+          "wins": 57,
+          "matches": 200
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.38,
+          "first_wr": 0.48,
+          "second_wr": 0.28,
+          "wins": 76,
+          "matches": 200
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.325,
+          "first_wr": 0.35,
+          "second_wr": 0.3,
+          "wins": 65,
+          "matches": 200
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.525,
+          "first_wr": 0.58,
+          "second_wr": 0.47,
+          "wins": 105,
+          "matches": 200
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.475,
+          "first_wr": 0.5,
+          "second_wr": 0.45,
+          "wins": 95,
+          "matches": 200
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.65,
+          "first_wr": 0.73,
+          "second_wr": 0.57,
+          "wins": 130,
+          "matches": 200
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.72,
+          "first_wr": 0.67,
+          "second_wr": 0.77,
+          "wins": 144,
+          "matches": 200
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.47,
+          "first_wr": 0.5,
+          "second_wr": 0.44,
+          "wins": 94,
+          "matches": 200
+        },
+        "estacion": {
+          "overall_wr": 0.46,
+          "first_wr": 0.46,
+          "second_wr": 0.46,
+          "wins": 92,
+          "matches": 200
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.755,
+          "first_wr": 0.78,
+          "second_wr": 0.73,
+          "wins": 151,
+          "matches": 200
+        }
+      }
+    },
+    "v2_2urte_4kikil_noregalis_4almov": {
+      "label": "Varian 2 (2x Urte, 4x Kikil, No Regalis, 4x Almov)",
+      "train_mean_wr": 0.345,
+      "train_min_wr": 0.28,
+      "unseen_mean_wr": 0.5917,
+      "unseen_min_wr": 0.45,
+      "all13_mean_wr": 0.4588,
+      "all13_min_wr": 0.28,
+      "all13_fitness": 0.4231,
+      "matchups": {
+        "altmile_ga_nebula2_zero2": {
+          "overall_wr": 0.33,
+          "first_wr": 0.35,
+          "second_wr": 0.31,
+          "wins": 66,
+          "matches": 200
+        },
+        "rezael_veritas": {
+          "overall_wr": 0.28,
+          "first_wr": 0.3,
+          "second_wr": 0.26,
+          "wins": 56,
+          "matches": 200
+        },
+        "varga_tensei": {
+          "overall_wr": 0.31,
+          "first_wr": 0.35,
+          "second_wr": 0.27,
+          "wins": 62,
+          "matches": 200
+        },
+        "zerith_mirazh": {
+          "overall_wr": 0.335,
+          "first_wr": 0.38,
+          "second_wr": 0.29,
+          "wins": 67,
+          "matches": 200
+        },
+        "liciafell_1zqj8c": {
+          "overall_wr": 0.385,
+          "first_wr": 0.41,
+          "second_wr": 0.36,
+          "wins": 77,
+          "matches": 200
+        },
+        "seraph_snow_wet16": {
+          "overall_wr": 0.325,
+          "first_wr": 0.41,
+          "second_wr": 0.24,
+          "wins": 65,
+          "matches": 200
+        },
+        "lubna_santhi_2f596g": {
+          "overall_wr": 0.45,
+          "first_wr": 0.54,
+          "second_wr": 0.36,
+          "wins": 90,
+          "matches": 200
+        },
+        "bavsargra_1b1kjy": {
+          "overall_wr": 0.45,
+          "first_wr": 0.46,
+          "second_wr": 0.44,
+          "wins": 90,
+          "matches": 200
+        },
+        "nirvana_266kx6": {
+          "overall_wr": 0.695,
+          "first_wr": 0.79,
+          "second_wr": 0.6,
+          "wins": 139,
+          "matches": 200
+        },
+        "chronojet_1bmmf2": {
+          "overall_wr": 0.63,
+          "first_wr": 0.49,
+          "second_wr": 0.77,
+          "wins": 126,
+          "matches": 200
+        },
+        "overlord_172rec": {
+          "overall_wr": 0.515,
+          "first_wr": 0.53,
+          "second_wr": 0.5,
+          "wins": 103,
+          "matches": 200
+        },
+        "estacion": {
+          "overall_wr": 0.47,
+          "first_wr": 0.51,
+          "second_wr": 0.43,
+          "wins": 94,
+          "matches": 200
+        },
+        "liael_odium_utlsu": {
+          "overall_wr": 0.79,
+          "first_wr": 0.84,
+          "second_wr": 0.74,
+          "wins": 158,
+          "matches": 200
+        }
+      }
+    }
+  }
+}

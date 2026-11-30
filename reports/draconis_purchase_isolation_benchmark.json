@@ -1,0 +1,57 @@
+{
+  "holdout_seed": 9999,
+  "matches_per_opponent": 200,
+  "duration_sec": 60.03,
+  "results": {
+    "iso1_4nko_vanf_meri": {
+      "label": "4x NKO + 0x Cerr + Vanilla Front + Meridzanblia",
+      "train_mean_wr": 0.34,
+      "train_min_wr": 0.225,
+      "unseen_mean_wr": 0.5867,
+      "unseen_min_wr": 0.425,
+      "all13_mean_wr": 0.4538,
+      "all13_min_wr": 0.225,
+      "all13_fitness": 0.4081
+    },
+    "iso2_2nko_2cerr_alpacc_meri": {
+      "label": "2x NKO + 2x Cerr + 3x Alpacc + Meridzanblia",
+      "train_mean_wr": 0.2679,
+      "train_min_wr": 0.16,
+      "unseen_mean_wr": 0.5558,
+      "unseen_min_wr": 0.45,
+      "all13_mean_wr": 0.4008,
+      "all13_min_wr": 0.16,
+      "all13_fitness": 0.3526
+    },
+    "iso3_2nko_4alm_4euph_vanf_meri": {
+      "label": "2x NKO + 0x Cerr (4 Almov/4 Euph) + Vanilla Front + Meridzanblia",
+      "train_mean_wr": 0.2786,
+      "train_min_wr": 0.16,
+      "unseen_mean_wr": 0.5333,
+      "unseen_min_wr": 0.415,
+      "all13_mean_wr": 0.3962,
+      "all13_min_wr": 0.16,
+      "all13_fitness": 0.3489
+    },
+    "iso4_4nko_elem_only_idos": {
+      "label": "4x NKO + 0x Cerr + 1x Elem (0x PG) + 3x Alpacc + Idosfaro",
+      "train_mean_wr": 0.3679,
+      "train_min_wr": 0.285,
+      "unseen_mean_wr": 0.61,
+      "unseen_min_wr": 0.49,
+      "all13_mean_wr": 0.4796,
+      "all13_min_wr": 0.285,
+      "all13_fitness": 0.4407
+    },
+    "iso5_4nko_2cerr_1euph_idos": {
+      "label": "4x NKO + 2x Cerr (1x Euph) + 1x PG + 3x Alpacc + Idosfaro",
+      "train_mean_wr": 0.3286,
+      "train_min_wr": 0.24,
+      "unseen_mean_wr": 0.5283,
+      "unseen_min_wr": 0.395,
+      "all13_mean_wr": 0.4208,
+      "all13_min_wr": 0.24,
+      "all13_fitness": 0.3846
+    }
+  }
+}
