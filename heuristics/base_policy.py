@@ -34,7 +34,9 @@ from core.models import (
     CardInstance,
     UnitState,
 )
+from core.effect_primitives import EffectPrimitiveRegistry, GLOBAL_EFFECT_REGISTRY
 from heuristics.prison_counter_policy import PrisonCounterPolicyMixin
+from heuristics.policy_params import DEFAULT_POLICY_PARAMS, PolicyParams
 from heuristics.universal_guard import (
     GuardCoverSolution,
     GuardPlan,
@@ -52,6 +54,10 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
     MAX_ATTACKS_PER_TURN: int = 6
     use_universal_guard_solver: bool = True
     guard_aggression: float = 0.5
+    policy_params: PolicyParams = DEFAULT_POLICY_PARAMS
+    effect_registry: EffectPrimitiveRegistry = GLOBAL_EFFECT_REGISTRY
+    use_shallow_battle_search: bool = False
+    shallow_search_rollouts: int = 2
 
     def __init__(self, game: "VanguardGameEngine"):
 
@@ -809,7 +815,11 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
             self.on_place_rc_deck(p, unit, from_hand=from_hand)
 
-
+        if self.effect_registry._by_timing.get("on_place_rc"):
+            self.effect_registry.resolve_for_card(
+                self.game, self, p, self.game.opponent_of(p), "on_place_rc",
+                unit=unit, from_hand=from_hand,
+            )
 
         self._resolve_same_column_back_row_triggers(p, unit)
 
@@ -1083,6 +1093,12 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
         self.on_attack_deck(p, opp, attacker, booster=booster)
 
+        if self.effect_registry._by_timing.get("on_attack"):
+            self.effect_registry.resolve_for_card(
+                self.game, self, p, opp, "on_attack",
+                unit=attacker, booster=booster,
+            )
+
 
 
     def on_attack_deck(
@@ -1138,6 +1154,12 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
         # 2. Deck-specific end of battle triggers
 
         self.on_end_of_battle_deck(p, attacker, booster, back_slot)
+
+        if self.effect_registry._by_timing.get("on_end_of_battle"):
+            self.effect_registry.resolve_for_card(
+                self.game, self, p, self.game.opponent_of(p), "on_end_of_battle",
+                unit=attacker, booster=booster,
+            )
 
 
 
@@ -1221,6 +1243,18 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
 
     # =========================================================================
 
+    def get_policy_params(self, p: PlayerState) -> PolicyParams:
+        """Resolves effective PolicyParams (theta): per-player override > class attribute."""
+        override = getattr(p, "policy_params", None)
+        if isinstance(override, PolicyParams):
+            return override
+        if isinstance(override, dict):
+            return PolicyParams.from_dict(override)
+        base = self.policy_params
+        if self.guard_aggression != base.guard_aggression:
+            return base.with_updates(guard_aggression=self.guard_aggression)
+        return base
+
     def plan_guard_decision(
         self,
         defender_p: PlayerState,
@@ -1241,6 +1275,7 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
         blitz_cost_est: float = 0.85,
     ) -> GuardPlan:
         """Computes the optimal guard plan via UniversalGuardSolver."""
+        params = self.get_policy_params(defender_p)
         return UniversalGuardSolver.plan_guard(
             self.game,
             defender_p,
@@ -1258,7 +1293,8 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
             has_special_pg=has_special_pg,
             blitz_shield_avail=blitz_shield_avail,
             blitz_cost_est=blitz_cost_est,
-            guard_aggression=self.guard_aggression,
+            guard_aggression=params.guard_aggression,
+            params=params,
         )
 
     def solve_normal_guard_cover(
@@ -1270,8 +1306,14 @@ class BaseDeckPolicy(PrisonCounterPolicyMixin):
         is_lethal: bool,
     ) -> Optional[GuardCoverSolution]:
         """Selects the minimum-sacrifice intercept + hand guard subset achieving `needed_shield`."""
+        params = self.get_policy_params(defender_p)
         return solve_minimal_sacrifice_cover(
-            defender_p, needed_shield, avail_intercepts, avail_hand_guards, is_lethal
+            defender_p,
+            needed_shield,
+            avail_intercepts,
+            avail_hand_guards,
+            is_lethal,
+            params=params,
         )
 
     def on_when_vg_attacked_auto(

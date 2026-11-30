@@ -93,7 +93,36 @@ class HeuristicPolicyEngine:
 
 
 
+        use_search = (
+            getattr(pol, "use_shallow_battle_search", False)
+            and not getattr(p, "_in_shallow_search", False)
+        )
+
         while not self.game.check_timing():
+
+            if use_search:
+                from core.state_env import VanguardStepEnv
+                from heuristics.shallow_search import ShallowBattleSearch
+
+                best_act = ShallowBattleSearch.choose_best_battle_action(
+                    self.game,
+                    self,
+                    p,
+                    rollouts_per_action=getattr(pol, "shallow_search_rollouts", 2),
+                )
+                if best_act is None or best_act.kind == "END_BATTLE":
+                    break
+                if self.state_logger is not None:
+                    self.state_logger.log_decision(
+                        self.game,
+                        p,
+                        "BATTLE_ATTACK",
+                        {"slot": best_act.slot, "boost": best_act.boost, "source": "shallow_search"},
+                    )
+                VanguardStepEnv(self.game, self).step_battle(p, best_act)
+                if self.game.check_timing():
+                    break
+                continue
 
             attacker_slot = pol.pick_next_attacker_slot(p)
 

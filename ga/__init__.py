@@ -44,6 +44,20 @@ from ga.optimizer import (
     save_generic_champion_and_history,
     tournament_select_generic,
 )
+from ga.nsga2 import (
+    DEFAULT_NSGA2_OBJECTIVES,
+    extract_pareto_front,
+    fast_non_dominated_sort,
+    nsga2_tournament_select,
+    rank_population_nsga2,
+    serialize_pareto_front,
+)
+from ga.policy_tuner import PolicyThetaTuner, ThetaEvalResult
+from ga.surrogate import (
+    DeckSurrogateModel,
+    extract_deck_static_features,
+    load_history_training_samples,
+)
 from ga.registry import SPEC_REGISTRY, get_spec, list_specs, register_spec
 from ga.reporter import AltmileGAOptimizer, save_ga_champion_and_history
 from ga.specs import (
@@ -74,6 +88,18 @@ __all__ = [
     "MatchupMetrics",
     "TwoStageGAEvaluator",
     "compute_aggregate_fitness",
+    # Phase 2: NSGA-II, Surrogate-Assisted GA, Policy Theta Tuner
+    "DEFAULT_NSGA2_OBJECTIVES",
+    "DeckSurrogateModel",
+    "PolicyThetaTuner",
+    "ThetaEvalResult",
+    "extract_deck_static_features",
+    "extract_pareto_front",
+    "fast_non_dominated_sort",
+    "load_history_training_samples",
+    "nsga2_tournament_select",
+    "rank_population_nsga2",
+    "serialize_pareto_front",
     # Backward-compatible Altmile exports
     "AltmileChromosome",
     "AltmileGAOptimizer",

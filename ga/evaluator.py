@@ -98,6 +98,8 @@ class EvaluationResult:
     fitness: float = 0.0
     total_matches: int = 0
     stage_reached: int = 1
+    pareto_rank: int = 0
+    crowding_distance: float = 0.0
 
 
 def _simulate_single_matchup_batch(

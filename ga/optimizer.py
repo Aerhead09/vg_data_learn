@@ -17,6 +17,14 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import config
 from ga.base import BaseDeckSpec
 from ga.evaluator import EvaluationResult, TwoStageGAEvaluator
+from ga.nsga2 import (
+    DEFAULT_NSGA2_OBJECTIVES,
+    extract_pareto_front,
+    nsga2_tournament_select,
+    rank_population_nsga2,
+    serialize_pareto_front,
+)
+from ga.surrogate import DeckSurrogateModel
 
 
 def tournament_select_generic(
@@ -65,6 +73,12 @@ class GenericGAOptimizer:
         holdout_matches: int = 0,
         holdout_top_k: int = 4,
         holdout_opponents: Optional[Sequence[str]] = None,
+        selection_mode: str = "scalar",
+        nsga2_objectives: Sequence[str] = DEFAULT_NSGA2_OBJECTIVES,
+        use_surrogate: bool = False,
+        surrogate_pool_factor: int = 3,
+        surrogate_explore_ratio: float = 0.25,
+        surrogate_history_paths: Optional[Sequence[str]] = None,
     ):
         self.spec = spec
         self.pop_size = max(4, pop_size)
@@ -109,6 +123,23 @@ class GenericGAOptimizer:
         self.stop_reason: str = "max_generations_reached"
         self.holdout_results: List[EvaluationResult] = []
         self.holdout_summary: Optional[Dict[str, Any]] = None
+        self.pareto_front: List[EvaluationResult] = []
+
+        if selection_mode not in ("scalar", "nsga2"):
+            raise ValueError(f"Unsupported selection_mode '{selection_mode}'. Expected 'scalar' or 'nsga2'.")
+        self.selection_mode = selection_mode
+        self.nsga2_objectives = tuple(nsga2_objectives)
+        self.use_surrogate = bool(use_surrogate)
+        self.surrogate_pool_factor = max(2, int(surrogate_pool_factor))
+        self.surrogate_explore_ratio = max(0.0, min(0.9, float(surrogate_explore_ratio)))
+        self.surrogate: Optional[DeckSurrogateModel] = None
+        if self.use_surrogate:
+            self.surrogate = DeckSurrogateModel(
+                flex_card_names=spec.flex_card_names,
+                seed=seed,
+            )
+            if surrogate_history_paths:
+                self.surrogate.warm_start_from_history(surrogate_history_paths)
 
         self.evaluator = TwoStageGAEvaluator(
             opponents=eff_opponents,
@@ -181,13 +212,33 @@ class GenericGAOptimizer:
 
         scored_pool = [(r.chromosome, r.fitness) for r in ranked_results]
 
+        def _pick_parent() -> Any:
+            if self.selection_mode == "nsga2":
+                return nsga2_tournament_select(ranked_results, self.rng, k=2)
+            return tournament_select_generic(scored_pool, self.rng, k=3)
+
         # 3. Breed offspring via Tournament Selection + Crossover + Mutation
+        #    If surrogate pre-screening is active and ready, oversample and filter.
+        remaining_slots = max(0, self.pop_size - len(next_pop))
+        surrogate_active = (
+            self.use_surrogate
+            and self.surrogate is not None
+            and self.surrogate.is_ready
+            and remaining_slots > 0
+        )
+        breed_target = (
+            remaining_slots * self.surrogate_pool_factor if surrogate_active else remaining_slots
+        )
+
+        offspring_pool: List[Any] = []
+        offspring_sigs = set(seen_sigs)
         attempts = 0
-        while len(next_pop) < self.pop_size and attempts < (self.pop_size * 20):
+        max_attempts = max(20, breed_target * 12)
+        while len(offspring_pool) < breed_target and attempts < max_attempts:
             attempts += 1
             if self.rng.random() < self.crossover_rate and len(scored_pool) >= 2:
-                pa = tournament_select_generic(scored_pool, self.rng, k=3)
-                pb = tournament_select_generic(scored_pool, self.rng, k=3)
+                pa = _pick_parent()
+                pb = _pick_parent()
                 child = self.spec.crossover(
                     pa,
                     pb,
@@ -204,7 +255,7 @@ class GenericGAOptimizer:
                         max_copy_overrides=self.max_copy_overrides,
                     )
             else:
-                parent = tournament_select_generic(scored_pool, self.rng, k=3)
+                parent = _pick_parent()
                 child = self.spec.mutate(
                     parent,
                     self.rng,
@@ -214,9 +265,20 @@ class GenericGAOptimizer:
                 )
 
             sig = child.signature()
-            if sig not in seen_sigs or attempts > (self.pop_size * 12):
-                seen_sigs.add(sig)
-                next_pop.append(child)
+            if sig not in offspring_sigs or attempts > (breed_target * 8):
+                offspring_sigs.add(sig)
+                offspring_pool.append(child)
+
+        if surrogate_active and self.surrogate is not None:
+            chosen_offspring = self.surrogate.prescreen_candidates(
+                offspring_pool,
+                target_count=remaining_slots,
+                rng=self.rng,
+                explore_ratio=self.surrogate_explore_ratio,
+            )
+            next_pop.extend(chosen_offspring)
+        else:
+            next_pop.extend(offspring_pool[:remaining_slots])
 
         # Fallback if still short
         while len(next_pop) < self.pop_size:
@@ -268,6 +330,10 @@ class GenericGAOptimizer:
                 seed_base=gen_seed,
                 progress_cb=progress_cb,
             )
+            if self.selection_mode == "nsga2":
+                ranked = rank_population_nsga2(ranked, objectives=self.nsga2_objectives)
+            if self.surrogate is not None:
+                self.surrogate.update_from_results(ranked)
             elapsed = time.time() - t0
 
             for res in ranked:
@@ -317,6 +383,8 @@ class GenericGAOptimizer:
                         k: round(m.overall_wr, 4) for k, m in gen_best.matchups.items()
                     },
                     "best_main_deck": gen_best.chromosome.to_main_deck(),
+                    "pareto_front_size": sum(1 for r in ranked if r.pareto_rank == 0) if self.selection_mode == "nsga2" else 0,
+                    "surrogate_samples": self.surrogate.sample_count if self.surrogate is not None else 0,
                 }
             )
 
@@ -340,6 +408,10 @@ class GenericGAOptimizer:
                 )
 
         assert best_overall is not None
+        self.pareto_front = extract_pareto_front(
+            list(hall_of_fame.values()) if hall_of_fame else [best_overall],
+            objectives=self.nsga2_objectives,
+        )
 
         # Out-of-Sample Holdout Validation on unseen seed
         if self.holdout_matches > 0 and hall_of_fame:
@@ -412,6 +484,8 @@ def save_generic_champion_and_history(
     max_copy_overrides: Optional[Dict[str, int]] = None,
     holdout_summary: Optional[Dict[str, Any]] = None,
     sync_metadata: Optional[bool] = None,
+    pareto_front: Optional[Sequence[EvaluationResult]] = None,
+    selection_mode: str = "scalar",
 ) -> Dict[str, Path]:
     """
     Saves GA evolution history JSON to `reports/` and optionally upserts the
@@ -447,6 +521,8 @@ def save_generic_champion_and_history(
             for opp, m in champion.matchups.items()
         },
         "champion_profile": prof_dict,
+        "selection_mode": selection_mode,
+        "pareto_front": serialize_pareto_front(pareto_front) if pareto_front else [],
         "holdout_validation": holdout_summary,
         "generations": list(history),
     }

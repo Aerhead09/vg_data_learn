@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from core.models import CardInstance, PlayerState, UnitState
 from core.telemetry_logger import count_public_seen_triggers, is_overtrigger_card
+from heuristics.policy_params import DEFAULT_POLICY_PARAMS, PolicyParams
 
 
 _SPECIAL_GC_COST_HINTS = (
@@ -141,13 +142,14 @@ def _card_sacrifice_cost(
     needed_shield: int,
     is_lethal: bool,
     hand_name_counts: Dict[str, int],
+    params: PolicyParams = DEFAULT_POLICY_PARAMS,
 ) -> float:
     """
     Assigns a deterministic sacrifice cost (lower = cheaper to spend on GC).
     """
     if is_intercept:
         # Intercepting preserves hand size; rested front-row RGs are cheapest.
-        base = 0.56 if (unit is not None and unit.rested) else 0.68
+        base = params.intercept_rested_cost if (unit is not None and unit.rested) else params.intercept_standing_cost
         if card.base_grade >= 3:
             base += 0.14
         elif card.base_power >= 10000 and unit is not None and not unit.rested:
@@ -160,8 +162,8 @@ def _card_sacrifice_cost(
         if is_lethal or needed_shield >= 35000:
             return 1.55
         if needed_shield >= 25000:
-            return 2.65
-        return 4.60
+            return min(2.65, params.ot_small_cost * 0.60)
+        return params.ot_small_cost
 
     has_special_gc_cost = (
         shield > card.base_shield
@@ -171,18 +173,18 @@ def _card_sacrifice_cost(
 
     if card.is_trigger:
         if shield >= 20000:
-            return 1.00 + extra_res_penalty
+            return (params.trigger_15k_cost + 0.06) + extra_res_penalty
         if shield >= 15000:
-            return 0.94 + extra_res_penalty
-        return 0.90 + extra_res_penalty
+            return params.trigger_15k_cost + extra_res_penalty
+        return max(0.20, params.trigger_15k_cost - 0.04) + extra_res_penalty
 
     # Normal unit from hand
     dup_discount = 0.12 if hand_name_counts.get(card.name, 0) >= 2 else 0.0
     if card.base_grade >= 3:
         # Shield-bearing G3 (e.g., Soul Saver Dragon, Freivulvz): slight combo premium
-        base = 1.18 - dup_discount
+        base = (params.normal_unit_cost + 0.12) - dup_discount
     else:
-        base = 1.06 - dup_discount
+        base = params.normal_unit_cost - dup_discount
         if defender_p.vg_grade() < card.base_grade:
             base += 0.12
     return base + extra_res_penalty
@@ -194,6 +196,7 @@ def solve_minimal_sacrifice_cover(
     avail_intercepts: List[Tuple[str, UnitState, int]],
     avail_hand_guards: List[Tuple[CardInstance, int]],
     is_lethal: bool,
+    params: Optional[PolicyParams] = None,
 ) -> Optional[GuardCoverSolution]:
     """
     Exact 0-1 knapsack DP over 5,000-shield increments to find the minimum-sacrifice
@@ -206,6 +209,8 @@ def solve_minimal_sacrifice_cover(
     total_avail = sum(x[2] for x in avail_intercepts) + sum(x[1] for x in avail_hand_guards)
     if total_avail < needed_shield:
         return None
+
+    cfg = params if params is not None else DEFAULT_POLICY_PARAMS
 
     hand_counts: Dict[str, int] = {}
     for c in defender_p.hand:
@@ -225,6 +230,7 @@ def solve_minimal_sacrifice_cover(
             needed_shield=needed_shield,
             is_lethal=is_lethal,
             hand_name_counts=hand_counts,
+            params=cfg,
         )
         items.append((True, idx, sh, cost, (0, slot, unit.card.name, str(unit.card.uid)), (slot, unit, sh)))
 
@@ -240,6 +246,7 @@ def solve_minimal_sacrifice_cover(
             needed_shield=needed_shield,
             is_lethal=is_lethal,
             hand_name_counts=hand_counts,
+            params=cfg,
         )
         items.append((False, idx, sh, cost, (1, "", card.name, str(card.uid)), (card, sh)))
 
@@ -271,7 +278,7 @@ def solve_minimal_sacrifice_cover(
 
             if nxt_u == target_u:
                 excess_units = max(0, (new_sh - needed_shield) // 5000)
-                new_obj = new_raw + 0.025 * excess_units
+                new_obj = new_raw + cfg.overshield_penalty * excess_units
             else:
                 new_obj = new_raw
 
@@ -323,6 +330,7 @@ def _estimate_pg_cost(
     cur_dmg: int,
     atk_crit: int,
     opp_standing_others: int,
+    params: PolicyParams = DEFAULT_POLICY_PARAMS,
 ) -> Optional[float]:
     if has_free_elem:
         # Free Elementaria (0 discard, removed from fight): high value, very cheap
@@ -342,7 +350,7 @@ def _estimate_pg_cost(
         or "Nebula Knight Order" in c.name
         for c in defender_p.hand
     )
-    base = 1.95 if has_cheap_fodder else 2.30
+    base = max(0.80, params.pg_paid_cost - 0.35) if has_cheap_fodder else params.pg_paid_cost
     if not is_lethal and cur_dmg <= 3 and atk_crit == 1:
         base += 0.45
     if not is_lethal and opp_standing_others >= 2 and cur_dmg <= 4:
@@ -372,12 +380,16 @@ class UniversalGuardSolver:
         has_special_pg: bool = False,
         blitz_shield_avail: int = 0,
         blitz_cost_est: float = 0.85,
-        guard_aggression: float = 0.5,
+        guard_aggression: Optional[float] = None,
+        params: Optional[PolicyParams] = None,
     ) -> GuardPlan:
         """
         Evaluates No-Guard vs 1-to-pass vs 2-to-pass vs 3-to-pass vs PG using exact
         remaining trigger probabilities and minimal-sacrifice cover cost.
         """
+        cfg = params if params is not None else DEFAULT_POLICY_PARAMS
+        eff_aggr = cfg.guard_aggression if guard_aggression is None else guard_aggression
+
         cur_dmg = len(defender_p.damage)
         is_lethal = (cur_dmg + atk_crit >= 6)
         odds = compute_drive_trigger_odds(attacker_p, atk_drive)
@@ -389,13 +401,13 @@ class UniversalGuardSolver:
             return GuardPlan(mode="no_guard", needed_shield=0, pass_level=0, odds=odds)
 
         # Clamp aggression to [0.0, 1.0]: higher aggression => more willing to take non-lethal damage / risk 1-to-pass
-        aggr = max(0.0, min(1.0, float(guard_aggression)))
+        aggr = max(0.0, min(1.0, float(eff_aggr)))
 
         def _best_cover_with_optional_blitz(req_sh: int) -> Optional[GuardCoverSolution]:
             if req_sh <= 0:
                 return GuardCoverSolution((), (), 0.0, 0)
             direct = solve_minimal_sacrifice_cover(
-                defender_p, req_sh, avail_intercepts, avail_hand_guards, is_lethal
+                defender_p, req_sh, avail_intercepts, avail_hand_guards, is_lethal, params=cfg
             )
             if blitz_shield_avail <= 0:
                 return direct
@@ -404,7 +416,7 @@ class UniversalGuardSolver:
                 blitz_sol = GuardCoverSolution((), (), blitz_cost_est, blitz_shield_avail)
             else:
                 sub = solve_minimal_sacrifice_cover(
-                    defender_p, rem_after_blitz, avail_intercepts, avail_hand_guards, is_lethal
+                    defender_p, rem_after_blitz, avail_intercepts, avail_hand_guards, is_lethal, params=cfg
                 )
                 if sub is None:
                     blitz_sol = None
@@ -440,21 +452,21 @@ class UniversalGuardSolver:
 
         # Risk weight of letting this attack hit (in card-sacrifice equivalents)
         if is_lethal:
-            hit_penalty = 12.0
+            hit_penalty = cfg.hit_penalty_lethal
         elif cur_dmg == 4 and atk_crit == 1:
             # At 4 dmg, a crit trigger during drive check makes the attack lethal!
-            hit_penalty = 3.2 + 7.5 * odds.p_any_crit + (0.6 if opp_others >= 1 else 0.0)
+            hit_penalty = cfg.hit_penalty_dmg4 + cfg.crit_risk_weight_dmg4 * odds.p_any_crit + (0.6 if opp_others >= 1 else 0.0)
         elif atk_crit >= 2:
-            hit_penalty = 4.6 + 0.5 * cur_dmg
+            hit_penalty = cfg.hit_penalty_crit2 + 0.5 * cur_dmg
         elif cur_dmg == 3:
-            hit_penalty = 2.05 + 1.8 * odds.p_any_crit
+            hit_penalty = cfg.hit_penalty_dmg3 + 1.8 * odds.p_any_crit
         elif cur_dmg == 2:
-            hit_penalty = 1.25 + 1.1 * odds.p_any_crit
+            hit_penalty = cfg.hit_penalty_dmg2 + 1.1 * odds.p_any_crit
         elif cur_dmg == 1:
-            hit_penalty = 1.05 + 0.7 * odds.p_any_crit
+            hit_penalty = cfg.hit_penalty_dmg1 + 0.7 * odds.p_any_crit
         else:
             # 0 damage: taking 1 damage supplies CB1; only guard if ultra-cheap (e.g. 1 rested intercept)
-            hit_penalty = 0.62 if atk_drive == 0 else 0.45
+            hit_penalty = cfg.hit_penalty_dmg0_nodrive if atk_drive == 0 else max(0.10, cfg.hit_penalty_dmg0_nodrive - 0.17)
 
         # Adjust hit penalty by guard_aggression (0.5 is neutral)
         hit_penalty *= (1.15 - 0.30 * aggr)
@@ -496,6 +508,7 @@ class UniversalGuardSolver:
             cur_dmg=cur_dmg,
             atk_crit=atk_crit,
             opp_standing_others=opp_others,
+            params=cfg,
         )
         if pg_cost is not None:
             # Prevent burning a paid PG on a tiny non-VC attack that can be cheaply covered
