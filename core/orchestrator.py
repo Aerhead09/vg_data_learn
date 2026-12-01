@@ -860,6 +860,8 @@ class HeuristicPolicyEngine:
 
                 needed_shield = max(0, needed_shield - ori_boost)
 
+                self.game.record_stat(defender_p, ori.name, "played_as_order", 1)
+
                 self.game.record_stat(defender_p, ori.name, "guarded_with", 1)
 
                 self.game.record_stat(defender_p, ori.name, "total_shield_value", ori_boost)
@@ -900,8 +902,6 @@ class HeuristicPolicyEngine:
                     defender_p.drawn_set_this_game.add(ticket.name)
 
                     self.game.record_stat(defender_p, ticket.name, "total_drawn", 1)
-
-                    self.game.record_stat(defender_p, ticket.name, "games_drawn", 1)
 
                     self.game.log(f"    -> Added 'Ticket: Persona Shield' to Hand & +1 Order Limit this turn!")
 
@@ -1364,6 +1364,7 @@ class HeuristicPolicyEngine:
                 ori_boost = 15000 + (5000 if attacker_p.persona_ride_active else 0)
                 defender_p.vc.power_battle += ori_boost
                 cur_def_power += ori_boost
+                self.game.record_stat(defender_p, ori.name, "played_as_order", 1)
                 self.game.record_stat(defender_p, ori.name, "guarded_with", 1)
                 self.game.record_stat(defender_p, ori.name, "total_shield_value", ori_boost)
                 self.game.log(f"  🛡️ [Blitz Order]: Played '{ori.name}' -> VG gets +{ori_boost} Power!")
@@ -1384,7 +1385,6 @@ class HeuristicPolicyEngine:
                     defender_p.hand.append(ticket)
                     defender_p.drawn_set_this_game.add(ticket.name)
                     self.game.record_stat(defender_p, ticket.name, "total_drawn", 1)
-                    self.game.record_stat(defender_p, ticket.name, "games_drawn", 1)
                     self.game.log("    -> Added 'Ticket: Persona Shield' to Hand & +1 Order Limit this turn!")
 
             elif step.kind == "ticket":

@@ -26,7 +26,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from core.engine import VanguardGameEngine
-from core.models import CardInstance, UnitState
+from core.models import CardInstance, CardTelemetry, UnitState
 from core.orchestrator import HeuristicPolicyEngine
 from core.state_env import VanguardStepEnv
 from heuristics import (
@@ -136,7 +136,13 @@ class TestBlitzDPAndUCB1ISMCTS(unittest.TestCase):
         self.assertEqual(len(sol.used_hand), 0)
         self.assertEqual(sol.total_shield, 25000)
 
-        # Execute full Guard Step through orchestrator and confirm exact zone/CR state transitions
+        # Execute full Guard Step through orchestrator with telemetry enabled and confirm exact zone/CR/telemetry transitions
+        self.game.telemetry = {
+            def_p.profile_key: {
+                ori.name: CardTelemetry(name=ori.name, copies_in_deck=2),
+                "Ticket: Persona Shield": CardTelemetry(name="Ticket: Persona Shield", copies_in_deck=0),
+            }
+        }
         is_pged = self.orch._execute_guard_step(
             atk_p, def_p, atk_p.vc, atk_power=33000, atk_crit=1, atk_drive=0
         )
@@ -148,6 +154,14 @@ class TestBlitzDPAndUCB1ISMCTS(unittest.TestCase):
         self.assertTrue(def_p.persona_shield_ticket_added_game)
         self.assertIn(ori, def_p.removed_from_fight)
         self.assertIn(g2_keep, def_p.hand)
+
+        # Telemetry regression checks: Oriflamme records played_as_order, Ticket is NOT double-counted in games_drawn
+        p_tel = self.game.telemetry[def_p.profile_key]
+        self.assertEqual(p_tel[ori.name].played_as_order, 1)
+        self.assertEqual(p_tel[ori.name].guarded_with, 1)
+        self.assertEqual(p_tel["Ticket: Persona Shield"].total_drawn, 1)
+        self.assertEqual(p_tel["Ticket: Persona Shield"].games_drawn, 0, "games_drawn must only be incremented once at end-of-game finalization!")
+        self.assertIn("Ticket: Persona Shield", def_p.drawn_set_this_game)
 
     def test_02_non_greedy_blitz_preservation_when_intercept_cheaper(self):
         """Exact Blitz-in-DP must preserve Twincast / Stille Nacht when a rested 5k intercept is cheaper."""
